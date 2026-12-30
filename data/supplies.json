@@ -7,5 +7,32 @@
     "status": "todo",
     "staffIds": [],
     "notes": null
+  },
+  {
+    "id": "supply-bomb-penalty",
+    "name": "벌칙 정하기",
+    "scope": "activity",
+    "activityId": "activity-bomb",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-tictactoe-rules",
+    "name": "규칙 정리",
+    "scope": "activity",
+    "activityId": "activity-tictactoe",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-tictactoe-ox",
+    "name": "O/X 표시 소품",
+    "scope": "activity",
+    "activityId": "activity-tictactoe",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
   }
 ]
