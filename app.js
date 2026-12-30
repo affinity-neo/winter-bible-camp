@@ -6,7 +6,7 @@ const timeLabel=a=>a.start&&a.end?a.start+'–'+a.end:'시간 미정';
 let data,acts,staffBy,actBy,days,selectedDay,visibleAbs=new Set();
 const person=id=>{const s=staffBy.get(id);return s?'<span class="person"><i style="--person:'+s.color+'"></i>'+esc(s.name)+'</span>':''};
 const peopleLine=ids=>arr(ids).map(person).filter(Boolean).join(' ')||'<span class="muted">담당 미정</span>';
-const color=a=>a.type==='meal'?'#b8ad98':a.leadId&&staffBy.has(a.leadId)?staffBy.get(a.leadId).color:'#b8ad98';
+const color=a=>a.type==='meal'?'#b8ad98':people(a).length&&staffBy.has(people(a)[0])?staffBy.get(people(a)[0]).color:'#b8ad98';
 const linkedSup=a=>data.supplies.filter(s=>s.scope==='activity'&&s.activityId===a.id);
 const route=()=>['schedule','meals','supplies'].includes(location.hash.slice(1))?location.hash.slice(1):'schedule';
 function render(){document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.route===route())));main.innerHTML=route()==='schedule'?schedulePage():route()==='meals'?mealsPage():suppliesPage();if(route()==='schedule')drawAbsences();}

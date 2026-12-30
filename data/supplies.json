@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "supply-bag-yellow-smile",
+    "name": "가방(노란 스마일)",
+    "scope": "common",
+    "activityId": null,
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  }
+]

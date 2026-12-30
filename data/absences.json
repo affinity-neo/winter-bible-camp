@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "absence-giju-12",
+    "staffId": "staff-005",
+    "date": "2027-01-12",
+    "start": "17:00",
+    "end": "18:00",
+    "notes": null
+  },
+  {
+    "id": "absence-jiyoon-13",
+    "staffId": "staff-003",
+    "date": "2027-01-13",
+    "start": "09:00",
+    "end": "10:00",
+    "notes": null
+  },
+  {
+    "id": "absence-jiyoon-14",
+    "staffId": "staff-003",
+    "date": "2027-01-14",
+    "start": "16:00",
+    "end": "17:00",
+    "notes": null
+  }
+]
