@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="2027 겨울 성경 캠프 스태프 운영 대시보드">
+  <title>캠프 운영 대시보드</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span><span><strong id="brand-title">캠프 운영</strong><small>STAFF OPERATIONS</small></span></a>
+      <div class="nav-label">운영 메뉴</div>
+      <nav id="nav" aria-label="운영 메뉴">
+        <a href="#home"><span aria-hidden="true">⌂</span>홈 / 운영 대시보드</a>
+        <a href="#schedule"><span aria-hidden="true">▦</span>전체 시간표</a>
+        <a href="#staff"><span aria-hidden="true">♙</span>스태프 및 담당 활동</a>
+        <a href="#meals"><span aria-hidden="true">◫</span>식단 및 당번</a>
+        <a href="#supplies"><span aria-hidden="true">☑</span>준비물 체크리스트</a>
+        <a href="#activities"><span aria-hidden="true">▤</span>활동 상세 계획</a>
+        <a href="#notices"><span aria-hidden="true">◇</span>공지 및 미정 사항</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="readonly"><i></i> 읽기 전용 운영본</span><small>공유 데이터는 관리자만 수정합니다.</small></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div><span class="eyebrow">CAMP / STAFF</span><span id="top-date" class="top-date"></span></div><div class="top-actions"><span id="clock" class="clock"></span><button id="theme" class="button subtle" type="button" aria-pressed="false">다크 모드</button></div></header>
+      <main id="main" tabindex="-1"><div class="empty" role="status">운영 데이터를 불러오는 중입니다.</div></main>
+      <footer class="footer"><span>캠프 · 운영 자료</span><span>공개 배포본에는 민감한 개인정보를 포함하지 않습니다.</span></footer>
+    </div>
+  </div>
+  <dialog id="detail" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
+  <noscript>이 사이트를 이용하려면 JavaScript를 활성화해 주세요.</noscript>
+</body>
+</html>
