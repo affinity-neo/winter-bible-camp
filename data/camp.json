@@ -5,6 +5,9 @@
   "endDate": "2027-01-14",
   "startTime": null,
   "endTime": null,
-  "calendar": {"startHour": 8, "endHour": 22},
-  "sourceNote": "첨부 시간표 이미지가 제공되지 않아 실제 활동명, 시간, 담당자 및 부재 시간은 입력하지 않았습니다. 원본 시간표 확인 후 등록해 주세요. 식사 6개 칸은 요청에 따른 미확정 항목입니다."
+  "calendar": {
+    "startHour": 10,
+    "endHour": 23
+  },
+  "sourceNote": null
 }

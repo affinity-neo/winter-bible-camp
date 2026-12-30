@@ -1,14 +1,19 @@
 {
   "notices": [],
-  "pending": [
-    {"id":"pending-001","title":"원본 시간표 확인 및 활동 등록","category":"일정","staffIds":[],"activityId":null,"dueDate":null,"status":"pending","notes":"시간표 이미지 미수신. 실제 활동, 시작·종료 시간 및 담당자 확인 필요."},
-    {"id":"pending-002","title":"식사 메뉴 및 당번 확정","category":"식사","staffIds":[],"activityId":null,"dueDate":null,"status":"pending","notes":"점심·저녁 6개 식사의 시간, 메뉴, 조리·배식·정리 담당자 확인 필요."},
-    {"id":"pending-003","title":"스태프 부재 시간 확인","category":"스태프","staffIds":[],"activityId":null,"dueDate":null,"status":"pending","notes":"개인별 부재 시간은 아직 등록되지 않음."},
-    {"id":"pending-004","title":"준비물 목록 및 수량 확인","category":"준비물","staffIds":[],"activityId":null,"dueDate":null,"status":"pending","notes":"공통·활동별 준비물, 필요 수량, 담당자, 기한 확인 필요."},
-    {"id":"pending-005","title":"캠프 시작 및 종료 시각 확정","category":"일정","staffIds":[],"activityId":null,"dueDate":null,"status":"pending","notes":"행사 날짜만 확정되어 있으며 시각은 미정."}
-  ],
+  "pending": [],
   "meetings": [],
   "changes": [
-    {"id":"change-001","at":"2026-12-30","title":"초기 운영본 구성","notes":"캠프 기간과 스태프 3명, 식사 6개 미확정 칸 등록. 원본 일정 확인 필요."}
+    {
+      "id": "change-001",
+      "at": "2026-12-30",
+      "title": "초기 운영본 구성",
+      "notes": "캠프 기간, 스태프 3명, 식사 6개 미확정 칸 등록."
+    },
+    {
+      "id": "change-002",
+      "at": "2026-12-31T00:22:00+09:00",
+      "title": "사이트 간소화 및 기본 일정 반영",
+      "notes": "상단 3개 메뉴, 스태프 5명, 일정 초안과 식사 시간을 등록. 원본 손글씨 이미지 미확인으로 담당자·세부 메모·준비물은 공란 유지."
+    }
   ]
 }
