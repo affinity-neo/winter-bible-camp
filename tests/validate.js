@@ -1,0 +1,1 @@
+import {load} from './load.js';import {validate} from '../model.js';const errors=validate(load());if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}else console.log('PASS: JSON validity, IDs, references, dates, times, meal slots, status and links');
