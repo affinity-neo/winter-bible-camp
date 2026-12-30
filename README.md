@@ -1,6 +1,6 @@
 # 2027 겨울 성경 캠프
 
-GitHub Pages 기반 읽기 전용 스태프 안내 사이트입니다. 첫 화면은 전체 시간표이며 메뉴는 전체 시간표, 식단 및 당번, 준비물 3개입니다.
+GitHub Pages 기반 읽기 전용 스태프 안내 사이트입니다. 첫 화면은 전체 시간표이며 메뉴는 전체 시간표, 식단 및 당번, 체크리스트 3개입니다.
 
 ## 데이터 원본
 - `data/camp.json`: 캠프 이름, 기간, 시간표 범위
@@ -8,7 +8,7 @@ GitHub Pages 기반 읽기 전용 스태프 안내 사이트입니다. 첫 화�
 - `data/schedule.json`: 식사 외 일정 및 활동 상세
 - `data/meals.json`: 식사 시간, 메뉴, 조리·배식·정리 담당
 - `data/absences.json`: 스태프 부재 시간
-- `data/supplies.json`: 공통·활동별 준비물 및 완료 상태
+- `data/supplies.json`: 공통·활동별 체크리스트 및 완료 상태
 - `data/notices.json`: 화면에 표시하지 않는 준비 업무(tasks)와 변경 이력(changes)
 
 `notices.json`의 `tasks`에는 업무 제목, 마감일, 상태, 담당자 ID, 메모를 저장합니다. 화면 메뉴를 늘리지 않고 AI가 후속 데이터 수정 시 참고할 운영 업무 목록입니다.
@@ -17,7 +17,7 @@ GitHub Pages 기반 읽기 전용 스태프 안내 사이트입니다. 첫 화�
 
 식사는 `meals.json`만 수정하며 시간표에도 자동 반영됩니다. 스태프 ID는 고정 참조값이며 색상은 `staff.json`에서 변경할 수 있습니다. 담당자 ID는 활동의 `leadId`와 `assistantIds`에 지정합니다. 부재 시간은 별도 `absences.json`에 저장합니다.
 
-준비물의 `scope`는 `common` 또는 `activity`입니다. 활동별 준비물은 기존 활동 ID를 `activityId`에 지정합니다. 완료 상태는 `todo`, `doing`, `done`이며 방문자는 수정할 수 없습니다.
+체크리스트 항목의 `scope`는 `common` 또는 `activity`입니다. 활동별 준비물은 기존 활동 ID를 `activityId`에 지정합니다. 기본 항목은 체크박스로 표시되며 체크 상태는 현재 브라우저에 저장됩니다. 다른 기기와 공유되는 상태가 필요하면 서버 저장 기능이 별도로 필요합니다.
 
 ## 실행 및 검증
 로컬에서는 `python -m http.server 8000` 후 `http://localhost:8000/`에 접속합니다. Node.js 환경에서 `npm run validate`, `npm test`를 실행할 수 있습니다.
