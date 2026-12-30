@@ -20,58 +20,12 @@
       "at": "2026-12-31T00:00:00+09:00",
       "title": "캠프 일정·부재 시간·준비 업무 업데이트",
       "notes": "12~14일 변경 시간표, 스태프 부재 3건, 공통 준비물 가방(노란 스마일), 준비 업무 및 마감일 반영."
-    }
-  ],
-  "tasks": [
-    {
-      "id": "task-activity-finalize",
-      "title": "세부 활동 확정",
-      "dueDate": "2026-12-31",
-      "status": "pending",
-      "assigneeIds": [],
-      "notes": "세부 활동 내용 픽스."
     },
     {
-      "id": "task-hymns-print",
-      "title": "찬양 확정 및 악보 출력",
-      "dueDate": "2027-01-06",
-      "status": "pending",
-      "assigneeIds": [
-        "staff-003"
-      ],
-      "notes": "현재 후보: 찬송가 250장, 270장, 289장. 찬양을 최종 확정한 뒤 악보 출력. 담당: 이지윤."
-    },
-    {
-      "id": "task-prizes-order",
-      "title": "상품/기념품 고르기 및 주문",
-      "dueDate": "2027-01-04",
-      "status": "pending",
-      "assigneeIds": [],
-      "notes": null
-    },
-    {
-      "id": "task-prizes-sort",
-      "title": "배송 온 상품/기념품 정리",
-      "dueDate": "2027-01-07",
-      "status": "pending",
-      "assigneeIds": [],
-      "notes": null
-    },
-    {
-      "id": "task-luckyball",
-      "title": "럭키볼 만들기 (있는 경우)",
-      "dueDate": "2027-01-08",
-      "status": "pending",
-      "assigneeIds": [],
-      "notes": "럭키볼이 있다면 제작."
-    },
-    {
-      "id": "task-room-setup",
-      "title": "101호 세팅 및 시뮬레이션",
-      "dueDate": "2027-01-11",
-      "status": "pending",
-      "assigneeIds": [],
-      "notes": "찬양 등 실제 진행 시뮬레이션 포함."
+      "id": "change-004",
+      "at": "2026-12-31T12:00:00+09:00",
+      "title": "세부 일정 및 체크리스트 수정",
+      "notes": "세부 활동 마감 업무를 체크리스트로 이동하고, 일정·부재·활동 자료 링크를 업데이트."
     }
   ]
 }

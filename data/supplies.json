@@ -34,5 +34,67 @@
     "status": "todo",
     "staffIds": [],
     "notes": null
+  },
+  {
+    "id": "check-activity-finalize",
+    "name": "세부 활동 확정",
+    "scope": "common",
+    "activityId": null,
+    "status": "todo",
+    "staffIds": [],
+    "dueDate": "2026-12-31",
+    "notes": null
+  },
+  {
+    "id": "check-hymns-print",
+    "name": "찬양 확정 및 악보 출력",
+    "scope": "common",
+    "activityId": null,
+    "status": "todo",
+    "staffIds": [
+      "staff-003"
+    ],
+    "dueDate": "2027-01-06",
+    "notes": "찬송가 250장, 270장, 289장 중 최종 확정 후 악보 출력."
+  },
+  {
+    "id": "check-prizes-order",
+    "name": "상품/기념품 고르기 및 주문",
+    "scope": "common",
+    "activityId": null,
+    "status": "todo",
+    "staffIds": [],
+    "dueDate": "2027-01-04",
+    "notes": null
+  },
+  {
+    "id": "check-prizes-sort",
+    "name": "배송 온 상품/기념품 정리",
+    "scope": "common",
+    "activityId": null,
+    "status": "todo",
+    "staffIds": [],
+    "dueDate": "2027-01-07",
+    "notes": null
+  },
+  {
+    "id": "check-luckyball",
+    "name": "럭키볼 만들기 (있는 경우)",
+    "scope": "common",
+    "activityId": null,
+    "status": "todo",
+    "staffIds": [],
+    "dueDate": "2027-01-08",
+    "notes": null
+  },
+  {
+    "id": "check-room-setup",
+    "name": "101호 세팅 및 시뮬레이션",
+    "scope": "common",
+    "activityId": null,
+    "status": "todo",
+    "staffIds": [],
+    "dueDate": "2027-01-11",
+    "notes": "찬양 등 진행 시뮬레이션 포함."
   }
 ]

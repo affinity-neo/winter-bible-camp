@@ -40,3 +40,11 @@
  .absence-band span{font-size:9px}
  .absence-band span small{font-size:8px}
 }
+
+/* Checklist hierarchy */
+.supply-list li{align-items:flex-start;padding:13px 2px}
+.check-item{margin-top:2px}
+.check-content{display:flex;flex-direction:column;gap:3px;min-width:0}
+.check-content strong{font-size:14px;font-weight:600;line-height:1.45}
+.check-content small{font-size:11px;line-height:1.45;color:#858b84}
+.event-person{display:none!important}

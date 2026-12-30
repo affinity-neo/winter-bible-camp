@@ -22,5 +22,13 @@
     "start": "16:00",
     "end": "17:00",
     "notes": null
+  },
+  {
+    "id": "absence-sunhye-14",
+    "staffId": "staff-002",
+    "date": "2027-01-14",
+    "start": "16:00",
+    "end": "17:00",
+    "notes": null
   }
 ]
