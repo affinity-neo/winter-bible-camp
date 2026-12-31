@@ -4,7 +4,7 @@ import {load} from './load.js';
 import {fixture} from './fixture.js';
 import {validate,dates,activities,conflicts,progress,live,stamp,range,placement,lanes,safeUrl,pendingCount,people,ordered} from '../model.js';
 const base=load(),d=fixture(base),a=activities(d),t=(date,time)=>stamp(date,time);
-test('production data and fixture validate; dates, five staff and six meal slots',()=>{assert.deepEqual(validate(base),[]);assert.deepEqual(validate(d),[]);assert.equal(dates(base.camp).length,3);assert.equal(base.staff.length,5);assert.equal(base.schedule.length,30);assert.equal(base.meals.length,6);});
+test('production data and fixture validate; dates, five staff and six meal slots',()=>{assert.deepEqual(validate(base),[]);assert.deepEqual(validate(d),[]);assert.equal(dates(base.camp).length,3);assert.equal(base.staff.length,5);assert.equal(base.schedule.length,32);assert.equal(base.meals.length,6);});
 test('activity and absence sources are independent; primary and assistant clashes; touching endpoints excluded',()=>{const c=conflicts(a,d.absences);assert.deepEqual(c.map(x=>[x.staffId,x.minutes]),[['staff-001',30],['staff-002',30]]);assert.equal(a.length,11);assert.equal(conflicts(a,d.absences).length,2);});
 test('time positions are proportional and overlapping lanes remain separate',()=>{const r=range(d.camp,a,d.absences),p=placement(a.find(x=>x.id==='test-a'),r);assert.equal(r.start,8);assert.equal(r.end,23);assert.ok(Math.abs(p.top-60/900*100)<1e-10);assert.ok(Math.abs(p.height-90/900*100)<1e-10);assert.equal(lanes(a.filter(x=>x.id==='test-a'||x.id==='test-e')).every(x=>x.count===2),true);});
 test('readiness counts completed items; empty is null',()=>{assert.deepEqual(progress(d.supplies),{total:2,done:1,percent:50});assert.deepEqual(progress([]),{total:0,done:0,percent:null});});
@@ -20,7 +20,7 @@ test('revised cleanup, evening sequence and reference links',()=>{
  assert.deepEqual([find('activity-cleanup12-treasure').start,find('activity-cleanup12-treasure').end],['15:45','16:00']);
  assert.deepEqual([find('activity-cleanup12-craft').start,find('activity-cleanup12-craft').end],['19:30','19:45']);
  assert.deepEqual(ordered(all.filter(x=>x.date==='2027-01-13'&&x.start>='14:45')).map(x=>[x.id,x.start,x.end]),[
-  ['activity-tictactoe','14:45','15:45'],['activity-cleanup13b','15:45','16:00'],['activity-prayer13','16:00','17:00'],['meal-13-dinner','17:00','18:00'],['activity-grain-weeds','18:00','18:30'],['activity-closing13','18:30','18:55'],['activity-shower13','19:00','20:00'],['activity-worship13','20:00','22:00']
+  ['activity-tictactoe','14:45','15:45'],['activity-cleanup13b','15:45','16:00'],['activity-prayer13','16:00','17:00'],['meal-13-dinner','17:00','18:00'],['activity-grain-weeds','18:00','18:30'],['activity-closing13','18:30','18:55'],['activity-awards','19:00','20:00'],['activity-worship13','20:00','22:00'],['activity-shower13','22:00','23:00']
  ]);
  assert.deepEqual([find('activity-boardgames14').start,find('activity-boardgames14').end,find('activity-shower14').start,find('activity-shower14').end],['18:00','20:15','20:15','21:15']);
  assert.ok(find('activity-versecard').links.some(x=>x.url==='https://studyay.github.io/2027TPC/'));
@@ -38,12 +38,14 @@ test('confirmed staff absences, colours and renamed activities',()=>{
  assert.equal(find('activity-arrive').leadId,'staff-001');
  assert.equal(find('activity-sock1').title,'오리 키링 만들기(양말목)');
  assert.deepEqual(find('activity-sock1').links.map(x=>x.url),['https://youtu.be/QKk6-dXh-rg?si=xyjDupS-5bAaVUOQ']);
- assert.equal(find('activity-squirrel').title,'스머프 술래잡기 or 너구리다!!');
- assert.deepEqual(find('activity-squirrel').links.map(x=>x.url),['https://youtu.be/zTJC9r8pAAE?si=31FBBdAPRE6kVIZg','https://youtu.be/zZCrRA1-nEk?si=WkLMJ5ulNYwnS1hF']);
+ assert.equal(find('activity-squirrel').title,'스머프 술래잡기');
+ assert.equal(find('activity-raccoon').title,'너구리다!!');
+ assert.deepEqual(find('activity-squirrel').links.map(x=>x.url),['https://youtu.be/zTJC9r8pAAE?si=31FBBdAPRE6kVIZg']);
+ assert.deepEqual(find('activity-raccoon').links.map(x=>x.url),['https://youtu.be/zZCrRA1-nEk?si=WkLMJ5ulNYwnS1hF']);
  assert.equal(find('activity-tictactoe').title,'빙고 달리기');
 });
 
-test('approved activity instructions and supplies; no bomb penalty; two candidate games remain undecided',()=>{
+test('approved activity instructions and supplies; no bomb penalty; both games have separate preparation',()=>{
  const find=id=>base.schedule.find(x=>x.id===id), supplies=id=>base.supplies.filter(x=>x.activityId===id);
  for(const id of ['activity-bingo','activity-treasure','activity-sock1','activity-awards','activity-bomb','activity-tictactoe','activity-biblequiz','activity-versecard']){
   assert.ok(find(id).steps.length>=3,id); assert.ok(supplies(id).length>=2,id);
@@ -55,7 +57,26 @@ test('approved activity instructions and supplies; no bomb penalty; two candidat
  assert.ok(find('activity-grain-weeds').rules.length>=5); assert.match(find('activity-grain-weeds').notes,/시민을 알곡/);
  assert.ok(find('activity-tictactoe').links.some(x=>x.url==='https://youtu.be/cAUj8uwhCE4?si=3wzi94KWs1mPLz8m'));
  assert.ok(supplies('activity-tictactoe').some(x=>x.name.includes('팀별 색상')));
- assert.match(find('activity-squirrel').notes,/활동 미확정/);
+ assert.match(find('activity-squirrel').notes,/세부 진행 규칙을 확정/);
  assert.equal(find('activity-squirrel').steps.length,0);
- assert.ok(supplies('activity-squirrel').some(x=>x.name.includes('[너구리다!!] 술래 벌칙')));
+ assert.ok(supplies('activity-raccoon').some(x=>x.name.includes('술래 벌칙')));
+});
+
+test('new requested schedule slots and merged calendar intervals',()=>{
+ const find=id=>base.schedule.find(x=>x.id===id);
+ for(const [id,date,start,end] of [
+  ['activity-versecard','2027-01-12','16:00','17:00'],
+  ['activity-shower12','2027-01-12','22:00','23:00'],
+  ['activity-squirrel','2027-01-13','12:15','13:30'],
+  ['activity-awards','2027-01-13','19:00','20:00'],
+  ['activity-shower13','2027-01-13','22:00','23:00'],
+  ['activity-raccoon','2027-01-14','12:15','13:30'],
+  ['activity-mission-explore','2027-01-14','15:15','16:45']
+ ]) {const x=find(id);assert.deepEqual([x.date,x.start,x.end],[date,start,end]);}
+ assert.equal(find('activity-mission-explore').title,'미션 탐험대');
+ const shared=lanes([...activities(d).filter(x=>x.date==='2027-01-12'&&x.start),...d.absences.filter(x=>x.date==='2027-01-12')]);
+ const loc=id=>shared.find(x=>x.a.id===id);
+ assert.equal(loc('test-a').count,3);
+ assert.notEqual(loc('test-a').lane,loc('test-abs1').lane);
+ assert.equal(loc('test-abs3').count,1);
 });

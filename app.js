@@ -20,6 +20,8 @@ const color = a => a.type === 'meal' ? '#b9a477' : a.type === 'rest' ? '#a3a7ae'
 const linkedSup = a => data.supplies.filter(s => s.scope === 'activity' && s.activityId === a.id);
 const route = () => ['schedule','meals','supplies'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'schedule';
 const eventPosition = (p,lane,count) => 'top:calc('+p.top+'% + 2px);height:calc('+p.height+'% - 4px);left:calc('+lane/count*100+'% + 3px);width:calc('+100/count+'% - 6px)';
+// Allocate activity and absence lanes together, independently of the visibility filter.
+const dayLayout = d => lanes([...acts.filter(a => timed(a) && a.date === d), ...data.absences.filter(b => b.date === d)]);
 function render() {
   document.querySelectorAll('#nav a').forEach(a => a.setAttribute('aria-current', String(a.dataset.route === route())));
   main.innerHTML = route() === 'schedule' ? schedulePage() : route() === 'meals' ? mealsPage() : suppliesPage();
@@ -34,8 +36,7 @@ function schedulePage() {
     return '<div class="day-head '+(d === selectedDay ? 'selected' : '')+'" data-day-head="'+d+'"><strong>'+p.day+'</strong><span>'+p.month+'월<br>'+p.weekday+'</span></div>';
   }).join('');
   const cols = days.map(d => {
-    const events = ordered(acts.filter(a => timed(a) && a.date === d));
-    const blocks = lanes(events).map(({a,lane,count}) => {
+    const blocks = dayLayout(d).filter(({a}) => !a.staffId).map(({a,lane,count}) => {
       const p = placement(a,r), duration = minuteDuration(a);
       const density = duration <= 15 ? ' tiny' : duration <= 30 ? ' compact' : '';
       return '<button class="event'+density+(a.type === 'meal' ? ' meal-event' : '')+'" data-activity="'+esc(a.id)+'" type="button" style="--person:'+color(a)+';'+eventPosition(p,lane,count)+'" aria-label="'+esc(a.title+' '+timeLabel(a))+'"><b>'+esc(a.title)+'</b><small>'+esc(timeLabel(a))+'</small></button>';
@@ -50,10 +51,9 @@ function drawAbsences() {
   const r = range(data.camp,acts,data.absences);
   document.querySelectorAll('[data-absence-day]').forEach(el => {
     const d = el.dataset.absenceDay;
-    const blocks = data.absences.filter(b => b.date === d && visibleAbs.has(b.staffId));
-    el.innerHTML = lanes(blocks).map(({a:b,lane,count}) => {
+    el.innerHTML = dayLayout(d).filter(({a}) => a.staffId && visibleAbs.has(a.staffId)).map(({a:b,lane,count}) => {
       const s = staffBy.get(b.staffId), p = placement(b,r);
-      return '<div class="absence-band" style="--person:'+s.color+';'+eventPosition(p,lane,count)+'" aria-label="'+esc(s.name+' 부재 '+timeLabel(b))+'"><span>'+esc(s.name)+'<small>부재</small></span></div>';
+      return '<div class="absence-band" style="--person:'+s.color+';'+eventPosition(p,lane,count)+'" aria-label="'+esc(s.name+' 부재 '+timeLabel(b))+'"><span>'+esc(s.name)+'<small>부재 '+esc(timeLabel(b))+'</small></span></div>';
     }).join('');
   });
 }

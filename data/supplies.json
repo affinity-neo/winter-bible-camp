@@ -270,7 +270,7 @@
   },
   {
     "id": "supply-smurf-roles",
-    "name": "[스머프] 역할 표시용 이름표 제작",
+    "name": "역할 표시용 이름표 제작",
     "scope": "activity",
     "activityId": "activity-squirrel",
     "status": "todo",
@@ -279,7 +279,7 @@
   },
   {
     "id": "supply-smurf-attach",
-    "name": "[스머프] 이름표 부착용 재료 준비",
+    "name": "이름표 부착용 재료 준비",
     "scope": "activity",
     "activityId": "activity-squirrel",
     "status": "todo",
@@ -288,7 +288,7 @@
   },
   {
     "id": "supply-smurf-boundary",
-    "name": "[스머프] 활동 범위 표시 재료 선정 및 준비",
+    "name": "활동 범위 표시 재료 선정 및 준비",
     "scope": "activity",
     "activityId": "activity-squirrel",
     "status": "todo",
@@ -297,18 +297,18 @@
   },
   {
     "id": "supply-raccoon-boundary",
-    "name": "[너구리다!!] 활동 범위 표시 재료 선정 및 준비",
+    "name": "활동 범위 표시 재료 선정 및 준비",
     "scope": "activity",
-    "activityId": "activity-squirrel",
+    "activityId": "activity-raccoon",
     "status": "todo",
     "staffIds": [],
     "notes": "자국이 남지 않는 마스킹테이프 추천."
   },
   {
     "id": "supply-raccoon-penalty",
-    "name": "[너구리다!!] 술래 벌칙 정하기",
+    "name": "술래 벌칙 정하기",
     "scope": "activity",
-    "activityId": "activity-squirrel",
+    "activityId": "activity-raccoon",
     "status": "todo",
     "staffIds": [],
     "notes": "예: 팔벌려 높이뛰기."
@@ -357,5 +357,16 @@
     "status": "todo",
     "staffIds": [],
     "notes": null
+  },
+  {
+    "id": "supply-mission-explore-materials",
+    "name": "미션·단서·정답 및 진행 자료 준비",
+    "scope": "activity",
+    "activityId": "activity-mission-explore",
+    "status": "todo",
+    "staffIds": [
+      "staff-004"
+    ],
+    "notes": "세부 활동 확정 후 준비물 구체화"
   }
 ]
