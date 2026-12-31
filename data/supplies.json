@@ -9,31 +9,22 @@
     "notes": null
   },
   {
-    "id": "supply-bomb-penalty",
-    "name": "벌칙 정하기",
-    "scope": "activity",
-    "activityId": "activity-bomb",
-    "status": "todo",
-    "staffIds": [],
-    "notes": null
-  },
-  {
     "id": "supply-tictactoe-rules",
-    "name": "규칙 정리",
+    "name": "게임 세부 규칙 확인",
     "scope": "activity",
     "activityId": "activity-tictactoe",
     "status": "todo",
     "staffIds": [],
-    "notes": null
+    "notes": "참고 영상 및 실제 진행 인원에 맞춰 최종 확인."
   },
   {
     "id": "supply-tictactoe-ox",
-    "name": "O/X 표시 소품",
+    "name": "팀별 색상이 구분되는 빙고용 소품 준비",
     "scope": "activity",
     "activityId": "activity-tictactoe",
     "status": "todo",
     "staffIds": [],
-    "notes": null
+    "notes": "납작한 컬러 마커 또는 미니 컬러콘 추천."
   },
   {
     "id": "check-activity-finalize",
@@ -96,5 +87,275 @@
     "staffIds": [],
     "dueDate": "2027-01-11",
     "notes": "찬양 등 진행 시뮬레이션 포함."
+  },
+  {
+    "id": "check-hymns-mr",
+    "name": "찬양 MR 준비",
+    "scope": "common",
+    "activityId": null,
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-bingo-board",
+    "name": "빙고판 준비",
+    "scope": "activity",
+    "activityId": "activity-bingo",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-bingo-pens",
+    "name": "필기구 준비",
+    "scope": "activity",
+    "activityId": "activity-bingo",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-bingo-initials",
+    "name": "성경 인물 초성 퀴즈 목록 작성",
+    "scope": "activity",
+    "activityId": "activity-bingo",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-bingo-display",
+    "name": "초성 제시용 PPT 또는 칠판 준비",
+    "scope": "activity",
+    "activityId": "activity-bingo",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-treasure-questions",
+    "name": "보물찾기 문제 선정",
+    "scope": "activity",
+    "activityId": "activity-treasure",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-treasure-print",
+    "name": "문제지 출력",
+    "scope": "activity",
+    "activityId": "activity-treasure",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-treasure-answers",
+    "name": "진행자용 정답지 제작",
+    "scope": "activity",
+    "activityId": "activity-treasure",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-treasure-prizes",
+    "name": "상품 선정 및 준비",
+    "scope": "activity",
+    "activityId": "activity-treasure",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-sock-sample",
+    "name": "오리 키링 샘플 제작 및 사전 연습",
+    "scope": "activity",
+    "activityId": "activity-sock1",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-sock-material",
+    "name": "양말목 준비",
+    "scope": "activity",
+    "activityId": "activity-sock1",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-sock-keyring",
+    "name": "키링 고리 등 부자재 확인",
+    "scope": "activity",
+    "activityId": "activity-sock1",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-awards-paper",
+    "name": "A5 용지 준비",
+    "scope": "activity",
+    "activityId": "activity-awards",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-awards-pens",
+    "name": "색연필 및 필기구 준비",
+    "scope": "activity",
+    "activityId": "activity-awards",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-bomb-ball",
+    "name": "요술 매직 공 준비",
+    "scope": "activity",
+    "activityId": "activity-bomb",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-bomb-music",
+    "name": "게임 진행용 음악 준비",
+    "scope": "activity",
+    "activityId": "activity-bomb",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-bomb-topics",
+    "name": "단어 주제 목록 준비",
+    "scope": "activity",
+    "activityId": "activity-bomb",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-bingo-run-boundary",
+    "name": "활동 범위 표시 재료 선정 및 준비",
+    "scope": "activity",
+    "activityId": "activity-tictactoe",
+    "status": "todo",
+    "staffIds": [],
+    "notes": "제거할 때 자국이 남지 않는 마스킹테이프 추천."
+  },
+  {
+    "id": "supply-bingo-run-grid",
+    "name": "빙고판 바닥 표시용 테이프 준비",
+    "scope": "activity",
+    "activityId": "activity-tictactoe",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-grain-roles",
+    "name": "역할 배정용 카드 준비",
+    "scope": "activity",
+    "activityId": "activity-grain-weeds",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-smurf-roles",
+    "name": "[스머프] 역할 표시용 이름표 제작",
+    "scope": "activity",
+    "activityId": "activity-squirrel",
+    "status": "todo",
+    "staffIds": [],
+    "notes": "스머프, 고양이, 가가멜, 파파스머프."
+  },
+  {
+    "id": "supply-smurf-attach",
+    "name": "[스머프] 이름표 부착용 재료 준비",
+    "scope": "activity",
+    "activityId": "activity-squirrel",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-smurf-boundary",
+    "name": "[스머프] 활동 범위 표시 재료 선정 및 준비",
+    "scope": "activity",
+    "activityId": "activity-squirrel",
+    "status": "todo",
+    "staffIds": [],
+    "notes": "자국이 남지 않는 마스킹테이프 추천."
+  },
+  {
+    "id": "supply-raccoon-boundary",
+    "name": "[너구리다!!] 활동 범위 표시 재료 선정 및 준비",
+    "scope": "activity",
+    "activityId": "activity-squirrel",
+    "status": "todo",
+    "staffIds": [],
+    "notes": "자국이 남지 않는 마스킹테이프 추천."
+  },
+  {
+    "id": "supply-raccoon-penalty",
+    "name": "[너구리다!!] 술래 벌칙 정하기",
+    "scope": "activity",
+    "activityId": "activity-squirrel",
+    "status": "todo",
+    "staffIds": [],
+    "notes": "예: 팔벌려 높이뛰기."
+  },
+  {
+    "id": "supply-biblequiz-questions",
+    "name": "성경 퀴즈 및 OX 문제 선정",
+    "scope": "activity",
+    "activityId": "activity-biblequiz",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-biblequiz-answers",
+    "name": "정답 및 해설 정리",
+    "scope": "activity",
+    "activityId": "activity-biblequiz",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-biblequiz-ppt",
+    "name": "퀴즈 진행용 PPT 제작",
+    "scope": "activity",
+    "activityId": "activity-biblequiz",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-versecard-paper",
+    "name": "A5 용지 준비",
+    "scope": "activity",
+    "activityId": "activity-versecard",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
+  },
+  {
+    "id": "supply-versecard-pens",
+    "name": "색연필 및 필기구 준비",
+    "scope": "activity",
+    "activityId": "activity-versecard",
+    "status": "todo",
+    "staffIds": [],
+    "notes": null
   }
 ]

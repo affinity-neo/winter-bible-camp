@@ -32,8 +32,8 @@ with sync_playwright() as p:
     page.locator('#nav a[href="#supplies"]').click()
     assert page.get_by_text("전체 체크리스트",exact=True).count()==1
     assert page.locator('main input[type="checkbox"]').count()==0
-    page.locator(".activity-supplies summary").filter(has_text="인간 틱택토").click()
-    assert page.get_by_text("O/X 표시 소품", exact=True).is_visible()
+    page.locator(".activity-supplies summary").filter(has_text="빙고 달리기").click()
+    assert page.get_by_text("팀별 색상이 구분되는 빙고용 소품 준비", exact=True).is_visible()
     page.set_viewport_size({"width":375,"height":812})
     page.locator('#nav a[href="#schedule"]').click()
     page.locator('[data-select-day="2027-01-13"]').click()

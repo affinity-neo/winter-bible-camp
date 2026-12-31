@@ -25,7 +25,11 @@
     "leadId": "staff-005",
     "assistantIds": [],
     "description": null,
-    "steps": [],
+    "steps": [
+      "참가자에게 빙고판을 나누어 주고 성경 인물 빙고를 진행한다.",
+      "제시된 초성을 보고 해당하는 성경 인물의 이름을 맞힌다.",
+      "빙고 완성 여부와 정답을 확인한다."
+    ],
     "rules": [],
     "links": [],
     "cautions": null,
@@ -41,7 +45,12 @@
     "leadId": "staff-003",
     "assistantIds": [],
     "description": null,
-    "steps": [],
+    "steps": [
+      "활동 장소 곳곳에 문제지를 숨겨 놓는다.",
+      "참가자들은 숨겨진 문제지를 찾는다.",
+      "발견한 문제의 정답을 진행자에게 말한다.",
+      "정답을 맞히면 상품을 증정한다."
+    ],
     "rules": [],
     "links": [],
     "cautions": null,
@@ -73,7 +82,11 @@
     "leadId": "staff-004",
     "assistantIds": [],
     "description": null,
-    "steps": [],
+    "steps": [
+      "완성된 샘플을 보여 주고 제작 방법을 설명한다.",
+      "양말목을 활용하여 오리 모양을 만든다.",
+      "키링을 완성한다."
+    ],
     "rules": [],
     "links": [
       {
@@ -174,7 +187,12 @@
     "leadId": "staff-003",
     "assistantIds": [],
     "description": null,
-    "steps": [],
+    "steps": [
+      "자신의 옆 사람에게 줄 상장을 만든다.",
+      "상대방의 장점과 칭찬하고 싶은 내용을 담아 상장을 꾸민다.",
+      "발표 시간에 상장 내용을 소개하고, 칭찬의 말과 함께 상대방에게 상장을 전달한다.",
+      "모든 참가자가 칭찬을 주고받을 수 있도록 릴레이 형식으로 진행한다."
+    ],
     "rules": [],
     "links": [],
     "cautions": null,
@@ -206,15 +224,21 @@
     "leadId": "staff-005",
     "assistantIds": [],
     "description": null,
-    "steps": [],
+    "steps": [
+      "참가자들은 원형으로 둘러앉는다.",
+      "진행자가 주제를 제시하고 음악을 재생한다.",
+      "공을 받은 참가자는 주제에 맞는 단어를 말한 후 옆 사람에게 공을 넘긴다.",
+      "진행자가 음악을 멈췄을 때 공을 가지고 있는 사람이 탈락한다.",
+      "주제를 바꾸어 게임을 반복한다."
+    ],
     "rules": [],
     "links": [],
     "cautions": null,
-    "notes": null
+    "notes": "주제 예시: 과일, 동물, 성경 인물, 음식, 나라 이름 등. 음악 재생 및 정지는 활동 담당자가 맡는다."
   },
   {
     "id": "activity-tictactoe",
-    "title": "인간 틱택토",
+    "title": "빙고 달리기",
     "type": "program",
     "date": "2027-01-13",
     "start": "14:45",
@@ -222,9 +246,18 @@
     "leadId": "staff-003",
     "assistantIds": [],
     "description": null,
-    "steps": [],
+    "steps": [
+      "바닥에 3×3 빙고판을 설치하고 참가자를 두 팀으로 나눈다.",
+      "각 팀은 정해진 순서에 따라 달려가 팀의 색상 소품을 빙고판에 놓는다.",
+      "같은 색상의 소품을 가로, 세로, 대각선 중 한 줄에 먼저 배열하는 팀이 승리한다."
+    ],
     "rules": [],
-    "links": [],
+    "links": [
+      {
+        "label": "빙고 달리기 참고 영상",
+        "url": "https://youtu.be/cAUj8uwhCE4?si=3wzi94KWs1mPLz8m"
+      }
+    ],
     "cautions": null,
     "notes": null
   },
@@ -331,7 +364,7 @@
       }
     ],
     "cautions": null,
-    "notes": null
+    "notes": "활동 미확정: 스머프 술래잡기와 너구리다!! 중 한 가지를 선택한다. 세부 진행 규칙은 활동 선정 후 정리한다. 두 후보의 준비물을 구분하여 확인한다."
   },
   {
     "id": "activity-biblequiz",
@@ -343,7 +376,12 @@
     "leadId": "staff-003",
     "assistantIds": [],
     "description": null,
-    "steps": [],
+    "steps": [
+      "PPT를 활용해 성경 퀴즈 문제를 제시한다.",
+      "참가자들이 정답을 맞히도록 한다.",
+      "OX 퀴즈는 참가자들이 정답이라고 생각하는 방향을 선택하도록 한다.",
+      "정답과 해설을 안내한다."
+    ],
     "rules": [],
     "links": [],
     "cautions": null,
@@ -359,7 +397,11 @@
     "leadId": "staff-004",
     "assistantIds": [],
     "description": null,
-    "steps": [],
+    "steps": [
+      "자신의 2027년 올해의 말씀을 확인한다.",
+      "말씀의 의미를 생각하고 이를 표현할 일러스트를 구상한다.",
+      "말씀과 그림을 담은 나만의 일러스트 카드를 완성한다."
+    ],
     "rules": [],
     "links": [
       {
@@ -448,10 +490,16 @@
     "assistantIds": [],
     "description": null,
     "steps": [],
-    "rules": [],
+    "rules": [
+      "진행자가 참가자들에게 비밀리에 역할을 배정한다.",
+      "밤이 되면 가라지가 제거할 알곡을 선택한다.",
+      "낮이 되면 참가자들은 토론을 통해 가라지로 의심되는 사람을 찾는다.",
+      "투표를 통해 한 사람을 탈락시킨다.",
+      "모든 가라지를 찾아내면 알곡이 승리하고, 가라지의 수가 알곡의 수와 같아지면 가라지가 승리한다."
+    ],
     "links": [],
     "cautions": null,
-    "notes": null
+    "notes": "기존 마피아 게임의 방식을 따르되 시민을 알곡, 마피아를 가라지로 부른다."
   },
   {
     "id": "activity-worship13",

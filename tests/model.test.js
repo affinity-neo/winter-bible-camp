@@ -24,7 +24,8 @@ test('revised cleanup, evening sequence and reference links',()=>{
  ]);
  assert.deepEqual([find('activity-boardgames14').start,find('activity-boardgames14').end,find('activity-shower14').start,find('activity-shower14').end],['18:00','20:15','20:15','21:15']);
  assert.ok(find('activity-versecard').links.some(x=>x.url==='https://studyay.github.io/2027TPC/'));
- for(const id of ['activity-sock1','activity-squirrel']){assert.equal(find(id).notes,null);assert.ok(find(id).links.length>0);}
+ for(const id of ['activity-sock1','activity-squirrel']){assert.ok(find(id).links.length>0);}
+ assert.equal(find('activity-sock1').notes,null);
  assert.deepEqual(conflicts(all,base.absences),[]);
 });
 
@@ -39,5 +40,22 @@ test('confirmed staff absences, colours and renamed activities',()=>{
  assert.deepEqual(find('activity-sock1').links.map(x=>x.url),['https://youtu.be/QKk6-dXh-rg?si=xyjDupS-5bAaVUOQ']);
  assert.equal(find('activity-squirrel').title,'스머프 술래잡기 or 너구리다!!');
  assert.deepEqual(find('activity-squirrel').links.map(x=>x.url),['https://youtu.be/zTJC9r8pAAE?si=31FBBdAPRE6kVIZg','https://youtu.be/zZCrRA1-nEk?si=WkLMJ5ulNYwnS1hF']);
- assert.equal(find('activity-tictactoe').title,'인간 틱택토');
+ assert.equal(find('activity-tictactoe').title,'빙고 달리기');
+});
+
+test('approved activity instructions and supplies; no bomb penalty; two candidate games remain undecided',()=>{
+ const find=id=>base.schedule.find(x=>x.id===id), supplies=id=>base.supplies.filter(x=>x.activityId===id);
+ for(const id of ['activity-bingo','activity-treasure','activity-sock1','activity-awards','activity-bomb','activity-tictactoe','activity-biblequiz','activity-versecard']){
+  assert.ok(find(id).steps.length>=3,id); assert.ok(supplies(id).length>=2,id);
+ }
+ assert.ok(base.supplies.some(x=>x.scope==='common'&&x.name==='찬양 MR 준비'));
+ assert.equal(supplies('activity-bomb').length,3);
+ assert.ok(supplies('activity-bomb').every(x=>!x.name.includes('벌칙')));
+ assert.ok(find('activity-bomb').steps.some(x=>x.includes('탈락')));
+ assert.ok(find('activity-grain-weeds').rules.length>=5); assert.match(find('activity-grain-weeds').notes,/시민을 알곡/);
+ assert.ok(find('activity-tictactoe').links.some(x=>x.url==='https://youtu.be/cAUj8uwhCE4?si=3wzi94KWs1mPLz8m'));
+ assert.ok(supplies('activity-tictactoe').some(x=>x.name.includes('팀별 색상')));
+ assert.match(find('activity-squirrel').notes,/활동 미확정/);
+ assert.equal(find('activity-squirrel').steps.length,0);
+ assert.ok(supplies('activity-squirrel').some(x=>x.name.includes('[너구리다!!] 술래 벌칙')));
 });
