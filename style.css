@@ -118,12 +118,10 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 38px 64px; }
 .meal-day > h2 { margin: 0 0 12px 1px; font-size: 17px; font-weight: 650; letter-spacing: -.035em; }
 .meal-card, .list-card { background: #fff; border: 1px solid #ebebee; border-radius: var(--radius); overflow: hidden; }
 .meal-cell {
-  display: block; width: 100%; border: 0; padding: 22px; text-align: left; background: none;
-  cursor: pointer; transition: background .15s ease;
+  display: block; width: 100%; padding: 22px; text-align: left;
 }
 .meal-cell + .meal-cell { border-top: 1px solid var(--line); }
-.meal-cell:hover { background: #fbfbfc; }
-.meal-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 17px; font-weight: 650; letter-spacing: -.035em; }
+.meal-heading { display: flex; justify-content: space-between; align-items: center; margin: 0 0 18px; font-size: 17px; font-weight: 650; letter-spacing: -.035em; }
 .meal-line { display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 8px; align-items: baseline; font-size: 14px; line-height: 1.5; }
 .meal-line + .meal-line { margin-top: 10px; }
 .field-label { color: #62626a; font-size: 13px; font-weight: 550; }

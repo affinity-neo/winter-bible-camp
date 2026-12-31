@@ -12,7 +12,7 @@ with sync_playwright() as p:
     page.locator(".calendar").wait_for()
     assert page.locator("#nav a").count()==3
     assert page.locator(".staff-toggle").count()==5
-    assert page.locator(".event").count()==34
+    assert page.locator(".event").count()==36
     assert page.locator(".day-head").count()==3
     assert page.locator(".sidebar").count()==0
     count=page.locator(".event").count()
@@ -26,10 +26,9 @@ with sync_playwright() as p:
     assert page.locator(".meal-day").count()==3
     assert page.locator(".meal-cell").count()==6
     page.locator(".meal-cell").first.click()
-    assert page.locator("dialog").is_visible()
-    assert "메뉴" in page.locator("dialog").inner_text()
-    assert not any(x in page.locator("dialog").inner_text() for x in ["조리", "배식", "정리"])
-    page.keyboard.press("Escape")
+    assert not page.locator("dialog").is_visible()
+    assert "메뉴" in page.locator(".meal-cell").first.inner_text()
+    assert page.locator(".meal-cell button, .meal-cell[data-activity]").count()==0
     page.locator('#nav a[href="#supplies"]').click()
     assert page.get_by_text("전체 체크리스트",exact=True).count()==1
     assert page.locator('main input[type="checkbox"]').count()==0
@@ -42,5 +41,5 @@ with sync_playwright() as p:
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     assert page.locator("#nav a").count()==3
     assert not errors,errors
-    print("PASS: three menus, five staff, 34 schedule blocks, details, meals, read-only supplies and mobile layout")
+    print("PASS: three menus, five staff, 36 schedule blocks, details, meals, read-only supplies and mobile layout")
     browser.close()

@@ -64,7 +64,7 @@ function mealsPage() {
   const cards = days.map(d => {
     const meals = Object.keys(MEAL).map(k => {
       const m = mealFor(d,k);
-      return '<button class="meal-cell" type="button" data-activity="'+esc(m.id)+'"><span class="meal-heading">'+MEAL[k]+'<span class="chevron" aria-hidden="true"></span></span><span class="meal-line"><span class="field-label">메뉴</span><span>'+menuLine(m)+'</span></span><span class="meal-line"><span class="field-label">담당자</span><span>'+peopleLine(people(m))+'</span></span></button>';
+      return '<section class="meal-cell"><h3 class="meal-heading">'+MEAL[k]+'</h3><div class="meal-line"><span class="field-label">메뉴</span><span>'+menuLine(m)+'</span></div><div class="meal-line"><span class="field-label">담당자</span><span>'+peopleLine(people(m))+'</span></div></section>';
     }).join('');
     return '<article class="meal-day"><h2>'+dateLabel(d)+'</h2><div class="meal-card">'+meals+'</div></article>';
   }).join('');
@@ -87,7 +87,10 @@ function section(t,body) { return '<section class="detail-section"><h3>'+t+'</h3
 function detailBody(a) {
   const items = linkedSup(a), links = arr(a.links).filter(l => safeUrl(l.url));
   const ul = x => '<ul>'+arr(x).map(v => '<li>'+esc(v)+'</li>').join('')+'</ul>';
-  const meta = '<dl class="info-list">'+(a.isMeal ? row('메뉴',menuLine(a)) : '')+row('담당자',peopleLine(people(a)))+'</dl>';
+  const assigned = people(a);
+  const needsLeader = !(a.title.startsWith('정리') || a.title === '마침기도') || assigned.length > 0;
+  const fields = (a.isMeal ? row('메뉴',menuLine(a)) : '')+(needsLeader ? row('담당자',peopleLine(assigned)) : '');
+  const meta = fields ? '<dl class="info-list">'+fields+'</dl>' : '';
   if (a.isMeal) return meta;
   const extra = (a.description ? section('활동 설명 및 진행 방법','<p>'+esc(a.description)+'</p>') : '')
     +(arr(a.steps).length ? section('진행 순서',ul(a.steps)) : '')

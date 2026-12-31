@@ -48,6 +48,22 @@
     "notes": null
   },
   {
+    "id": "activity-cleanup12-treasure",
+    "title": "정리",
+    "type": "common",
+    "date": "2027-01-12",
+    "start": "15:45",
+    "end": "16:00",
+    "leadId": null,
+    "assistantIds": [],
+    "description": null,
+    "steps": [],
+    "rules": [],
+    "links": [],
+    "cautions": null,
+    "notes": null
+  },
+  {
     "id": "activity-sock1",
     "title": "꽃 머리끈 & 반지 만들기",
     "type": "program",
@@ -66,7 +82,23 @@
       }
     ],
     "cautions": null,
-    "notes": "참고 영상: https://youtu.be/BMExu_L4Mm4?si=CITGPrffCmDQQ-El"
+    "notes": null
+  },
+  {
+    "id": "activity-cleanup12-craft",
+    "title": "정리",
+    "type": "common",
+    "date": "2027-01-12",
+    "start": "19:30",
+    "end": "19:45",
+    "leadId": null,
+    "assistantIds": [],
+    "description": null,
+    "steps": [],
+    "rules": [],
+    "links": [],
+    "cautions": null,
+    "notes": null
   },
   {
     "id": "activity-shower12",
@@ -107,7 +139,7 @@
     "date": "2027-01-12",
     "start": "21:15",
     "end": "21:45",
-    "leadId": "staff-004",
+    "leadId": null,
     "assistantIds": [],
     "description": null,
     "steps": [],
@@ -155,7 +187,7 @@
     "date": "2027-01-13",
     "start": "13:30",
     "end": "13:45",
-    "leadId": "staff-004",
+    "leadId": null,
     "assistantIds": [],
     "description": null,
     "steps": [],
@@ -203,7 +235,7 @@
     "date": "2027-01-13",
     "start": "15:45",
     "end": "16:00",
-    "leadId": "staff-004",
+    "leadId": null,
     "assistantIds": [],
     "description": null,
     "steps": [],
@@ -217,8 +249,8 @@
     "title": "샤워 및 휴식",
     "type": "rest",
     "date": "2027-01-13",
-    "start": "16:00",
-    "end": "17:00",
+    "start": "18:55",
+    "end": "19:55",
     "leadId": null,
     "assistantIds": [],
     "description": null,
@@ -233,8 +265,8 @@
     "title": "기도 모임",
     "type": "worship",
     "date": "2027-01-13",
-    "start": "18:45",
-    "end": "19:30",
+    "start": "16:00",
+    "end": "17:00",
     "leadId": "staff-005",
     "assistantIds": [],
     "description": null,
@@ -249,9 +281,9 @@
     "title": "정리 / 마침기도",
     "type": "common",
     "date": "2027-01-13",
-    "start": "19:30",
-    "end": "19:55",
-    "leadId": "staff-003",
+    "start": "18:30",
+    "end": "18:55",
+    "leadId": null,
     "assistantIds": [],
     "description": null,
     "steps": [],
@@ -295,7 +327,7 @@
       }
     ],
     "cautions": null,
-    "notes": "참고 자료: https://share.google/7XPUs09tNnnopw570"
+    "notes": null
   },
   {
     "id": "activity-biblequiz",
@@ -325,7 +357,12 @@
     "description": null,
     "steps": [],
     "rules": [],
-    "links": [],
+    "links": [
+      {
+        "label": "2027 올해의 말씀 일러스트 관련 자료",
+        "url": "https://studyay.github.io/2027TPC/"
+      }
+    ],
     "cautions": null,
     "notes": null
   },
@@ -336,7 +373,7 @@
     "date": "2027-01-14",
     "start": "16:45",
     "end": "17:00",
-    "leadId": "staff-005",
+    "leadId": null,
     "assistantIds": [],
     "description": null,
     "steps": [],
@@ -350,8 +387,8 @@
     "title": "샤워 및 휴식",
     "type": "rest",
     "date": "2027-01-14",
-    "start": "18:00",
-    "end": "19:00",
+    "start": "20:15",
+    "end": "21:15",
     "leadId": null,
     "assistantIds": [],
     "description": null,
@@ -366,8 +403,8 @@
     "title": "보드게임",
     "type": "program",
     "date": "2027-01-14",
-    "start": "19:00",
-    "end": "21:15",
+    "start": "18:00",
+    "end": "20:15",
     "leadId": "staff-003",
     "assistantIds": [],
     "description": null,

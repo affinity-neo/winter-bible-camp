@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load.js';
 import {fixture} from './fixture.js';
-import {validate,dates,activities,conflicts,progress,live,stamp,range,placement,lanes,safeUrl,pendingCount} from '../model.js';
+import {validate,dates,activities,conflicts,progress,live,stamp,range,placement,lanes,safeUrl,pendingCount,people,ordered} from '../model.js';
 const base=load(),d=fixture(base),a=activities(d),t=(date,time)=>stamp(date,time);
-test('production data and fixture validate; dates, five staff and six meal slots',()=>{assert.deepEqual(validate(base),[]);assert.deepEqual(validate(d),[]);assert.equal(dates(base.camp).length,3);assert.equal(base.staff.length,5);assert.equal(base.schedule.length,28);assert.equal(base.meals.length,6);});
+test('production data and fixture validate; dates, five staff and six meal slots',()=>{assert.deepEqual(validate(base),[]);assert.deepEqual(validate(d),[]);assert.equal(dates(base.camp).length,3);assert.equal(base.staff.length,5);assert.equal(base.schedule.length,30);assert.equal(base.meals.length,6);});
 test('activity and absence sources are independent; primary and assistant clashes; touching endpoints excluded',()=>{const c=conflicts(a,d.absences);assert.deepEqual(c.map(x=>[x.staffId,x.minutes]),[['staff-001',30],['staff-002',30]]);assert.equal(a.length,11);assert.equal(conflicts(a,d.absences).length,2);});
 test('time positions are proportional and overlapping lanes remain separate',()=>{const r=range(d.camp,a,d.absences),p=placement(a.find(x=>x.id==='test-a'),r);assert.equal(r.start,8);assert.equal(r.end,23);assert.ok(Math.abs(p.top-60/900*100)<1e-10);assert.ok(Math.abs(p.height-90/900*100)<1e-10);assert.equal(lanes(a.filter(x=>x.id==='test-a'||x.id==='test-e')).every(x=>x.count===2),true);});
 test('readiness counts completed items; empty is null',()=>{assert.deepEqual(progress(d.supplies),{total:2,done:1,percent:50});assert.deepEqual(progress([]),{total:0,done:0,percent:null});});
@@ -13,3 +13,17 @@ test('meal edits reflected in activity source and conflict checks',()=>{const x=
 test('invalid references, inverted times, duplicate IDs and unsafe links rejected',()=>{const x=structuredClone(d);x.schedule[0].leadId='missing';x.schedule[0].end='08:00';x.schedule[1].id=x.schedule[0].id;x.schedule[0].links[0].url='javascript:alert(1)';assert.ok(validate(x).length>=4);assert.equal(safeUrl('javascript:alert(1)'),null);assert.equal(safeUrl('https://example.com'),'https://example.com/');});
 test('notices are retained only as a change log',()=>{assert.equal(pendingCount(base),0);assert.equal(base.notices.notices.length,0);assert.ok(base.notices.changes.length>=4);});
 test('midnight endpoint works and 24:00 cannot start an activity',()=>{const x=structuredClone(d);x.schedule[0].start='23:00';x.schedule[0].end='24:00';assert.deepEqual(validate(x),[]);assert.equal(stamp('2027-01-12','24:00'),stamp('2027-01-13','00:00'));x.schedule[0].start='24:00';assert.ok(validate(x).length);});
+
+test('revised cleanup, evening sequence and reference links',()=>{
+ const all=activities(base), find=id=>all.find(x=>x.id===id);
+ assert.ok(all.filter(x=>x.title.startsWith('정리')||x.title==='마침기도').every(x=>people(x).length===0));
+ assert.deepEqual([find('activity-cleanup12-treasure').start,find('activity-cleanup12-treasure').end],['15:45','16:00']);
+ assert.deepEqual([find('activity-cleanup12-craft').start,find('activity-cleanup12-craft').end],['19:30','19:45']);
+ assert.deepEqual(ordered(all.filter(x=>x.date==='2027-01-13'&&x.start>='14:45')).map(x=>[x.id,x.start,x.end]),[
+  ['activity-tictactoe','14:45','15:45'],['activity-cleanup13b','15:45','16:00'],['activity-prayer13','16:00','17:00'],['meal-13-dinner','17:00','18:00'],['activity-grain-weeds','18:00','18:30'],['activity-closing13','18:30','18:55'],['activity-shower13','18:55','19:55'],['activity-worship13','20:00','22:00']
+ ]);
+ assert.deepEqual([find('activity-boardgames14').start,find('activity-boardgames14').end,find('activity-shower14').start,find('activity-shower14').end],['18:00','20:15','20:15','21:15']);
+ assert.ok(find('activity-versecard').links.some(x=>x.url==='https://studyay.github.io/2027TPC/'));
+ for(const id of ['activity-sock1','activity-squirrel']){assert.equal(find(id).notes,null);assert.ok(find(id).links.length>0);}
+ assert.deepEqual(conflicts(all,base.absences),[]);
+});
