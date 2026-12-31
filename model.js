@@ -39,9 +39,9 @@ export function provisionSummary(provisions){
  for(const g of [...(provisions?.daily??[]),...(provisions?.rewards??[])])for(const i of g.items){
   const key=i.productId+'/'+(i.variant??'');used.set(key,(used.get(key)??0)+i.quantity);
  }
- const amount=g=>g.items.reduce((sum,i)=>{const p=products.get(i.productId);return sum+(p?.quantity?p.price/p.quantity*i.quantity:0);},0);
- const total=[...products.values()].reduce((sum,p)=>sum+p.price,0);
- const food=[...products.values()].filter(p=>p.category==='food').reduce((sum,p)=>sum+p.price,0);
+ const amount=g=>g.items.reduce((sum,i)=>{const p=products.get(i.productId);return sum+(p?.quantity&&!p.inStock?p.price/p.quantity*i.quantity:0);},0);
+ const total=[...products.values()].filter(p=>!p.inStock).reduce((sum,p)=>sum+p.price,0);
+ const food=[...products.values()].filter(p=>p.category==='food'&&!p.inStock).reduce((sum,p)=>sum+p.price,0);
  return {products,used,amount,total,food,items:total-food};
 }
 export function validateProvisions(d){
@@ -53,14 +53,17 @@ export function validateProvisions(d){
   if(typeof x.id!=='string'||ids.has(x.id))errors.push('구매 품목 ID 오류: '+x.id);
   ids.add(x.id);productMap.set(x.id,x);
   if(!x.name||!['food','item'].includes(x.category)||!Number.isInteger(x.price)||x.price<0||!(x.quantity===null||Number.isInteger(x.quantity)&&x.quantity>0))errors.push('구매 품목 정보 오류: '+x.id);
+  if(x.inStock!==undefined&&typeof x.inStock!=='boolean')errors.push('재고 표시 오류: '+x.id);
   if(x.link&&!safeUrl(x.link))errors.push('구매 링크 오류: '+x.id);
   if(!Array.isArray(x.variants))errors.push('구매 품목 세부 구성 오류: '+x.id);
-  else if(x.variants.length&&(new Set(x.variants.map(v=>v.id)).size!==x.variants.length||x.variants.some(v=>!v.id||!v.name||!Number.isInteger(v.quantity)||v.quantity<=0)||x.variants.reduce((a,v)=>a+v.quantity,0)!==x.quantity))errors.push('구매 품목 세부 수량 오류: '+x.id);
+  else if(x.variants.length&&(new Set(x.variants.map(v=>v.id)).size!==x.variants.length||x.variants.some(v=>!v.id||!v.name||!Number.isInteger(v.quantity)||v.quantity<=0||(v.link&&!safeUrl(v.link)))||x.variants.reduce((a,v)=>a+v.quantity,0)!==x.quantity))errors.push('구매 품목 세부 수량 오류: '+x.id);
  }
  const used=new Map();
  for(const [type,groups] of [['daily',p.daily],['rewards',p.rewards]])for(const g of groups){
   if(!g.id||groupIds.has(g.id)||!g.title||!Array.isArray(g.items))errors.push('배분 항목 오류: '+g.id);
   groupIds.add(g.id);
+  if(g.questionCount!=null&&(!Number.isInteger(g.questionCount)||g.questionCount<=0||g.items.some(i=>i.quantity%g.questionCount!==0)))errors.push('문제별 상품 수량 오류: '+g.id);
+  if(g.recipientCount!=null&&(!Number.isInteger(g.recipientCount)||g.recipientCount<=0||g.items.some(i=>i.quantity%g.recipientCount!==0)))errors.push('팀 상품 수량 오류: '+g.id);
   if(type==='daily'&&!days.includes(g.date)||type==='rewards'&&!actIds.has(g.activityId))errors.push('배분 날짜/활동 참조 오류: '+g.id);
   for(const i of g.items??[]){
    const x=productMap.get(i.productId);

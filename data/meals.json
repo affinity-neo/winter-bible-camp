@@ -91,6 +91,7 @@
     "end": null,
     "menu": [
       "초코송이",
+      "카스타드",
       "애플망고 젤리"
     ],
     "cooks": [],
@@ -106,16 +107,13 @@
     "mealType": "snack",
     "start": "19:00",
     "end": "19:30",
-    "menu": [
-      "과일 주스",
-      "초코파이 또는 카스타드"
-    ],
+    "menu": [],
     "cooks": [],
     "servers": [],
     "cleaners": [],
     "ingredients": [],
     "cautions": null,
-    "notes": null
+    "notes": "저녁 별도 간식팩 없음. 간식 타임은 유지."
   },
   {
     "id": "meal-14-snack",
@@ -124,7 +122,7 @@
     "start": null,
     "end": null,
     "menu": [
-      "초코파이 또는 카스타드",
+      "초코파이",
       "애플망고 젤리",
       "쌀과자"
     ],

@@ -41,8 +41,16 @@ with sync_playwright() as p:
     assert page.get_by_role("heading",name="간식",exact=True).count()==3
     assert page.get_by_role("heading",name="활동별 상품",exact=True).count()==1
     assert page.get_by_role("heading",name="구매 목록 및 예산",exact=True).count()==1
-    assert page.get_by_text("72,850원",exact=True).count()==1
-    assert page.get_by_text("보물찾기 · 4단계 (최상급)",exact=True).count()==1
+    assert page.get_by_text("63,850원",exact=True).count()==1
+    assert page.get_by_text("4단계 · 최상급 · 1문제",exact=True).count()==1
+    assert page.locator('.purchase-row').count()==11
+    assert page.locator('.purchase-row a[href^="https://www.coupang.com/"]').count()==9
+    assert all("?" not in x for x in page.locator('.purchase-row a[href^="https://www.coupang.com/"]').evaluate_all("(els)=>els.map(e=>e.href)"))
+    assert page.get_by_text("재고 있음 · 추가 구매 없음",exact=True).count()==2
+    assert page.locator(".reward-activity").filter(has_text="성경 인물 빙고").count()==0
+    assert page.locator(".daily-group").count()==3
+    assert not page.get_by_text("쌀과자 제외",exact=False).count()
+    assert page.locator(".allocation-label, .allocation-note, .allocation-cost").count()==0
     page.locator(".meal-cell").first.click()
     assert not page.locator("dialog").is_visible()
     assert "메뉴" in page.locator(".meal-cell").first.inner_text()
@@ -58,6 +66,8 @@ with sync_playwright() as p:
     assert page.locator(".day-column.selected").count()==1
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     assert page.locator("#nav a").count()==3
+    page.locator('#nav a[href="#meals"]').click()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     assert not errors,errors
     print("PASS: three menus, five staff, 33 schedule blocks, details, meals, read-only supplies and mobile layout")
     browser.close()

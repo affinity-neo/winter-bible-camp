@@ -68,7 +68,9 @@ test('new requested schedule slots and independent calendar intervals',()=>{
  for(const [id,date,start,end] of [
   ['activity-versecard','2027-01-12','16:00','17:00'],
   ['activity-shower12','2027-01-12','22:00','23:00'],
-  ['activity-squirrel','2027-01-13','12:15','13:30'],
+  ['activity-bomb','2027-01-13','12:00','13:00'],
+  ['activity-squirrel','2027-01-13','13:15','14:30'],
+  ['activity-tictactoe','2027-01-13','14:45','15:45'],
   ['activity-awards','2027-01-13','18:00','19:00'],
   ['activity-shower13','2027-01-13','22:00','23:00'],
   ['activity-raccoon','2027-01-14','12:15','13:30'],
@@ -90,20 +92,32 @@ test('daily snack meal cards, only day two scheduled',()=>{
   ['2027-01-13','19:00','19:30','간식 타임'],
   ['2027-01-14',null,null,'간식 타임']
  ]);
- assert.ok(snacks.every(x=>x.menu.length>0));
+ assert.deepEqual(snacks.map(x=>x.menu),[['초코송이','카스타드','애플망고 젤리'],[],['초코파이','애플망고 젤리','쌀과자']]);
 });
 
-test('purchase totals and allocations use supplied stock exactly without duplicate costs',()=>{
+test('purchase totals exclude stocked notebooks; quantities cover revised prize plan',()=>{
  const p=base.provisions,s=provisionSummary(p);
- assert.equal(s.total,72850);assert.equal(s.food,45970);assert.equal(s.items,26880);
- assert.equal(s.used.get('pen/'),12);assert.equal(s.used.get('notebook/'),2);assert.equal(s.used.get('eraser/'),5);
- assert.equal(s.used.get('puzzle/'),2);assert.equal(s.used.get('juice/'),16);
+ assert.equal(s.total,63850);assert.equal(s.food,45970);assert.equal(s.items,17880);
+ const notebook=p.products.find(x=>x.id==='notebook');
+ assert.equal(notebook.inStock,true);
+ assert.deepEqual(notebook.variants.map(v=>v.link),['https://marpple.shop/kr/affinity_universe/products/23887706','https://marpple.shop/kr/affinity_universe/products/23887771']);
+ assert.ok(p.products.filter(x=>x.link?.includes('coupang.com')).every(x=>/^https:\/\/www\.coupang\.com\/vp\/products\/\d+$/.test(x.link)));
+ assert.equal(s.used.get('pen/'),8);assert.equal(s.used.get('notebook/a'),1);assert.equal(s.used.get('notebook/b'),1);assert.equal(s.used.get('eraser/'),4);
+ assert.equal(s.used.get('puzzle/'),2);assert.equal(s.used.get('juice/'),8);
  assert.equal(s.used.get('pie/chocopie'),12);assert.equal(s.used.get('pie/custard'),12);
- assert.equal(s.used.get('snacks/whale'),9);assert.equal(s.used.get('snacks/choco'),9);
- assert.equal(s.used.get('tart/'),18);assert.equal(s.used.get('mango/'),60);assert.equal(s.used.get('rice/'),44);
+ assert.equal(s.used.get('snacks/whale'),9);assert.equal(s.used.get('snacks/choco'),8);
+ assert.equal(s.used.get('tart/'),23);assert.equal(s.used.get('mango/'),109);assert.equal(s.used.get('rice/'),72);
  assert.equal(p.daily.find(g=>g.id==='welcome').items.some(x=>x.productId==='rice'),false);
- assert.equal(p.rewards.filter(x=>x.activityId==='activity-treasure').length,4);
- assert.match(p.rewards.find(x=>x.id==='bingo').notes,/1등을 별도로 정하지 않음/);
+ assert.deepEqual(p.daily.map(g=>g.id),['welcome','day2-pack','day3-pack']);
+ assert.deepEqual(p.daily.flatMap(g=>g.items.filter(x=>x.productId==='pie').map(x=>[g.date,x.variant,x.quantity])),[['2027-01-12','custard',8],['2027-01-14','chocopie',8]]);
+ const treasure=p.rewards.filter(x=>x.activityId==='activity-treasure');
+ assert.deepEqual(treasure.map(x=>x.questionCount),[20,40,9,1]);
+ assert.ok(treasure.every(g=>g.items.every(i=>i.productId!=='pen')));
+ assert.deepEqual(treasure.at(-1).items,[{productId:'puzzle',quantity:1}]);
+ assert.ok(!p.rewards.some(x=>x.id==='bingo'||x.activityId==='activity-tictactoe'));
+ const bomb=p.rewards.filter(x=>x.activityId==='activity-bomb');
+ assert.deepEqual(bomb.map(x=>x.recipient),['1등','2등','3등','4등']);
+ assert.ok(bomb.every(g=>g.items.filter(x=>x.productId==='pie').length===2));
  const invalid=structuredClone(base);invalid.provisions.daily[0].items[0].quantity=100;
  assert.ok(validate(invalid).some(x=>x.includes('구매 수량 초과')));
 });
