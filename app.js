@@ -1,4 +1,4 @@
-import { MEAL, dates, people, activities, timed, ordered, range, placement, lanes, safeUrl, validate, provisionSummary } from './model.js';
+import { MEAL, dates, people, activities, timed, ordered, range, placement, lanes, safeUrl, validate, provisionSummary } from './model.js?v=20270101-provisions';
 
 const $ = s => document.querySelector(s);
 const main = $('#main'), dialog = $('#detail');
