@@ -82,5 +82,47 @@
     "ingredients": [],
     "cautions": null,
     "notes": null
+  },
+  {
+    "id": "meal-12-snack",
+    "date": "2027-01-12",
+    "mealType": "snack",
+    "start": null,
+    "end": null,
+    "menu": [],
+    "cooks": [],
+    "servers": [],
+    "cleaners": [],
+    "ingredients": [],
+    "cautions": null,
+    "notes": null
+  },
+  {
+    "id": "meal-13-snack",
+    "date": "2027-01-13",
+    "mealType": "snack",
+    "start": "19:00",
+    "end": "19:30",
+    "menu": [],
+    "cooks": [],
+    "servers": [],
+    "cleaners": [],
+    "ingredients": [],
+    "cautions": null,
+    "notes": null
+  },
+  {
+    "id": "meal-14-snack",
+    "date": "2027-01-14",
+    "mealType": "snack",
+    "start": null,
+    "end": null,
+    "menu": [],
+    "cooks": [],
+    "servers": [],
+    "cleaners": [],
+    "ingredients": [],
+    "cautions": null,
+    "notes": null
   }
 ]

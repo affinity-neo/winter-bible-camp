@@ -12,11 +12,11 @@ test('three routes, separate absence filter, activity detail and read-only suppl
  globalThis.fetch=async url=>({ok:true,json:async()=>d[url.split('/').at(-1).split('.')[0]]});
  await import('../app.js');await new Promise(r=>setTimeout(r,20));
  const main=node('#main'),go=r=>{location.hash='#'+r;winEvents.hashchange();};
- assert.match(main.innerHTML,/class="calendar"/);assert.equal((main.innerHTML.match(/data-activity="/g)||[]).length,10);
+ assert.match(main.innerHTML,/class="calendar"/);assert.equal((main.innerHTML.match(/data-activity="/g)||[]).length,11);
  assert.equal((main.innerHTML.match(/data-absence="/g)||[]).length,5);assert.equal((layer.innerHTML.match(/class="absence-band"/g)||[]).length,3);
  const before=main.innerHTML;events.change({target:{matches:s=>s==='[data-absence]',dataset:{absence:'staff-001'},checked:false}});
  assert.equal(main.innerHTML,before);assert.equal((layer.innerHTML.match(/class="absence-band"/g)||[]).length,2);
- go('meals');assert.match(main.innerHTML,/점심/);assert.match(main.innerHTML,/TEST 메뉴/);assert.doesNotMatch(main.innerHTML,/data-activity=|<button/);
+ go('meals');assert.match(main.innerHTML,/점심/);assert.match(main.innerHTML,/TEST 메뉴/);assert.equal((main.innerHTML.match(/class="meal-heading">간식<\/h3>/g)||[]).length,3);assert.doesNotMatch(main.innerHTML,/data-activity=|<button/);
  go('supplies');assert.match(main.innerHTML,/전체 체크리스트/);assert.match(main.innerHTML,/TEST 활동 준비물/);assert.doesNotMatch(main.innerHTML,/type="checkbox"/);
  go('schedule');events.click({target:{closest:()=>({dataset:{activity:'test-a'},hasAttribute:()=>false})}});
  assert.match(node('#detail-content').innerHTML,/TEST 활동 A/);assert.match(node('#detail-content').innerHTML,/TEST 활동 준비물/);assert.match(node('#detail-content').innerHTML,/https:\/\/example.com\//);

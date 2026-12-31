@@ -2,13 +2,13 @@
 export const TYPES={common:'공통',meal:'식사',rest:'휴식',worship:'예배',program:'프로그램'};
 export const STATUS={pending:'미정',discussing:'논의 중',confirmed:'확정'};
 export const SUPPLY={todo:'미준비',doing:'준비 중',done:'완료'};
-export const MEAL={lunch:'점심',dinner:'저녁'};
+export const MEAL={lunch:'점심',dinner:'저녁',snack:'간식'};
 export const minute=t=>t==='24:00'?1440:/^([01]\d|2[0-3]):[0-5]\d$/.test(t??'')?Number(t.slice(0,2))*60+Number(t.slice(3)):null;
 export const stamp=(date,time)=>date&&minute(time)!==null?Date.parse(`${date}T${time}:00+09:00`):null;
 export const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(`${d}T00:00:00Z`))&&new Date(`${d}T00:00:00Z`).toISOString().slice(0,10)===d;
 export function dates(c){if(!validDate(c.startDate)||!validDate(c.endDate)||c.endDate<c.startDate)return [];const out=[];for(let x=Date.parse(c.startDate),end=Date.parse(c.endDate);x<=end&&out.length<370;x+=86400000)out.push(new Date(x).toISOString().slice(0,10));return out;}
 export function people(a){return [...new Set([a.leadId,...(a.assistantIds??[]),...(a.cooks??[]),...(a.servers??[]),...(a.cleaners??[])].filter(Boolean))];}
-export function activities(d){return [...d.schedule,...d.meals.map(m=>({...m,title:MEAL[m.mealType]??'식사',type:'meal',leadId:m.leadId??null,assistantIds:[...new Set([...(m.assistantIds??[]),...m.cooks,...m.servers,...m.cleaners])].filter(x=>x!==m.leadId),isMeal:true}))];}
+export function activities(d){return [...d.schedule,...d.meals.map(m=>({...m,title:m.mealType==='snack'?'간식 타임':MEAL[m.mealType]??'식사',type:'meal',leadId:m.leadId??null,assistantIds:[...new Set([...(m.assistantIds??[]),...m.cooks,...m.servers,...m.cleaners])].filter(x=>x!==m.leadId),isMeal:true}))];}
 export function interval(a){const start=stamp(a.date,a.start),end=stamp(a.date,a.end);return start!==null&&end!==null&&end>start?{start,end}:null;}
 export const timed=a=>Boolean(interval(a));
 export const ordered=items=>[...items].sort((a,b)=>(a.date??'9999').localeCompare(b.date??'9999')||(minute(a.start)??9999)-(minute(b.start)??9999)||a.id.localeCompare(b.id));

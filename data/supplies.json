@@ -260,15 +260,6 @@
     "notes": null
   },
   {
-    "id": "supply-grain-roles",
-    "name": "역할 배정용 카드 준비",
-    "scope": "activity",
-    "activityId": "activity-grain-weeds",
-    "status": "todo",
-    "staffIds": [],
-    "notes": null
-  },
-  {
     "id": "supply-smurf-roles",
     "name": "역할 표시용 이름표 제작",
     "scope": "activity",

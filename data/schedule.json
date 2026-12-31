@@ -6,7 +6,7 @@
     "date": "2027-01-12",
     "start": "10:30",
     "end": "11:00",
-    "leadId": "staff-001",
+    "leadId": "staff-002",
     "assistantIds": [],
     "description": null,
     "steps": [],
@@ -57,22 +57,6 @@
     "notes": null
   },
   {
-    "id": "activity-cleanup12-treasure",
-    "title": "정리",
-    "type": "common",
-    "date": "2027-01-12",
-    "start": "15:45",
-    "end": "16:00",
-    "leadId": null,
-    "assistantIds": [],
-    "description": null,
-    "steps": [],
-    "rules": [],
-    "links": [],
-    "cautions": null,
-    "notes": null
-  },
-  {
     "id": "activity-sock1",
     "title": "오리 키링 만들기(양말목)",
     "type": "program",
@@ -94,22 +78,6 @@
         "url": "https://youtu.be/QKk6-dXh-rg?si=xyjDupS-5bAaVUOQ"
       }
     ],
-    "cautions": null,
-    "notes": null
-  },
-  {
-    "id": "activity-cleanup12-craft",
-    "title": "정리",
-    "type": "common",
-    "date": "2027-01-12",
-    "start": "19:30",
-    "end": "19:45",
-    "leadId": null,
-    "assistantIds": [],
-    "description": null,
-    "steps": [],
-    "rules": [],
-    "links": [],
     "cautions": null,
     "notes": null
   },
@@ -182,8 +150,8 @@
     "title": "칭찬 릴레이 / 상장 만들기",
     "type": "program",
     "date": "2027-01-13",
-    "start": "19:00",
-    "end": "20:00",
+    "start": "18:00",
+    "end": "19:00",
     "leadId": "staff-003",
     "assistantIds": [],
     "description": null,
@@ -193,22 +161,6 @@
       "발표 시간에 상장 내용을 소개하고, 칭찬의 말과 함께 상대방에게 상장을 전달한다.",
       "모든 참가자가 칭찬을 주고받을 수 있도록 릴레이 형식으로 진행한다."
     ],
-    "rules": [],
-    "links": [],
-    "cautions": null,
-    "notes": null
-  },
-  {
-    "id": "activity-cleanup13a",
-    "title": "정리",
-    "type": "common",
-    "date": "2027-01-13",
-    "start": "13:30",
-    "end": "13:45",
-    "leadId": null,
-    "assistantIds": [],
-    "description": null,
-    "steps": [],
     "rules": [],
     "links": [],
     "cautions": null,
@@ -262,22 +214,6 @@
     "notes": null
   },
   {
-    "id": "activity-cleanup13b",
-    "title": "정리",
-    "type": "common",
-    "date": "2027-01-13",
-    "start": "15:45",
-    "end": "16:00",
-    "leadId": null,
-    "assistantIds": [],
-    "description": null,
-    "steps": [],
-    "rules": [],
-    "links": [],
-    "cautions": null,
-    "notes": null
-  },
-  {
     "id": "activity-shower13",
     "title": "샤워 및 휴식",
     "type": "rest",
@@ -314,8 +250,8 @@
     "title": "정리 / 마침기도",
     "type": "common",
     "date": "2027-01-13",
-    "start": "18:30",
-    "end": "18:55",
+    "start": "19:30",
+    "end": "19:55",
     "leadId": null,
     "assistantIds": [],
     "description": null,
@@ -409,22 +345,6 @@
     "notes": null
   },
   {
-    "id": "activity-cleanup14",
-    "title": "정리",
-    "type": "common",
-    "date": "2027-01-14",
-    "start": "16:45",
-    "end": "17:00",
-    "leadId": null,
-    "assistantIds": [],
-    "description": null,
-    "steps": [],
-    "rules": [],
-    "links": [],
-    "cautions": null,
-    "notes": null
-  },
-  {
     "id": "activity-shower14",
     "title": "샤워 및 휴식",
     "type": "rest",
@@ -474,28 +394,6 @@
     "links": [],
     "cautions": null,
     "notes": null
-  },
-  {
-    "id": "activity-grain-weeds",
-    "title": "알곡과 가라지",
-    "type": "program",
-    "date": "2027-01-13",
-    "start": "18:00",
-    "end": "18:30",
-    "leadId": "staff-005",
-    "assistantIds": [],
-    "description": null,
-    "steps": [],
-    "rules": [
-      "진행자가 참가자들에게 비밀리에 역할을 배정한다.",
-      "밤이 되면 가라지가 제거할 알곡을 선택한다.",
-      "낮이 되면 참가자들은 토론을 통해 가라지로 의심되는 사람을 찾는다.",
-      "투표를 통해 한 사람을 탈락시킨다.",
-      "모든 가라지를 찾아내면 알곡이 승리하고, 가라지의 수가 알곡의 수와 같아지면 가라지가 승리한다."
-    ],
-    "links": [],
-    "cautions": null,
-    "notes": "기존 마피아 게임의 방식을 따르되 시민을 알곡, 마피아를 가라지로 부른다."
   },
   {
     "id": "activity-worship13",

@@ -4,8 +4,8 @@ import {load} from './load.js';
 import {fixture} from './fixture.js';
 import {validate,dates,activities,conflicts,progress,live,stamp,range,placement,lanes,safeUrl,pendingCount,people,ordered} from '../model.js';
 const base=load(),d=fixture(base),a=activities(d),t=(date,time)=>stamp(date,time);
-test('production data and fixture validate; dates, five staff and six meal slots',()=>{assert.deepEqual(validate(base),[]);assert.deepEqual(validate(d),[]);assert.equal(dates(base.camp).length,3);assert.equal(base.staff.length,5);assert.equal(base.schedule.length,32);assert.equal(base.meals.length,6);});
-test('activity and absence sources are independent; primary and assistant clashes; touching endpoints excluded',()=>{const c=conflicts(a,d.absences);assert.deepEqual(c.map(x=>[x.staffId,x.minutes]),[['staff-001',30],['staff-002',30]]);assert.equal(a.length,11);assert.equal(conflicts(a,d.absences).length,2);});
+test('production data and fixture validate; dates, five staff and nine meal and snack slots',()=>{assert.deepEqual(validate(base),[]);assert.deepEqual(validate(d),[]);assert.equal(dates(base.camp).length,3);assert.equal(base.staff.length,5);assert.equal(base.schedule.length,26);assert.equal(base.meals.length,9);});
+test('activity and absence sources are independent; primary and assistant clashes; touching endpoints excluded',()=>{const c=conflicts(a,d.absences);assert.deepEqual(c.map(x=>[x.staffId,x.minutes]),[['staff-001',30],['staff-002',30]]);assert.equal(a.length,14);assert.equal(conflicts(a,d.absences).length,2);});
 test('time positions are proportional and overlapping lanes remain separate',()=>{const r=range(d.camp,a,d.absences),p=placement(a.find(x=>x.id==='test-a'),r);assert.equal(r.start,8);assert.equal(r.end,23);assert.ok(Math.abs(p.top-60/900*100)<1e-10);assert.ok(Math.abs(p.height-90/900*100)<1e-10);assert.equal(lanes(a.filter(x=>x.id==='test-a'||x.id==='test-e')).every(x=>x.count===2),true);});
 test('readiness counts completed items; empty is null',()=>{assert.deepEqual(progress(d.supplies),{total:2,done:1,percent:50});assert.deepEqual(progress([]),{total:0,done:0,percent:null});});
 test('KST before, current, gap, next meal, last instant and after',()=>{assert.equal(live(d.camp,a,t('2027-01-11','23:59')).dayDiff,1);assert.equal(live(d.camp,a,t('2027-01-12','07:59')).state,'before');let l=live(d.camp,a,t('2027-01-12','09:45'));assert.equal(l.current.length,2);assert.equal(l.next.id,'test-b');assert.equal(l.nextMeal.id,'meal-12-lunch');assert.equal(live(d.camp,a,t('2027-01-12','11:15')).current.length,0);assert.equal(live(d.camp,a,t('2027-01-14','20:00')).state,'after');assert.equal(live(base.camp,activities(base),t('2027-01-14','23:59')).state,'during');assert.equal(live(base.camp,activities(base),t('2027-01-15','00:00')).state,'after');});
@@ -17,10 +17,11 @@ test('midnight endpoint works and 24:00 cannot start an activity',()=>{const x=s
 test('revised cleanup, evening sequence and reference links',()=>{
  const all=activities(base), find=id=>all.find(x=>x.id===id);
  assert.ok(all.filter(x=>x.title.startsWith('정리')||x.title==='마침기도').every(x=>people(x).length===0));
- assert.deepEqual([find('activity-cleanup12-treasure').start,find('activity-cleanup12-treasure').end],['15:45','16:00']);
- assert.deepEqual([find('activity-cleanup12-craft').start,find('activity-cleanup12-craft').end],['19:30','19:45']);
+ assert.equal(all.filter(x=>x.title==='정리').length,0);
+ assert.deepEqual([find('activity-closing12').start,find('activity-closing12').end],['21:15','21:45']);
+ assert.deepEqual([find('activity-departure14').start,find('activity-departure14').end],['22:30','23:00']);
  assert.deepEqual(ordered(all.filter(x=>x.date==='2027-01-13'&&x.start>='14:45')).map(x=>[x.id,x.start,x.end]),[
-  ['activity-tictactoe','14:45','15:45'],['activity-cleanup13b','15:45','16:00'],['activity-prayer13','16:00','17:00'],['meal-13-dinner','17:00','18:00'],['activity-grain-weeds','18:00','18:30'],['activity-closing13','18:30','18:55'],['activity-awards','19:00','20:00'],['activity-worship13','20:00','22:00'],['activity-shower13','22:00','23:00']
+  ['activity-tictactoe','14:45','15:45'],['activity-prayer13','16:00','17:00'],['meal-13-dinner','17:00','18:00'],['activity-awards','18:00','19:00'],['meal-13-snack','19:00','19:30'],['activity-closing13','19:30','19:55'],['activity-worship13','20:00','22:00'],['activity-shower13','22:00','23:00']
  ]);
  assert.deepEqual([find('activity-boardgames14').start,find('activity-boardgames14').end,find('activity-shower14').start,find('activity-shower14').end],['18:00','20:15','20:15','21:15']);
  assert.ok(find('activity-versecard').links.some(x=>x.url==='https://studyay.github.io/2027TPC/'));
@@ -35,7 +36,7 @@ test('confirmed staff absences, colours and renamed activities',()=>{
   ['2027-01-12','09:10','10:10'],['2027-01-13','09:00','10:00'],['2027-01-13','17:00','18:00'],['2027-01-14','09:00','10:00'],['2027-01-14','19:00','19:40']
  ]);
  assert.deepEqual(Object.fromEntries(base.staff.map(x=>[x.id,x.color])),{'staff-001':'#D98A52','staff-002':'#78A982','staff-003':'#D783A8','staff-004':'#9179C6','staff-005':'#6E9BCB'});
- assert.equal(find('activity-arrive').leadId,'staff-001');
+ assert.equal(find('activity-arrive').leadId,'staff-002');
  assert.equal(find('activity-sock1').title,'오리 키링 만들기(양말목)');
  assert.deepEqual(find('activity-sock1').links.map(x=>x.url),['https://youtu.be/QKk6-dXh-rg?si=xyjDupS-5bAaVUOQ']);
  assert.equal(find('activity-squirrel').title,'스머프 술래잡기');
@@ -54,7 +55,7 @@ test('approved activity instructions and supplies; no bomb penalty; both games h
  assert.equal(supplies('activity-bomb').length,3);
  assert.ok(supplies('activity-bomb').every(x=>!x.name.includes('벌칙')));
  assert.ok(find('activity-bomb').steps.some(x=>x.includes('탈락')));
- assert.ok(find('activity-grain-weeds').rules.length>=5); assert.match(find('activity-grain-weeds').notes,/시민을 알곡/);
+ assert.equal(find('activity-grain-weeds'),undefined); assert.equal(supplies('activity-grain-weeds').length,0);
  assert.ok(find('activity-tictactoe').links.some(x=>x.url==='https://youtu.be/cAUj8uwhCE4?si=3wzi94KWs1mPLz8m'));
  assert.ok(supplies('activity-tictactoe').some(x=>x.name.includes('팀별 색상')));
  assert.match(find('activity-squirrel').notes,/세부 진행 규칙을 확정/);
@@ -62,21 +63,32 @@ test('approved activity instructions and supplies; no bomb penalty; both games h
  assert.ok(supplies('activity-raccoon').some(x=>x.name.includes('술래 벌칙')));
 });
 
-test('new requested schedule slots and merged calendar intervals',()=>{
+test('new requested schedule slots and independent calendar intervals',()=>{
  const find=id=>base.schedule.find(x=>x.id===id);
  for(const [id,date,start,end] of [
   ['activity-versecard','2027-01-12','16:00','17:00'],
   ['activity-shower12','2027-01-12','22:00','23:00'],
   ['activity-squirrel','2027-01-13','12:15','13:30'],
-  ['activity-awards','2027-01-13','19:00','20:00'],
+  ['activity-awards','2027-01-13','18:00','19:00'],
   ['activity-shower13','2027-01-13','22:00','23:00'],
   ['activity-raccoon','2027-01-14','12:15','13:30'],
   ['activity-mission-explore','2027-01-14','15:15','16:45']
  ]) {const x=find(id);assert.deepEqual([x.date,x.start,x.end],[date,start,end]);}
  assert.equal(find('activity-mission-explore').title,'미션 탐험대');
- const shared=lanes([...activities(d).filter(x=>x.date==='2027-01-12'&&x.start),...d.absences.filter(x=>x.date==='2027-01-12')]);
- const loc=id=>shared.find(x=>x.a.id===id);
- assert.equal(loc('test-a').count,3);
- assert.notEqual(loc('test-a').lane,loc('test-abs1').lane);
- assert.equal(loc('test-abs3').count,1);
+ const activityLanes=lanes(activities(d).filter(x=>x.date==='2027-01-12'&&x.start));
+ const absenceLanes=lanes(d.absences.filter(x=>x.date==='2027-01-12'));
+ assert.equal(activityLanes.find(x=>x.a.id==='test-a').count,2);
+ assert.equal(absenceLanes.find(x=>x.a.id==='test-abs1').count,1);
+ assert.equal(absenceLanes.find(x=>x.a.id==='test-abs3').count,1);
+});
+
+test('daily snack meal cards, only day two scheduled',()=>{
+ const snacks=activities(base).filter(x=>x.mealType==='snack');
+ assert.equal(snacks.length,3);
+ assert.deepEqual(snacks.map(x=>[x.date,x.start,x.end,x.title]),[
+  ['2027-01-12',null,null,'간식 타임'],
+  ['2027-01-13','19:00','19:30','간식 타임'],
+  ['2027-01-14',null,null,'간식 타임']
+ ]);
+ assert.ok(snacks.every(x=>x.menu.length===0));
 });

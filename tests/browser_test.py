@@ -12,12 +12,15 @@ with sync_playwright() as p:
     page.locator(".calendar").wait_for()
     assert page.locator("#nav a").count()==3
     assert page.locator(".staff-toggle").count()==5
-    assert page.locator(".event").count()==38
+    assert page.locator(".event").count()==33
     assert page.locator(".day-head").count()==3
     assert page.locator(".sidebar").count()==0
-    # Both layers occupy the same date column, rather than reserving an absence strip.
+    # Activity and absence layers use distinct areas of each date column.
     layers=page.locator(".day-column").first
-    assert layers.locator(".activity-layer").bounding_box()==layers.locator(".absence-layer").bounding_box()
+    activity_rect=layers.locator(".activity-layer").bounding_box()
+    absence_rect=layers.locator(".absence-layer").bounding_box()
+    assert activity_rect["x"]+activity_rect["width"]<=absence_rect["x"]
+    assert absence_rect["width"]>0
     before=page.locator(".event").evaluate_all("(els)=>els.map(e=> e.getAttribute('style'))")
     for day in page.locator(".day-column").all():
         rects=day.locator(".event, .absence-band").evaluate_all("(els)=>els.map(e=>{let r=e.getBoundingClientRect();return [r.x,r.y,r.right,r.bottom]})")
@@ -34,7 +37,8 @@ with sync_playwright() as p:
     page.keyboard.press("Escape")
     page.locator('#nav a[href="#meals"]').click()
     assert page.locator(".meal-day").count()==3
-    assert page.locator(".meal-cell").count()==6
+    assert page.locator(".meal-cell").count()==9
+    assert page.get_by_role("heading",name="간식",exact=True).count()==3
     page.locator(".meal-cell").first.click()
     assert not page.locator("dialog").is_visible()
     assert "메뉴" in page.locator(".meal-cell").first.inner_text()
@@ -51,5 +55,5 @@ with sync_playwright() as p:
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     assert page.locator("#nav a").count()==3
     assert not errors,errors
-    print("PASS: three menus, five staff, 38 schedule blocks, details, meals, read-only supplies and mobile layout")
+    print("PASS: three menus, five staff, 33 schedule blocks, details, meals, read-only supplies and mobile layout")
     browser.close()
