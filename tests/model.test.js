@@ -115,6 +115,8 @@ test('purchase totals exclude stocked notebooks; quantities cover revised prize 
  assert.ok(treasure.every(g=>g.items.every(i=>i.productId!=='pen')));
  assert.deepEqual(treasure.at(-1).items,[{productId:'puzzle',quantity:1}]);
  assert.ok(!p.rewards.some(x=>x.id==='bingo'||x.activityId==='activity-tictactoe'));
+ const initials=p.rewards.find(x=>x.id==='initials');
+ assert.equal(initials.items[0].quantity/initials.recipientCount,1);
  const bomb=p.rewards.filter(x=>x.activityId==='activity-bomb');
  assert.deepEqual(bomb.map(x=>x.recipient),['1등','2등','3등','4등']);
  assert.ok(bomb.every(g=>g.items.filter(x=>x.productId==='pie').length===2));

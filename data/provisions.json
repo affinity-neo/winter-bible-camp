@@ -214,14 +214,15 @@
       "id": "initials",
       "activityId": "activity-bingo",
       "title": "초성 퀴즈",
-      "recipient": "정답자 최대 7명",
+      "recipient": "정답자",
       "items": [
         {
           "productId": "tart",
           "quantity": 7
         }
       ],
-      "notes": null
+      "notes": null,
+      "recipientCount": 7
     },
     {
       "id": "treasure-easy",
