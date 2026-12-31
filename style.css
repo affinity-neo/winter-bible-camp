@@ -244,3 +244,46 @@ dialog::backdrop { background: #20202655; backdrop-filter: blur(2px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Meal planning: purchases are separate from daily distribution and prizes. */
+.meal-page { display: flex; flex-direction: column; gap: 34px; }
+.meal-overview { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 25px 28px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.meal-overview p { margin: 0 0 6px; color: #65656c; font-size: 13px; }
+.meal-overview strong { display: block; font-size: 30px; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.meal-overview small { display: block; color: #74747b; font-size: 12px; margin-top: 6px; }
+.meal-budget { display: flex; gap: 26px; }
+.meal-budget div { display: flex; flex-direction: column; gap: 7px; min-width: 86px; }
+.meal-budget span { color: #74747b; font-size: 12px; }
+.meal-budget b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.meal-section > h2 { margin: 0 0 15px 1px; font-size: 20px; font-weight: 680; letter-spacing: -.04em; }
+.allocation { border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 17px; min-width: 0; }
+.allocation + .allocation.compact-allocation { margin-top: 14px; }
+.compact-allocation { background: #f7f7f9; border: 0; padding: 13px; }
+.allocation-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.allocation-head h4 { margin: 0; font-size: 14px; font-weight: 680; letter-spacing: -.02em; }
+.allocation-head p { color: #6c6c73; margin: 4px 0 0; font-size: 11px; line-height: 1.45; }
+.allocation-cost { color: #67676f; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.allocation-type + .allocation-type { margin-top: 10px; }
+.allocation-label { display: inline-block; font-size: 10px; font-weight: 650; padding: 3px 7px; border-radius: 5px; margin-bottom: 4px; }
+.allocation-label.food { background: #e5eee6; color: #4f7458; }
+.allocation-label.item { background: #e3ebf8; color: #4f6794; }
+.allocation-type ul { padding: 0; margin: 0; list-style: none; }
+.allocation-type li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; font-size: 12px; line-height: 1.35; }
+.allocation-qty { flex-shrink: 0; color: #66666f; font-variant-numeric: tabular-nums; }
+.allocation-note { color: #73737a; font-size: 11px; line-height: 1.55; margin: 10px 0 0; }
+.reward-day { margin-top: 22px; }
+.reward-day h3 { color: #62626b; font-size: 13px; margin: 0 0 10px 2px; }
+.reward-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.purchase-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: start; }
+.purchase-card { border: 1px solid var(--line); background: #fff; border-radius: var(--radius); overflow: hidden; }
+.purchase-card h3 { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 18px; font-size: 15px; border-bottom: 1px solid var(--line); }
+.purchase-card h3 span { font-variant-numeric: tabular-nums; }
+.purchase-row { display: flex; justify-content: space-between; gap: 8px; padding: 14px 18px; }
+.purchase-row + .purchase-row { border-top: 1px solid var(--line); }
+.purchase-row strong { font-size: 13px; }
+.purchase-row small { display: block; margin-top: 4px; color: #6e6e75; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.purchase-row a { color: inherit; text-decoration-color: #bfc3cc; text-underline-offset: 3px; }
+.purchase-price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.budget-notes { margin: 15px 1px 0; padding-left: 19px; color: #686870; font-size: 12px; line-height: 1.7; }
+@media (max-width: 980px) { .reward-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 760px) { .meal-overview { align-items: flex-start; flex-direction: column; padding: 20px; }.reward-grid,.purchase-grid { grid-template-columns: 1fr; }.meal-page { gap: 25px; } }

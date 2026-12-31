@@ -6,6 +6,7 @@ GitHub Pages 기반 읽기 전용 스태프 안내 사이트입니다. 첫 화�
 - `data/camp.json`: 캠프 이름, 기간, 시간표 범위
 - `data/staff.json`: 스태프 이름과 색상
 - `data/schedule.json`: 식사 외 일정 및 활동 상세
+- `data/provisions.json`: 구매 품목 가격·수량·링크, 날짜별 간식·물품 배분, 활동별 상품 배분 (재고 초과 및 참조 검증)
 - `data/meals.json`: 점심·저녁·간식 시간, 메뉴, 담당
 - `data/absences.json`: 스태프 부재 시간
 - `data/supplies.json`: 공통·활동별 체크리스트 및 완료 상태

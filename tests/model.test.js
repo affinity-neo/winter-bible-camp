@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {load} from './load.js';
 import {fixture} from './fixture.js';
-import {validate,dates,activities,conflicts,progress,live,stamp,range,placement,lanes,safeUrl,pendingCount,people,ordered} from '../model.js';
+import {validate,dates,activities,conflicts,progress,live,stamp,range,placement,lanes,safeUrl,pendingCount,people,ordered,provisionSummary} from '../model.js';
 const base=load(),d=fixture(base),a=activities(d),t=(date,time)=>stamp(date,time);
 test('production data and fixture validate; dates, five staff and nine meal and snack slots',()=>{assert.deepEqual(validate(base),[]);assert.deepEqual(validate(d),[]);assert.equal(dates(base.camp).length,3);assert.equal(base.staff.length,5);assert.equal(base.schedule.length,26);assert.equal(base.meals.length,9);});
 test('activity and absence sources are independent; primary and assistant clashes; touching endpoints excluded',()=>{const c=conflicts(a,d.absences);assert.deepEqual(c.map(x=>[x.staffId,x.minutes]),[['staff-001',30],['staff-002',30]]);assert.equal(a.length,14);assert.equal(conflicts(a,d.absences).length,2);});
@@ -90,5 +90,20 @@ test('daily snack meal cards, only day two scheduled',()=>{
   ['2027-01-13','19:00','19:30','간식 타임'],
   ['2027-01-14',null,null,'간식 타임']
  ]);
- assert.ok(snacks.every(x=>x.menu.length===0));
+ assert.ok(snacks.every(x=>x.menu.length>0));
+});
+
+test('purchase totals and allocations use supplied stock exactly without duplicate costs',()=>{
+ const p=base.provisions,s=provisionSummary(p);
+ assert.equal(s.total,72850);assert.equal(s.food,45970);assert.equal(s.items,26880);
+ assert.equal(s.used.get('pen/'),12);assert.equal(s.used.get('notebook/'),2);assert.equal(s.used.get('eraser/'),5);
+ assert.equal(s.used.get('puzzle/'),2);assert.equal(s.used.get('juice/'),16);
+ assert.equal(s.used.get('pie/chocopie'),12);assert.equal(s.used.get('pie/custard'),12);
+ assert.equal(s.used.get('snacks/whale'),9);assert.equal(s.used.get('snacks/choco'),9);
+ assert.equal(s.used.get('tart/'),18);assert.equal(s.used.get('mango/'),60);assert.equal(s.used.get('rice/'),44);
+ assert.equal(p.daily.find(g=>g.id==='welcome').items.some(x=>x.productId==='rice'),false);
+ assert.equal(p.rewards.filter(x=>x.activityId==='activity-treasure').length,4);
+ assert.match(p.rewards.find(x=>x.id==='bingo').notes,/1등을 별도로 정하지 않음/);
+ const invalid=structuredClone(base);invalid.provisions.daily[0].items[0].quantity=100;
+ assert.ok(validate(invalid).some(x=>x.includes('구매 수량 초과')));
 });

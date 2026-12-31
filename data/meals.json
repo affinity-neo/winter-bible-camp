@@ -89,7 +89,10 @@
     "mealType": "snack",
     "start": null,
     "end": null,
-    "menu": [],
+    "menu": [
+      "초코송이",
+      "애플망고 젤리"
+    ],
     "cooks": [],
     "servers": [],
     "cleaners": [],
@@ -103,7 +106,10 @@
     "mealType": "snack",
     "start": "19:00",
     "end": "19:30",
-    "menu": [],
+    "menu": [
+      "과일 주스",
+      "초코파이 또는 카스타드"
+    ],
     "cooks": [],
     "servers": [],
     "cleaners": [],
@@ -117,7 +123,11 @@
     "mealType": "snack",
     "start": null,
     "end": null,
-    "menu": [],
+    "menu": [
+      "초코파이 또는 카스타드",
+      "애플망고 젤리",
+      "쌀과자"
+    ],
     "cooks": [],
     "servers": [],
     "cleaners": [],

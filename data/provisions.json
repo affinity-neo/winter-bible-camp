@@ -1,0 +1,424 @@
+{
+  "products": [
+    {
+      "id": "pen",
+      "name": "기린 볼펜",
+      "category": "item",
+      "price": 9900,
+      "quantity": 12,
+      "pack": "12개",
+      "link": "https://www.coupang.com/vp/products/9358052844?itemId=27764644715&vendorItemId=94725235138",
+      "variants": []
+    },
+    {
+      "id": "notebook",
+      "name": "노트",
+      "category": "item",
+      "price": 9000,
+      "quantity": 2,
+      "pack": "2권 (권당 4,500원)",
+      "link": null,
+      "variants": []
+    },
+    {
+      "id": "eraser",
+      "name": "랜덤 지우개",
+      "category": "item",
+      "price": 3400,
+      "quantity": 5,
+      "pack": "5개",
+      "link": "https://www.coupang.com/vp/products/8539734249?itemId=24723699546&vendorItemId=91732886691",
+      "variants": []
+    },
+    {
+      "id": "puzzle",
+      "name": "슬라이딩 퍼즐",
+      "category": "item",
+      "price": 4580,
+      "quantity": 2,
+      "pack": "2개",
+      "link": "https://www.coupang.com/vp/products/7802183879?itemId=21133562265&vendorItemId=90267945464",
+      "variants": []
+    },
+    {
+      "id": "juice",
+      "name": "과일 주스 4종",
+      "category": "food",
+      "price": 6400,
+      "quantity": 16,
+      "pack": "16팩",
+      "link": "https://www.coupang.com/vp/products/9887851056?itemId=29626258752&vendorItemId=95408886398",
+      "variants": []
+    },
+    {
+      "id": "pie",
+      "name": "초코파이·카스타드 세트",
+      "category": "food",
+      "price": 8140,
+      "quantity": 24,
+      "pack": "초코파이 12개 + 카스타드 12개",
+      "link": "https://www.coupang.com/vp/products/6774862825?itemId=2031816531&vendorItemId=70031277784",
+      "variants": [
+        {
+          "id": "chocopie",
+          "name": "초코파이",
+          "quantity": 12
+        },
+        {
+          "id": "custard",
+          "name": "카스타드",
+          "quantity": 12
+        }
+      ]
+    },
+    {
+      "id": "mango",
+      "name": "애플망고 젤리",
+      "category": "food",
+      "price": 7870,
+      "quantity": null,
+      "pack": "1kg",
+      "link": "https://www.coupang.com/vp/products/8213422458?itemId=23403854578&vendorItemId=96000017131",
+      "variants": []
+    },
+    {
+      "id": "rice",
+      "name": "쌀과자",
+      "category": "food",
+      "price": 9830,
+      "quantity": null,
+      "pack": "1kg",
+      "link": "https://www.coupang.com/vp/products/7193585292?itemId=18167998400&vendorItemId=85317510011",
+      "variants": []
+    },
+    {
+      "id": "tart",
+      "name": "타르트 쿠키",
+      "category": "food",
+      "price": 4960,
+      "quantity": 24,
+      "pack": "24개",
+      "link": "https://www.coupang.com/vp/products/203093723?itemId=392620292&vendorItemId=3955585793",
+      "variants": []
+    },
+    {
+      "id": "snacks",
+      "name": "고래밥·초코송이 세트",
+      "category": "food",
+      "price": 8770,
+      "quantity": 20,
+      "pack": "고래밥 10개 + 초코송이 10개",
+      "link": "https://www.coupang.com/vp/products/1421686681?itemId=2460282952&vendorItemId=70453801357",
+      "variants": [
+        {
+          "id": "whale",
+          "name": "고래밥",
+          "quantity": 10
+        },
+        {
+          "id": "choco",
+          "name": "초코송이",
+          "quantity": 10
+        }
+      ]
+    }
+  ],
+  "daily": [
+    {
+      "id": "welcome",
+      "date": "2027-01-12",
+      "title": "웰컴팩",
+      "recipient": "8명 · 1인 1팩",
+      "items": [
+        {
+          "productId": "pen",
+          "quantity": 8
+        },
+        {
+          "productId": "snacks",
+          "quantity": 8,
+          "variant": "choco"
+        },
+        {
+          "productId": "mango",
+          "quantity": 16
+        }
+      ],
+      "notes": "가방에 기린 볼펜 1개, 초코송이 1개, 젤리 2개씩 넣기. 쌀과자 제외."
+    },
+    {
+      "id": "day2-pack",
+      "date": "2027-01-13",
+      "title": "오늘의 간식팩",
+      "recipient": "8명 · 1인 1팩",
+      "items": [
+        {
+          "productId": "juice",
+          "quantity": 8
+        },
+        {
+          "productId": "mango",
+          "quantity": 16
+        },
+        {
+          "productId": "rice",
+          "quantity": 16
+        }
+      ],
+      "notes": "주스 1팩, 젤리 2개, 쌀과자 2개씩."
+    },
+    {
+      "id": "day2-evening",
+      "date": "2027-01-13",
+      "title": "저녁 간식 타임",
+      "recipient": "19:00–19:30 · 8명",
+      "items": [
+        {
+          "productId": "juice",
+          "quantity": 8
+        },
+        {
+          "productId": "pie",
+          "quantity": 4,
+          "variant": "chocopie"
+        },
+        {
+          "productId": "pie",
+          "quantity": 4,
+          "variant": "custard"
+        }
+      ],
+      "notes": "주스 1팩과 초코파이 또는 카스타드 1개씩 선택. 별도 구매 없이 남은 수량 활용."
+    },
+    {
+      "id": "day3-pack",
+      "date": "2027-01-14",
+      "title": "오늘의 간식팩",
+      "recipient": "8명 · 1인 1팩",
+      "items": [
+        {
+          "productId": "pie",
+          "quantity": 4,
+          "variant": "chocopie"
+        },
+        {
+          "productId": "pie",
+          "quantity": 4,
+          "variant": "custard"
+        },
+        {
+          "productId": "mango",
+          "quantity": 16
+        },
+        {
+          "productId": "rice",
+          "quantity": 16
+        }
+      ],
+      "notes": "초코파이 또는 카스타드 1개, 젤리 2개, 쌀과자 2개씩."
+    }
+  ],
+  "rewards": [
+    {
+      "id": "bingo",
+      "activityId": "activity-bingo",
+      "title": "성경 인물 빙고",
+      "recipient": "빙고 완성자 · 최대 7명",
+      "items": [
+        {
+          "productId": "tart",
+          "quantity": 7
+        }
+      ],
+      "notes": "1등을 별도로 정하지 않음. 빙고 완성 시 1개씩."
+    },
+    {
+      "id": "initials",
+      "activityId": "activity-bingo",
+      "title": "초성 퀴즈",
+      "recipient": "정답 보상 · 최대 7회",
+      "items": [
+        {
+          "productId": "tart",
+          "quantity": 7
+        }
+      ],
+      "notes": "정답자 1개씩, 7회분 준비."
+    },
+    {
+      "id": "treasure-easy",
+      "activityId": "activity-treasure",
+      "title": "보물찾기 · 1단계 (쉬움)",
+      "recipient": "12문제 가정 · 각 1세트",
+      "items": [
+        {
+          "productId": "mango",
+          "quantity": 12
+        },
+        {
+          "productId": "rice",
+          "quantity": 12
+        }
+      ],
+      "notes": "1세트: 애플망고 젤리 1개 + 쌀과자 1개."
+    },
+    {
+      "id": "treasure-normal",
+      "activityId": "activity-treasure",
+      "title": "보물찾기 · 2단계 (보통)",
+      "recipient": "8문제 가정 · 각 1개",
+      "items": [
+        {
+          "productId": "snacks",
+          "quantity": 8,
+          "variant": "whale"
+        }
+      ],
+      "notes": "1문제당 고래밥 1개."
+    },
+    {
+      "id": "treasure-hard",
+      "activityId": "activity-treasure",
+      "title": "보물찾기 · 3단계 (어려움)",
+      "recipient": "3문제 가정 · 각 1세트",
+      "items": [
+        {
+          "productId": "pen",
+          "quantity": 3
+        },
+        {
+          "productId": "tart",
+          "quantity": 3
+        },
+        {
+          "productId": "pie",
+          "quantity": 2,
+          "variant": "chocopie"
+        },
+        {
+          "productId": "pie",
+          "quantity": 1,
+          "variant": "custard"
+        }
+      ],
+      "notes": "기린 볼펜 1개 + 타르트 1개 + 초코파이 또는 카스타드 1개."
+    },
+    {
+      "id": "treasure-top",
+      "activityId": "activity-treasure",
+      "title": "보물찾기 · 4단계 (최상급)",
+      "recipient": "1문제 가정 · 특별 상품",
+      "items": [
+        {
+          "productId": "pen",
+          "quantity": 1
+        },
+        {
+          "productId": "eraser",
+          "quantity": 1
+        },
+        {
+          "productId": "tart",
+          "quantity": 1
+        },
+        {
+          "productId": "pie",
+          "quantity": 1,
+          "variant": "custard"
+        },
+        {
+          "productId": "snacks",
+          "quantity": 1,
+          "variant": "whale"
+        },
+        {
+          "productId": "snacks",
+          "quantity": 1,
+          "variant": "choco"
+        }
+      ],
+      "notes": "볼펜·지우개와 간식 4종을 묶은 특별 상품."
+    },
+    {
+      "id": "versecard",
+      "activityId": "activity-versecard",
+      "title": "올해의 말씀 일러스트 카드",
+      "recipient": "자체 투표 1등",
+      "items": [
+        {
+          "productId": "notebook",
+          "quantity": 1
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "bomb",
+      "activityId": "activity-bomb",
+      "title": "폭탄 돌리기",
+      "recipient": "최종 1등",
+      "items": [
+        {
+          "productId": "puzzle",
+          "quantity": 1
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "biblequiz",
+      "activityId": "activity-biblequiz",
+      "title": "성경 퀴즈",
+      "recipient": "1등",
+      "items": [
+        {
+          "productId": "notebook",
+          "quantity": 1
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "ox",
+      "activityId": "activity-biblequiz",
+      "title": "OX 퀴즈",
+      "recipient": "1등",
+      "items": [
+        {
+          "productId": "puzzle",
+          "quantity": 1
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "mission",
+      "activityId": "activity-mission-explore",
+      "title": "미션 탐험대",
+      "recipient": "우승팀 전원 · 최대 4명",
+      "items": [
+        {
+          "productId": "eraser",
+          "quantity": 4
+        },
+        {
+          "productId": "pie",
+          "quantity": 2,
+          "variant": "chocopie"
+        },
+        {
+          "productId": "pie",
+          "quantity": 2,
+          "variant": "custard"
+        }
+      ],
+      "notes": "1인 지우개 1개 + 초코파이 또는 카스타드 1개. 3인 팀 우승 시 남는 1세트는 예비."
+    }
+  ],
+  "notes": [
+    "제공된 구매 가격 기준. 이미 구비한 물품을 포함한 전체 품목 금액이며 결제 여부는 별도 확인.",
+    "보물찾기는 24문제(12/8/3/1) 배분안. 실제 문제 수 확정 후 조정.",
+    "혼합 세트의 개당 가격은 전체 가격을 전체 낱개 수로 나눈 평균. 젤리와 쌀과자는 낱개 수 미확인으로 공통 구매비에 따로 표시.",
+    "1kg 제품 개별 포장 수량이 부족하면 배분량을 조정. 3일차 보드게임 시간에는 남은 간식을 활용."
+  ]
+}

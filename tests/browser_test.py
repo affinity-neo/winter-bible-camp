@@ -39,6 +39,10 @@ with sync_playwright() as p:
     assert page.locator(".meal-day").count()==3
     assert page.locator(".meal-cell").count()==9
     assert page.get_by_role("heading",name="간식",exact=True).count()==3
+    assert page.get_by_role("heading",name="활동별 상품",exact=True).count()==1
+    assert page.get_by_role("heading",name="구매 목록 및 예산",exact=True).count()==1
+    assert page.get_by_text("72,850원",exact=True).count()==1
+    assert page.get_by_text("보물찾기 · 4단계 (최상급)",exact=True).count()==1
     page.locator(".meal-cell").first.click()
     assert not page.locator("dialog").is_visible()
     assert "메뉴" in page.locator(".meal-cell").first.inner_text()

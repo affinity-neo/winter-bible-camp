@@ -29,4 +29,48 @@ export function validate(d){const errors=[];const check=(v,msg)=>{if(!v)errors.p
  const slots=new Set();for(const x of meals){dateTime(x,x.id);check(days.includes(x.date)&&Object.hasOwn(MEAL,x.mealType),`${x.id}: 식사 날짜/유형 오류`);const k=`${x.date}/${x.mealType}`;check(!slots.has(k),`${k}: 식사 중복`);slots.add(k);for(const key of ['cooks','servers','cleaners']){check(Array.isArray(x[key]),`${x.id}.${key}: 배열 필요`);refs(x[key],x.id);}refs([x.leadId].filter(Boolean),x.id);refs(x.assistantIds,x.id);}for(const day of days)for(const kind of Object.keys(MEAL))check(slots.has(`${day}/${kind}`),`${day}/${kind}: 식사 칸 누락`);
  for(const x of abs){dateTime(x,x.id,true);refs([x.staffId],x.id);}for(const x of sup){check(typeof x.name==='string'&&x.name.trim(),`${x.id}: 준비물명 필요`);check(['common','activity'].includes(x.scope),`${x.id}: 구분 오류`);check(x.scope==='common'?x.activityId==null:aids.has(x.activityId),`${x.id}: 활동 연결 오류`);check(Object.hasOwn(SUPPLY,x.status),`${x.id}: 준비 상태 오류`);refs(x.staffIds,x.id);for(const key of ['requiredQty','securedQty'])check(x[key]==null||(Number.isFinite(x[key])&&x[key]>=0),`${x.id}: ${key} 수량 오류`);check(x.dueDate==null||validDate(x.dueDate),`${x.id}: 준비 기한 오류`);}
  const n=d.notices??{};for(const key of ['notices','pending','meetings','changes']){const arr=list(n[key],`notices.${key}`);ids(arr,key);for(const x of arr){check(typeof x.title==='string'&&x.title.trim(),`${x.id}: 제목 필요`);actRef(x.activityId,x.id);refs(x.staffIds,x.id);if(key==='pending'){check(Object.hasOwn(STATUS,x.status),`${x.id}: 미정 상태 오류`);check(x.dueDate==null||validDate(x.dueDate),`${x.id}: 결정 기한 오류`);}if(key==='changes')check(typeof x.at==='string'&&Number.isFinite(Date.parse(x.at)),`${x.id}: 변경 시각 오류`);}}
- for(const x of [...schedule,...meals])for(const l of list(x.links??[],`${x.id}.links`))check(Boolean(safeUrl(l.url)),`${x.id}: 외부 링크 오류`);return errors;}
+ for(const x of [...schedule,...meals])for(const l of list(x.links??[],`${x.id}.links`))check(Boolean(safeUrl(l.url)),`${x.id}: 외부 링크 오류`);return errors.concat(validateProvisions(d));}
+
+
+// Purchases and allocations are separate so a food pack used in several activities is charged only once.
+export function provisionSummary(provisions){
+ const products=new Map((provisions?.products??[]).map(p=>[p.id,p]));
+ const used=new Map();
+ for(const g of [...(provisions?.daily??[]),...(provisions?.rewards??[])])for(const i of g.items){
+  const key=i.productId+'/'+(i.variant??'');used.set(key,(used.get(key)??0)+i.quantity);
+ }
+ const amount=g=>g.items.reduce((sum,i)=>{const p=products.get(i.productId);return sum+(p?.quantity?p.price/p.quantity*i.quantity:0);},0);
+ const total=[...products.values()].reduce((sum,p)=>sum+p.price,0);
+ const food=[...products.values()].filter(p=>p.category==='food').reduce((sum,p)=>sum+p.price,0);
+ return {products,used,amount,total,food,items:total-food};
+}
+export function validateProvisions(d){
+ const errors=[],p=d.provisions;
+ if(!p)return errors;
+ if(!Array.isArray(p.products)||!Array.isArray(p.daily)||!Array.isArray(p.rewards))return ['provisions: products/daily/rewards 배열 필요'];
+ const ids=new Set(),productMap=new Map(),groupIds=new Set(),days=dates(d.camp),actIds=new Set(d.schedule.map(x=>x.id));
+ for(const x of p.products){
+  if(typeof x.id!=='string'||ids.has(x.id))errors.push('구매 품목 ID 오류: '+x.id);
+  ids.add(x.id);productMap.set(x.id,x);
+  if(!x.name||!['food','item'].includes(x.category)||!Number.isInteger(x.price)||x.price<0||!(x.quantity===null||Number.isInteger(x.quantity)&&x.quantity>0))errors.push('구매 품목 정보 오류: '+x.id);
+  if(x.link&&!safeUrl(x.link))errors.push('구매 링크 오류: '+x.id);
+  if(!Array.isArray(x.variants))errors.push('구매 품목 세부 구성 오류: '+x.id);
+  else if(x.variants.length&&(new Set(x.variants.map(v=>v.id)).size!==x.variants.length||x.variants.some(v=>!v.id||!v.name||!Number.isInteger(v.quantity)||v.quantity<=0)||x.variants.reduce((a,v)=>a+v.quantity,0)!==x.quantity))errors.push('구매 품목 세부 수량 오류: '+x.id);
+ }
+ const used=new Map();
+ for(const [type,groups] of [['daily',p.daily],['rewards',p.rewards]])for(const g of groups){
+  if(!g.id||groupIds.has(g.id)||!g.title||!Array.isArray(g.items))errors.push('배분 항목 오류: '+g.id);
+  groupIds.add(g.id);
+  if(type==='daily'&&!days.includes(g.date)||type==='rewards'&&!actIds.has(g.activityId))errors.push('배분 날짜/활동 참조 오류: '+g.id);
+  for(const i of g.items??[]){
+   const x=productMap.get(i.productId);
+   if(!x||!Number.isInteger(i.quantity)||i.quantity<=0){errors.push('배분 품목/수량 오류: '+g.id);continue;}
+   const v=x.variants?.find(v=>v.id===i.variant);
+   if((x.variants?.length&&!v)||(!x.variants?.length&&i.variant))errors.push('배분 세부 구성 오류: '+g.id);
+   const key=x.id+'/'+(i.variant??'');const n=(used.get(key)??0)+i.quantity;used.set(key,n);
+   const cap=v?.quantity??x.quantity;
+   if(cap!=null&&n>cap)errors.push('구매 수량 초과: '+key);
+  }
+ }
+ return errors;
+}

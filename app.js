@@ -1,4 +1,4 @@
-import { MEAL, dates, people, activities, timed, ordered, range, placement, lanes, safeUrl, validate } from './model.js';
+import { MEAL, dates, people, activities, timed, ordered, range, placement, lanes, safeUrl, validate, provisionSummary } from './model.js';
 
 const $ = s => document.querySelector(s);
 const main = $('#main'), dialog = $('#detail');
@@ -60,15 +60,55 @@ function drawAbsences() {
 
 const mealFor = (d,k) => data.meals.find(m => m.date === d && m.mealType === k);
 const menuLine = m => arr(m.menu).map(esc).join(', ') || '<span class="muted">미정</span>';
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const provisions=()=>data.provisions??{products:[],daily:[],rewards:[],notes:[]};
+const unit=p=>p.id==='notebook'?'권':p.id==='juice'?'팩':'개';
+const productName=(p,i)=>p.variants.find(v=>v.id===i.variant)?.name??p.name;
+const groupCost=(g,summary)=>{
+ const shared=g.items.some(i=>summary.products.get(i.productId)?.quantity==null);
+ const cost=summary.amount(g);
+ return (cost?'약 '+won(cost):'')+(shared?(cost?' + ':'')+'공통 간식비':'');
+};
+function allocationGroup(g,summary,compact=false){
+ const lists=['food','item'].map(category=>{
+  const items=g.items.filter(i=>summary.products.get(i.productId)?.category===category);
+  if(!items.length)return '';
+  return '<div class="allocation-type"><span class="allocation-label '+category+'">'+(category==='food'?'식품':'물품')+'</span><ul>'+items.map(i=>{
+   const p=summary.products.get(i.productId);
+   return '<li><span>'+esc(productName(p,i))+'</span><span class="allocation-qty">'+i.quantity+unit(p)+'</span></li>';
+  }).join('')+'</ul></div>';
+ }).join('');
+ return '<article class="allocation '+(compact?'compact-allocation':'')+'"><div class="allocation-head"><div><h4>'+esc(g.title)+'</h4><p>'+esc(g.recipient)+'</p></div><span class="allocation-cost">'+esc(groupCost(g,summary))+'</span></div>'+lists+(g.notes?'<p class="allocation-note">'+esc(g.notes)+'</p>':'')+'</article>';
+}
+function purchaseSection(p,summary){
+ return ['food','item'].map(category=>{
+  const rows=p.products.filter(x=>x.category===category);
+  if(!rows.length)return '';
+  return '<section class="purchase-card"><h3>'+(category==='food'?'식품 구매 목록':'물품 구매 목록')+'<span>'+won(rows.reduce((n,x)=>n+x.price,0))+'</span></h3><div class="purchase-rows">'+rows.map(x=>{
+   const label=x.link?'<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer">'+esc(x.name)+' ↗</a>':esc(x.name);
+   const used=x.variants.length?x.variants.map(v=>v.name+' '+(summary.used.get(x.id+'/'+v.id)??0)+'/'+v.quantity+'개').join(' · '):(summary.used.get(x.id+'/')??0)+unit(x)+(x.quantity==null?' (낱개 수 확인 필요)':' / '+x.quantity+unit(x));
+   const price=x.quantity?'약 '+won(x.price/x.quantity)+'/'+unit(x):'1kg 단위 구매';
+   return '<div class="purchase-row"><div><strong>'+label+'</strong><small>'+esc(x.pack)+' · '+esc(price)+'</small><small>배분 '+esc(used)+'</small></div><strong class="purchase-price">'+won(x.price)+'</strong></div>';
+  }).join('')+'</div></section>';
+ }).join('');
+}
 function mealsPage() {
+  const p=provisions(),summary=provisionSummary(p);
   const cards = days.map(d => {
     const meals = Object.keys(MEAL).map(k => {
-      const m = mealFor(d,k);
-      return '<section class="meal-cell"><h3 class="meal-heading">'+MEAL[k]+'</h3><div class="meal-line"><span class="field-label">메뉴</span><span>'+menuLine(m)+'</span></div><div class="meal-line"><span class="field-label">담당자</span><span>'+peopleLine(people(m))+'</span></div></section>';
+      const m = mealFor(d,k),groups=p.daily.filter(g=>g.date===d);
+      const content=k==='snack'&&groups.length?groups.map(g=>allocationGroup(g,summary,true)).join(''):'<div class="meal-line"><span class="field-label">메뉴</span><span>'+menuLine(m)+'</span></div><div class="meal-line"><span class="field-label">담당자</span><span>'+peopleLine(people(m))+'</span></div>';
+      return '<section class="meal-cell"><h3 class="meal-heading">'+MEAL[k]+'</h3>'+content+'</section>';
     }).join('');
     return '<article class="meal-day"><h2>'+dateLabel(d)+'</h2><div class="meal-card">'+meals+'</div></article>';
   }).join('');
-  return '<section class="simple-page meal-page" aria-label="식단"><div class="meal-grid">'+cards+'</div></section>';
+  const prizes=days.map(d=>{
+   const groups=p.rewards.filter(g=>actBy.get(g.activityId)?.date===d);
+   return groups.length?'<section class="reward-day"><h3>'+dateLabel(d)+'</h3><div class="reward-grid">'+groups.map(g=>allocationGroup(g,summary)).join('')+'</div></section>':'';
+  }).join('');
+  const overview=p.products.length?'<section class="meal-overview"><div><p>간식 및 상품 구매 금액</p><strong>'+won(summary.total)+'</strong><small>제시된 전체 품목 기준 · 식사 및 공예 재료 제외</small></div><div class="meal-budget"><div><span>식품</span><b>'+won(summary.food)+'</b></div><div><span>물품</span><b>'+won(summary.items)+'</b></div></div></section>':'';
+  const notes=p.notes?.length?'<ul class="budget-notes">'+p.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'';
+  return '<section class="simple-page meal-page" aria-label="식단">'+overview+'<section class="meal-section"><h2>날짜별 식단 및 간식</h2><div class="meal-grid">'+cards+'</div></section>'+(prizes?'<section class="meal-section"><h2>활동별 상품</h2>'+prizes+'</section>':'')+(p.products.length?'<section class="meal-section"><h2>구매 목록 및 예산</h2><div class="purchase-grid">'+purchaseSection(p,summary)+'</div>'+notes+'</section>':'')+'</section>';
 }
 
 const checkedCount = items => items.filter(s => s.status === 'done').length;
@@ -92,13 +132,15 @@ function detailBody(a) {
   const fields = (a.isMeal ? row('메뉴',menuLine(a)) : '')+(needsLeader ? row('담당자',peopleLine(assigned)) : '');
   const meta = fields ? '<dl class="info-list">'+fields+'</dl>' : '';
   if (a.isMeal) return meta;
+  const rewards=provisions().rewards.filter(g=>g.activityId===a.id);
   const extra = (a.description ? section('활동 설명 및 진행 방법','<p>'+esc(a.description)+'</p>') : '')
     +(arr(a.steps).length ? section('진행 순서',ul(a.steps)) : '')
     +(arr(a.rules).length ? section('진행 규칙',ul(a.rules)) : '')
     +(items.length ? section('체크리스트','<ul class="supply-list">'+items.map(supplyLine).join('')+'</ul>') : '')
     +(links.length ? section('관련 자료','<ul>'+links.map(l => '<li><a href="'+esc(safeUrl(l.url))+'" target="_blank" rel="noopener noreferrer">'+esc(l.label || l.url)+' ↗</a></li>').join('')+'</ul>') : '')
     +(a.cautions ? section('주의사항','<p>'+esc(a.cautions)+'</p>') : '')
-    +(a.notes ? section('메모','<p>'+esc(a.notes)+'</p>') : '');
+    +(a.notes ? section('메모','<p>'+esc(a.notes)+'</p>') : '')
+    +(rewards.length?section('활동별 상품',rewards.map(g=>allocationGroup(g,provisionSummary(provisions()),true)).join('')):'');
   return meta+(extra || '<p class="empty-detail muted">등록된 상세 안내가 없습니다.</p>');
 }
 function suppliesPage() {
@@ -138,7 +180,7 @@ dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close();
 window.addEventListener('hashchange', render);
 async function init() {
   try {
-    const names = ['camp','staff','schedule','absences','meals','supplies','notices'];
+    const names = ['camp','staff','schedule','absences','meals','supplies','notices','provisions'];
     const pairs = await Promise.all(names.map(async n => {
       const res = await fetch('./data/'+n+'.json',{cache:'no-cache'});
       if (!res.ok) throw Error(n+'.json '+res.status);
