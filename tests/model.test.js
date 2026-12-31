@@ -20,10 +20,24 @@ test('revised cleanup, evening sequence and reference links',()=>{
  assert.deepEqual([find('activity-cleanup12-treasure').start,find('activity-cleanup12-treasure').end],['15:45','16:00']);
  assert.deepEqual([find('activity-cleanup12-craft').start,find('activity-cleanup12-craft').end],['19:30','19:45']);
  assert.deepEqual(ordered(all.filter(x=>x.date==='2027-01-13'&&x.start>='14:45')).map(x=>[x.id,x.start,x.end]),[
-  ['activity-tictactoe','14:45','15:45'],['activity-cleanup13b','15:45','16:00'],['activity-prayer13','16:00','17:00'],['meal-13-dinner','17:00','18:00'],['activity-grain-weeds','18:00','18:30'],['activity-closing13','18:30','18:55'],['activity-shower13','18:55','19:55'],['activity-worship13','20:00','22:00']
+  ['activity-tictactoe','14:45','15:45'],['activity-cleanup13b','15:45','16:00'],['activity-prayer13','16:00','17:00'],['meal-13-dinner','17:00','18:00'],['activity-grain-weeds','18:00','18:30'],['activity-closing13','18:30','18:55'],['activity-shower13','19:00','20:00'],['activity-worship13','20:00','22:00']
  ]);
  assert.deepEqual([find('activity-boardgames14').start,find('activity-boardgames14').end,find('activity-shower14').start,find('activity-shower14').end],['18:00','20:15','20:15','21:15']);
  assert.ok(find('activity-versecard').links.some(x=>x.url==='https://studyay.github.io/2027TPC/'));
  for(const id of ['activity-sock1','activity-squirrel']){assert.equal(find(id).notes,null);assert.ok(find(id).links.length>0);}
  assert.deepEqual(conflicts(all,base.absences),[]);
+});
+
+test('confirmed staff absences, colours and renamed activities',()=>{
+ const find=id=>base.schedule.find(x=>x.id===id);
+ assert.deepEqual(base.absences.filter(x=>x.staffId==='staff-001').map(x=>[x.date,x.start,x.end]),[
+  ['2027-01-12','09:10','10:10'],['2027-01-13','09:00','10:00'],['2027-01-13','17:00','18:00'],['2027-01-14','09:00','10:00'],['2027-01-14','19:00','19:40']
+ ]);
+ assert.deepEqual(Object.fromEntries(base.staff.map(x=>[x.id,x.color])),{'staff-001':'#D98A52','staff-002':'#78A982','staff-003':'#D783A8','staff-004':'#9179C6','staff-005':'#6E9BCB'});
+ assert.equal(find('activity-arrive').leadId,'staff-001');
+ assert.equal(find('activity-sock1').title,'오리 키링 만들기(양말목)');
+ assert.deepEqual(find('activity-sock1').links.map(x=>x.url),['https://youtu.be/QKk6-dXh-rg?si=xyjDupS-5bAaVUOQ']);
+ assert.equal(find('activity-squirrel').title,'스머프 술래잡기 or 너구리다!!');
+ assert.deepEqual(find('activity-squirrel').links.map(x=>x.url),['https://youtu.be/zTJC9r8pAAE?si=31FBBdAPRE6kVIZg','https://youtu.be/zZCrRA1-nEk?si=WkLMJ5ulNYwnS1hF']);
+ assert.equal(find('activity-tictactoe').title,'인간 틱택토');
 });

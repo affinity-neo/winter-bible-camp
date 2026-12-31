@@ -30,5 +30,45 @@
     "start": "16:00",
     "end": "17:00",
     "notes": null
+  },
+  {
+    "id": "absence-siwoo-12-am",
+    "staffId": "staff-001",
+    "date": "2027-01-12",
+    "start": "09:10",
+    "end": "10:10",
+    "notes": null
+  },
+  {
+    "id": "absence-siwoo-13-am",
+    "staffId": "staff-001",
+    "date": "2027-01-13",
+    "start": "09:00",
+    "end": "10:00",
+    "notes": null
+  },
+  {
+    "id": "absence-siwoo-13-pm",
+    "staffId": "staff-001",
+    "date": "2027-01-13",
+    "start": "17:00",
+    "end": "18:00",
+    "notes": null
+  },
+  {
+    "id": "absence-siwoo-14-am",
+    "staffId": "staff-001",
+    "date": "2027-01-14",
+    "start": "09:00",
+    "end": "10:00",
+    "notes": null
+  },
+  {
+    "id": "absence-siwoo-14-pm",
+    "staffId": "staff-001",
+    "date": "2027-01-14",
+    "start": "19:00",
+    "end": "19:40",
+    "notes": null
   }
 ]
