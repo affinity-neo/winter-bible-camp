@@ -21,9 +21,9 @@ test('three routes, separate absence filter, activity detail and read-only suppl
  go('supplies');assert.match(main.innerHTML,/전체 체크리스트/);assert.match(main.innerHTML,/TEST 활동 준비물/);assert.doesNotMatch(main.innerHTML,/type="checkbox"/);
  go('schedule');events.click({target:{closest:()=>({dataset:{activity:'test-a'},hasAttribute:()=>false})}});
  const detail=node('#detail-content').innerHTML;
- assert.equal((detail.match(/class="mission-question"/g)||[]).length,8);
+ assert.equal((detail.match(/class="mission-question"/g)||[]).length,10);
  assert.match(detail,/A팀 문제지/);assert.match(detail,/B팀 문제지/);
- assert.match(detail,/3549/);assert.match(detail,/8267/);
+ assert.match(detail,/35492/);assert.match(detail,/82676/);
  assert.match(detail,/<details class="mission-disclosure mission-answers">/);
  assert.match(node('#detail-content').innerHTML,/TEST 활동 A/);assert.match(node('#detail-content').innerHTML,/TEST 활동 준비물/);assert.match(node('#detail-content').innerHTML,/https:\/\/example.com\//);
  events.click({target:{closest:()=>({dataset:{activity:'meal-12-lunch'},hasAttribute:()=>false})}});

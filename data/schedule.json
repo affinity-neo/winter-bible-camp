@@ -20,8 +20,8 @@
     "title": "(부엌)성경 인물 빙고/초성 퀴즈",
     "type": "program",
     "date": "2027-01-12",
-    "start": "12:15",
-    "end": "13:45",
+    "start": "12:00",
+    "end": "13:30",
     "leadId": "staff-005",
     "assistantIds": [],
     "description": null,
@@ -45,8 +45,8 @@
     "title": "보물 찾기 + 상품",
     "type": "program",
     "date": "2027-01-12",
-    "start": "14:00",
-    "end": "15:45",
+    "start": "13:45",
+    "end": "15:30",
     "leadId": "staff-003",
     "assistantIds": [],
     "description": null,
@@ -84,7 +84,7 @@
       }
     ],
     "cautions": null,
-    "notes": "8명 기준: 얼굴용 양말목 128개(1인 16개), 키링 고리 8개, 검정 눈 8개, 주황 입 8개, 리본 8개(총 160개)."
+    "notes": "흰색·핑크색·초록색 얼굴 + 노란색 입. 기존 기록 기준 얼굴용 양말목 1인 16개: 12명 192개, 여분 3인분 포함 240개. 키링 고리·검정 눈·노란색 입·리본 각 12인분, 여분 포함 15인분. 눈·입·리본의 실제 개당 소요량은 샘플 제작 후 확인."
   },
   {
     "id": "activity-shower12",
@@ -107,8 +107,8 @@
     "title": "찬양 / 교독 / 기도",
     "type": "worship",
     "date": "2027-01-12",
-    "start": "20:00",
-    "end": "21:00",
+    "start": "20:30",
+    "end": "21:30",
     "leadId": "staff-003",
     "assistantIds": [],
     "description": null,
@@ -255,8 +255,8 @@
     "title": "정리 / 마침기도",
     "type": "common",
     "date": "2027-01-13",
-    "start": "19:30",
-    "end": "19:55",
+    "start": "19:00",
+    "end": "19:30",
     "leadId": null,
     "assistantIds": [],
     "description": null,
@@ -273,7 +273,7 @@
     "date": "2027-01-14",
     "start": "10:00",
     "end": "11:00",
-    "leadId": "staff-004",
+    "leadId": "staff-005",
     "assistantIds": [],
     "description": null,
     "steps": [],
@@ -329,8 +329,8 @@
     "title": "2027 올해의 말씀 일러스트 카드",
     "type": "program",
     "date": "2027-01-12",
-    "start": "16:00",
-    "end": "17:00",
+    "start": "15:45",
+    "end": "16:45",
     "leadId": "staff-005",
     "assistantIds": [],
     "description": null,
@@ -372,12 +372,12 @@
     "date": "2027-01-14",
     "start": "18:00",
     "end": "20:00",
-    "leadId": "staff-005",
+    "leadId": "staff-002",
     "assistantIds": [],
     "description": null,
     "steps": [
       "텔레스트레이션 / 다빈치 코드 / 우노 등",
-      "라이어 게임"
+      "라이어 게임 / 알곡과 가라지"
     ],
     "rules": [],
     "links": [],
@@ -389,8 +389,8 @@
     "title": "보물 숨기기",
     "type": "program",
     "date": "2027-01-12",
-    "start": "13:00",
-    "end": "13:45",
+    "start": "12:45",
+    "end": "13:30",
     "leadId": "staff-002",
     "assistantIds": [],
     "description": null,
@@ -478,21 +478,25 @@
     "end": "16:45",
     "leadId": "staff-004",
     "assistantIds": [],
-    "description": "12명을 6명씩 A팀·B팀으로 나누어 협동으로 다섯 가지 암호 미션을 해결하고 최종 다섯 자리 비밀번호를 완성하는 활동.",
+    "description": "12명을 6명씩 A팀·B팀으로 나누어 다섯 가지 암호 미션을 해결한다.",
     "steps": [
-      "A팀과 B팀에 문제지 5개씩 준비한다. 각 문제마다 숫자 하나를 획득한다.",
-      "1·2·5번은 초등학생도 참여하고, 3·4번은 중·고등학생 중심으로 해결하도록 역할을 나눈다.",
-      "2번 암호 카드 6장을 잘라 섞어 제공한다. 4번의 그림 카드 5장과 단서 4장을 준비하고, 팀원에게 단서를 한 장씩 나눈다.",
-      "5개 정답을 순서대로 모아 완성한 다섯 자리 암호를 진행자에게 제출한다."
+      "팀별 문제지 5개를 배부한다. 각 문제에서 숫자 하나를 얻는다.",
+      "2번 암호 카드 6장을 섞어 제공하고, 4번 그림 카드 5장과 단서 4장을 팀원에게 나누어 준다.",
+      "각 팀의 사이트에서 최종 다섯 자리 암호를 입력한다."
     ],
-    "rules": [
-      "두 팀은 같은 풀이 구조와 난이도의 서로 다른 문제를 받는다.",
-      "4번은 단서 카드를 서로 직접 보여주지 않고 말로 전달하며 함께 추리하도록 한다.",
-      "진행자용 정답표는 참가자에게 보여주지 않는다."
+    "rules": [],
+    "links": [
+      {
+        "label": "A팀 미션 사이트",
+        "url": "https://affinity-neo.github.io/A/"
+      },
+      {
+        "label": "B팀 미션 사이트",
+        "url": "https://affinity-neo.github.io/B/"
+      }
     ],
-    "links": [],
     "cautions": null,
-    "notes": "메인 암호 문제 10개. 90분 전체를 채울 추가 신체·협동 미션과 세부 시간 배분은 추후 결정한다.",
+    "notes": null,
     "missionPuzzles": {
       "teams": [
         {
@@ -997,5 +1001,23 @@
     "links": [],
     "cautions": null,
     "notes": "스머프 술래잡기 시작 전 활동 범위와 역할 표시용 이름표 등 준비물 세팅."
+  },
+  {
+    "id": "activity-grain-weeds",
+    "title": "알곡과 가라지",
+    "type": "program",
+    "date": "2027-01-12",
+    "start": "20:00",
+    "end": "20:30",
+    "leadId": null,
+    "assistantIds": [],
+    "description": null,
+    "steps": [
+      "경찰 1명, 의사 1명, 가라지 3명, 나머지는 알곡으로 역할을 배정한다."
+    ],
+    "rules": [],
+    "links": [],
+    "cautions": null,
+    "notes": null
   }
 ]

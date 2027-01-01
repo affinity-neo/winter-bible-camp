@@ -5,13 +5,13 @@ import {load} from './load.js';
 const activity=load().schedule.find(a=>a.id==='activity-mission-explore');
 const perms=(items,n=items.length)=>n===0?[[]]:items.flatMap((v,i)=>perms(items.filter((_,j)=>j!==i),n-1).map(rest=>[v,...rest]));
 
-test('mission has two matched teams and eight uniquely solvable puzzles',()=>{
+test('mission has two matched teams and ten uniquely solvable puzzles',()=>{
  const teams=activity.missionPuzzles.teams;
- assert.deepEqual(teams.map(t=>[t.id,t.code]),[['A','3549'],['B','8267']]);
+ assert.deepEqual(teams.map(t=>[t.id,t.code]),[['A','35492'],['B','82676']]);
  for(const team of teams){
   const qs=team.questions;
-  assert.deepEqual(qs.map(q=>q.kind),['map','chain','safe','order']);
-  assert.deepEqual(qs.map(q=>q.id),[1,2,3,4].map(i=>team.id+'-'+i));
+  assert.deepEqual(qs.map(q=>q.kind),['map','chain','safe','order','magic']);
+  assert.deepEqual(qs.map(q=>q.id),[1,2,3,4,5].map(i=>team.id+'-'+i));
   const result=[];
   for(const q of qs){
    let answer;
@@ -43,6 +43,7 @@ test('mission has two matched teams and eight uniquely solvable puzzles',()=>{
     }));
     assert.equal(candidates.length,1);answer=candidates[0][3].number;
    }
+   if(q.kind==='magic'){const candidates=Array.from({length:10},(_,i)=>i).filter(i=>{const g=q.grid.map(r=>r.map(n=>n==='?'?i:n));const lines=[...g,...g[0].map((_,c)=>g.map(r=>r[c])),g.map((r,j)=>r[j]),g.map((r,j)=>r[2-j])];return new Set(lines.map(r=>r.reduce((a,b)=>a+b,0))).size===1;});assert.equal(candidates.length,1);answer=candidates[0];}
    assert.equal(answer,q.answer,q.id);result.push(answer);
   }
   assert.equal(result.join(''),team.code);
