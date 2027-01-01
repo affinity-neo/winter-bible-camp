@@ -153,6 +153,7 @@ function missionQuestion(q) {
   } else if(q.kind==='order'){
     body='<div class="mission-order">'+q.cards.map(c=>'<div class="mission-order-card"><span class="mission-symbol">'+esc(c.symbol)+'</span><small>'+esc(c.label)+'</small><strong>'+esc(c.number)+'</strong></div>').join('')+'</div><h6>팀원별 비밀 단서</h6><ol class="mission-order-clues">'+q.clues.map(c=>'<li>'+esc(c.kind==='between'?c.left+'과 '+c.right+' 사이에는 카드가 정확히 한 장 있다.':c.left+' 카드는 '+c.right+' 카드보다 왼쪽에 있다.')+'</li>').join('')+'</ol>';
   }
+  if(q.kind==='magic')body='<table class="mission-map">'+q.grid.map(row=>'<tr>'+row.map(n=>'<td>'+esc(n)+'</td>').join('')+'</tr>').join('')+'</table>';
   return '<article class="mission-question">'+h+body+(q.task?'<p>'+esc(q.task)+'</p>':'')+'<p class="mission-blank">정답: __________</p></article>';
 }
 function missionDetails(puzzles) {
