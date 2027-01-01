@@ -18,7 +18,7 @@ test('revised cleanup, evening sequence and reference links',()=>{
  const all=activities(base), find=id=>all.find(x=>x.id===id);
  assert.ok(all.filter(x=>x.title.startsWith('정리')||x.title==='마침기도').every(x=>people(x).length===0));
  assert.equal(all.filter(x=>x.title==='정리').length,0);
- assert.deepEqual([find('activity-closing12').start,find('activity-closing12').end],['21:15','21:45']);
+ assert.deepEqual([find('activity-closing12').start,find('activity-closing12').end],['21:30','22:00']);
  assert.deepEqual([find('activity-departure14').start,find('activity-departure14').end],['22:30','23:00']);
  assert.deepEqual(ordered(all.filter(x=>x.date==='2027-01-13'&&x.start>='13:15')).map(x=>[x.id,x.start,x.end]),[
   ['activity-squirrel','13:15','14:30'],['meal-13-snack','14:30','15:00'],['activity-prayer13','15:00','16:00'],['activity-tictactoe','16:00','17:00'],['meal-13-dinner','17:00','18:00'],['activity-awards','18:00','19:00'],['activity-closing13','19:00','19:30'],['activity-worship13','20:00','22:00'],['activity-shower13','22:00','23:00']
@@ -140,5 +140,5 @@ test('worship memo, setup owner, balanced staff assignments and no simultaneous 
  const fixed=['activity-arrive','activity-treasure-hide','activity-smurf-setup','activity-boardgames14'];
  for(const a of base.schedule.filter(a=>a.leadId))assert.ok(fixed.includes(a.id)?a.leadId==='staff-002':['staff-003','staff-004','staff-005'].includes(a.leadId),a.id);
  const staffCounts=['staff-003','staff-004','staff-005'].map(p=>base.schedule.filter(a=>a.leadId===p).length);
- assert.equal(byId('activity-morning14').leadId,'staff-005');
+ assert.equal(byId('activity-morning14').leadId,'staff-004');
 });

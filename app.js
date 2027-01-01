@@ -15,7 +15,7 @@ const person = id => {
   const s = staffBy.get(id);
   return s ? '<span class="person"><i style="--person:'+s.color+'"></i>'+esc(s.name)+'</span>' : '';
 };
-const peopleLine = ids => [...new Set(arr(ids))].map(person).filter(Boolean).join(' ') || '<span class="muted">담당 미정</span>';
+const peopleLine = ids => [...new Set(arr(ids))].map(person).filter(Boolean).join(' ') || '<span class="muted">-</span>';
 const color = a => a.type === 'meal' ? '#b9a477' : a.type === 'rest' ? '#a3a7ae' : staffBy.get(people(a)[0])?.color ?? '#a3a7ae';
 const linkedSup = a => data.supplies.filter(s => s.scope === 'activity' && s.activityId === a.id);
 const route = () => ['schedule','meals','supplies'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'schedule';
@@ -59,7 +59,7 @@ function drawAbsences() {
 }
 
 const mealFor = (d,k) => data.meals.find(m => m.date === d && m.mealType === k);
-const menuLine = m => arr(m?.menu).map(esc).join(', ') || '<span class="muted">미정</span>';
+const menuLine = m => arr(m?.menu).map(esc).join(', ') || '<span class="muted">-</span>';
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const provisions=()=>data.provisions??{products:[],daily:[],rewards:[],notes:[]};
 const unit=p=>p.id==='notebook'?'권':p.id==='juice'?'팩':'개';
@@ -105,7 +105,7 @@ function luckySection(p){
 }
 function rosterSection(p){
  const r=p.participants;if(!r)return '';
- return '<section class="meal-section"><h2>참여자 명단</h2><div class="roster-line muted">'+[...r.siblings,r.individual,['스태프: '+r.staff.join(' · ')]].map(g=>'<span class="roster-group">'+esc(g.join(' · '))+'</span>').join('<span class="roster-separator" aria-hidden="true">|</span>')+'</div></section>';
+ return '<section class="meal-section"><div class="roster-line muted">'+[...r.siblings,r.individual,['스태프: '+r.staff.join(' · ')]].map(g=>'<span class="roster-group">'+esc(g.join(' · '))+'</span>').join('<span class="roster-separator" aria-hidden="true">|</span>')+'</div></section>';
 }
 function mealsPage() {
  const p=provisions(),summary=provisionSummary(p);
