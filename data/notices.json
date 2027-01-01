@@ -110,6 +110,12 @@
       "at": "2027-01-01",
       "title": "간식 및 럭키볼 확정",
       "notes": "data/provisions.json, app.js, model.js: 간식 13명, 활동 10명, 럭키볼 115개/104회, 구매 58,900원."
+    },
+    {
+      "id": "change-luckyball-snacks-20270101",
+      "at": "2027-01-01",
+      "title": "간식 및 상품 구성 수정",
+      "notes": "data/provisions.json, app.js: 과자 4종 세트, 타르트 간식, 폭탄 돌리기 4등 삭제, 노트 이름 통합, 구매 목록 정렬. 109개/103회, 61,290원."
     }
   ]
 }
