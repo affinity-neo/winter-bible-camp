@@ -142,13 +142,13 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 38px 64px; }
 .activity-day + .activity-day { margin-top: 22px; }
 .activity-day > h3 { font-size: 13px; font-weight: 600; color: #676770; margin: 0 0 9px 2px; }
 .activity-supplies + .activity-supplies { border-top: 1px solid var(--line); }
-.activity-supplies summary {
+.activity-supplies > summary {
   display: flex; align-items: center; gap: 11px; cursor: pointer; padding: 13px 18px;
   list-style: none; transition: background .15s ease;
 }
-.activity-supplies summary:hover { background: #fafafb; }
-.activity-supplies summary::-webkit-details-marker { display: none; }
-.activity-supplies[open] summary .chevron { transform: rotate(135deg); }
+.activity-supplies > summary:hover { background: #fafafb; }
+.activity-supplies > summary::-webkit-details-marker { display: none; }
+.activity-supplies[open] > summary .chevron { transform: rotate(135deg); }
 .activity-summary { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: 3px; }
 .activity-summary strong { font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: -.025em; }
 .activity-summary small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -228,7 +228,7 @@ dialog::backdrop { background: #20202655; backdrop-filter: blur(2px); }
   .meal-day > h2 { font-size: 16px; }
   .supplies-page { grid-template-columns: 1fr; gap: 26px; }
   .supply-group > h2 { font-size: 18px; }
-  .activity-supplies summary { padding: 13px 15px; }
+  .activity-supplies > summary { padding: 13px 15px; }
   #detail-content { padding: 24px; }
   .dialog-head h2 { font-size: 21px; }
   .info-row { grid-template-columns: 67px minmax(0,1fr); gap: 10px; }
@@ -299,3 +299,49 @@ dialog::backdrop { background: #20202655; backdrop-filter: blur(2px); }
 
 .reward-condition small { display:block; margin-top:4px; font-size:12px; color:#62626b; }
 .reward-note { grid-column: 1 / -1; line-height: 1.45; }
+
+/* Mission explorer: keep puzzle sheets and the answer key independently collapsible. */
+.mission-disclosure { border:1px solid var(--line); border-radius:12px; margin-top:8px; overflow:hidden; background:#fff; }
+.mission-disclosure > summary { cursor:pointer; padding:13px 14px; font-size:14px; font-weight:650; color:#34343b; }
+.mission-disclosure > summary span { float:right; font-weight:400; color:var(--muted); font-size:12px; margin-left:6px; }
+.mission-disclosure[open] > summary { border-bottom:1px solid var(--line); }
+.mission-panel { padding:12px; min-width:0; }
+.mission-question { border:1px solid var(--line); padding:14px; border-radius:10px; min-width:0; margin:0 0 12px; }
+.mission-question:last-child { margin-bottom:0; }
+.mission-question h5 { margin:0 0 5px; font-size:16px; font-weight:650; letter-spacing:-.02em; }
+.mission-question .mission-meta { color:var(--muted); font-size:12px; margin-bottom:9px; }
+.mission-question p + p { margin-top:5px; }
+.mission-map { border-collapse:separate; border-spacing:4px; margin:10px auto; width:min(100%,230px); table-layout:fixed; }
+.mission-map td { text-align:center; height:42px; background:#f5f5f7; border:1px solid var(--line); border-radius:5px; font-size:17px; font-weight:650; }
+.mission-map .mission-start { background:#dfebfa; border-color:#b4c8e2; }
+.mission-map small { display:block; font-size:8px; font-weight:500; color:#385d86; }
+.mission-legend { display:flex; gap:6px 13px; justify-content:center; flex-wrap:wrap; font-size:14px; }
+.mission-route { margin:10px 0; text-align:center; background:#f5f5f7; padding:10px 6px; border-radius:6px; font-size:18px; letter-spacing:1px; font-weight:650; }
+.mission-chain { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:12px 0; }
+.mission-chain-card { display:flex; align-items:center; justify-content:space-between; gap:4px; border:1px solid var(--line); padding:10px 7px; border-radius:7px; font-size:12px; min-width:0; }
+.mission-chain-card span { color:#666; white-space:nowrap; font-size:10px; }
+.mission-chain-card strong { font-size:19px; }
+.mission-clues { border-collapse:collapse; font-size:13px; width:100%; margin:10px 0; table-layout:auto; }
+.mission-clues td,.mission-clues th { border-bottom:1px solid var(--line); text-align:left; padding:8px 6px; vertical-align:top; overflow-wrap:anywhere; }
+.mission-clues th { background:#f5f5f7; font-weight:650; }
+.mission-clues td:first-child { white-space:nowrap; }
+.mission-code-slots { display:flex; justify-content:center; gap:6px; margin:12px 0; }
+.mission-code-slots span { width:36px; height:36px; display:grid; place-items:center; border:1px solid #c9c9d0; border-radius:5px; font-size:18px; font-weight:650; }
+.mission-code-slots span:nth-child(2) { background:#f0f4fa; border-color:#9db2cb; }
+.mission-order { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin:10px 0; }
+.mission-order-card { border:1px solid var(--line); border-radius:6px; padding:7px 2px; text-align:center; min-width:0; }
+.mission-order-card small { display:block; font-size:10px; overflow-wrap:anywhere; }
+.mission-order-card strong { display:block; font-size:17px; }
+.mission-symbol { font-size:20px; }
+.mission-panel h6 { font-size:13px; margin:12px 0 5px; }
+.mission-order-clues { padding-left:18px; font-size:13px; line-height:1.6; margin:0 0 10px; }
+.mission-blank { margin-top:10px !important; color:#666; }
+.mission-answer-table td:not(:first-child),.mission-answer-table th:not(:first-child) { text-align:center; }
+.mission-answers { border-color:#d7d4ca; }
+@media(max-width:420px) {
+ .mission-panel { padding:8px; }
+ .mission-question { padding:10px; }
+ .mission-order { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .mission-chain-card { padding:8px 4px; gap:2px; }
+ .activity-detail:has(.mission-disclosure) { padding:0 14px 17px 18px; }
+}

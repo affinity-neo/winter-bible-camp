@@ -128,6 +128,30 @@ const supplyLine = s => {
 };
 function row(k,v) { return '<div class="info-row"><dt>'+k+'</dt><dd>'+v+'</dd></div>'; }
 function section(t,body) { return '<section class="detail-section"><h3>'+t+'</h3>'+body+'</section>'; }
+function missionQuestion(q) {
+  const h='<h5>'+esc(q.id)+' · '+esc(q.title)+'</h5><p class="mission-meta">'+esc(q.audience)+' · '+esc(q.skill)+'</p><p>'+esc(q.prompt)+'</p>';
+  let body='';
+  if(q.kind==='map'){
+    body='<table class="mission-map" aria-label="비밀 지도">'+q.grid.map((row,r)=>'<tr>'+row.map((n,c)=>{const start=r+1===q.start[0]&&c+1===q.start[1];return '<td'+(start?' class="mission-start"':'')+'>'+esc(n)+(start?'<small>START</small>':'')+'</td>';}).join('')+'</tr>').join('')+'</table><div class="mission-legend">'+q.legend.map(([symbol,direction])=>'<span>'+esc(symbol)+' = '+esc(direction)+'</span>').join('')+'</div><div class="mission-route">'+q.route.map(esc).join(' ')+'</div>';
+  } else if(q.kind==='chain'){
+    body='<div class="mission-chain">'+q.cards.map(([left,n,right])=>'<div class="mission-chain-card"><span>'+esc(left)+'</span><strong>'+esc(n)+'</strong><span>'+esc(right)+'</span></div>').join('')+'</div>';
+  } else if(q.kind==='safe'){
+    const hint=(same,wrong)=>{
+      if(!same&&!wrong)return '맞는 숫자가 없음';
+      return [same?'숫자 '+same+'개와 그 위치가 모두 맞음':'',wrong?'숫자 '+wrong+'개가 맞지만 위치가 틀림':''].filter(Boolean).join(' / ');
+    };
+    body='<table class="mission-clues"><thead><tr><th scope="col">시도한 암호</th><th scope="col">단서</th></tr></thead><tbody>'+q.guesses.map(([code,same,wrong])=>'<tr><td>'+esc(code)+'</td><td>'+esc(hint(same,wrong))+'</td></tr>').join('')+'</tbody></table><div class="mission-code-slots" aria-label="세 자리 암호, 가운데 숫자 제출"><span>?</span><span>?</span><span>?</span></div>';
+  } else if(q.kind==='order'){
+    body='<div class="mission-order">'+q.cards.map(c=>'<div class="mission-order-card"><span class="mission-symbol">'+esc(c.symbol)+'</span><small>'+esc(c.label)+'</small><strong>'+esc(c.number)+'</strong></div>').join('')+'</div><h6>팀원별 비밀 단서</h6><ol class="mission-order-clues">'+q.clues.map(c=>'<li>'+esc(c.kind==='between'?c.left+'과 '+c.right+' 사이에는 카드가 정확히 한 장 있다.':c.left+' 카드는 '+c.right+' 카드보다 왼쪽에 있다.')+'</li>').join('')+'</ol>';
+  }
+  return '<article class="mission-question">'+h+body+(q.task?'<p>'+esc(q.task)+'</p>':'')+'<p class="mission-blank">정답: __________</p></article>';
+}
+function missionDetails(puzzles) {
+  const teams=puzzles.teams;
+  const teamPanels=teams.map(t=>'<details class="mission-disclosure mission-team"><summary>'+esc(t.name)+' 문제지 <span>'+t.questions.length+'문제</span></summary><div class="mission-panel">'+t.questions.map(missionQuestion).join('')+'</div></details>').join('');
+  const answers='<table class="mission-clues mission-answer-table"><thead><tr><th scope="col">미션</th>'+teams.map(t=>'<th scope="col">'+esc(t.name)+'</th>').join('')+'</tr></thead><tbody>'+teams[0].questions.map((q,i)=>'<tr><td>'+esc(q.title)+'</td>'+teams.map(t=>'<td>'+esc(t.questions[i].answer)+'</td>').join('')+'</tr>').join('')+'<tr><th scope="row">최종 비밀번호</th>'+teams.map(t=>'<td><strong>'+esc(t.code)+'</strong></td>').join('')+'</tr></tbody></table>'+teams.map(t=>'<h6>'+esc(t.name)+' 풀이</h6><ul>'+t.questions.map(q=>'<li><strong>'+esc(q.id)+'</strong> · '+esc(q.solution)+'</li>').join('')+'</ul>').join('');
+  return section('미션 문제지',teamPanels+'<details class="mission-disclosure mission-answers"><summary>진행자용 정답 및 풀이 <span>정답 확인</span></summary><div class="mission-panel">'+answers+'</div></details>');
+}
 function detailBody(a) {
   const items = linkedSup(a), links = arr(a.links).filter(l => safeUrl(l.url));
   const ul = x => '<ul>'+arr(x).map(v => '<li>'+esc(v)+'</li>').join('')+'</ul>';
@@ -140,6 +164,7 @@ function detailBody(a) {
   const extra = (a.description ? section('활동 설명 및 진행 방법','<p>'+esc(a.description)+'</p>') : '')
     +(arr(a.steps).length ? section('진행 순서',ul(a.steps)) : '')
     +(arr(a.rules).length ? section('진행 규칙',ul(a.rules)) : '')
+    +(a.missionPuzzles ? missionDetails(a.missionPuzzles) : '')
     +(items.length ? section('체크리스트','<ul class="supply-list">'+items.map(supplyLine).join('')+'</ul>') : '')
     +(links.length ? section('관련 자료','<ul>'+links.map(l => '<li><a href="'+esc(safeUrl(l.url))+'" target="_blank" rel="noopener noreferrer">'+esc(l.label || l.url)+' ↗</a></li>').join('')+'</ul>') : '')
     +(a.cautions ? section('주의사항','<p>'+esc(a.cautions)+'</p>') : '')

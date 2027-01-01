@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {load} from './load.js';
 import {fixture} from './fixture.js';
 test('three routes, separate absence filter, activity detail and read-only supplies',async()=>{
- const d=fixture(load()),nodes=new Map(),events={},winEvents={};
+ const real=load(),d=fixture(real),nodes=new Map(),events={},winEvents={};
+ d.schedule[0].missionPuzzles=real.schedule.find(a=>a.id==='activity-mission-explore').missionPuzzles;
  const node=k=>{if(!nodes.has(k))nodes.set(k,{innerHTML:'',textContent:'',dataset:{},open:false,setAttribute(){},addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}});return nodes.get(k);};
  const layer=node('absence-layer');layer.dataset.absenceDay='2027-01-12';
  globalThis.document={querySelector:node,querySelectorAll:s=>s==='[data-absence-day]'?[layer]:[],addEventListener:(k,v)=>events[k]=v};
@@ -19,6 +20,11 @@ test('three routes, separate absence filter, activity detail and read-only suppl
  go('meals');assert.match(main.innerHTML,/점심/);assert.match(main.innerHTML,/TEST 메뉴/);assert.equal((main.innerHTML.match(/class="meal-heading">간식<\/h3>/g)||[]).length,3);assert.doesNotMatch(main.innerHTML,/data-activity=|<button/);
  go('supplies');assert.match(main.innerHTML,/전체 체크리스트/);assert.match(main.innerHTML,/TEST 활동 준비물/);assert.doesNotMatch(main.innerHTML,/type="checkbox"/);
  go('schedule');events.click({target:{closest:()=>({dataset:{activity:'test-a'},hasAttribute:()=>false})}});
+ const detail=node('#detail-content').innerHTML;
+ assert.equal((detail.match(/class="mission-question"/g)||[]).length,8);
+ assert.match(detail,/A팀 문제지/);assert.match(detail,/B팀 문제지/);
+ assert.match(detail,/3549/);assert.match(detail,/8267/);
+ assert.match(detail,/<details class="mission-disclosure mission-answers">/);
  assert.match(node('#detail-content').innerHTML,/TEST 활동 A/);assert.match(node('#detail-content').innerHTML,/TEST 활동 준비물/);assert.match(node('#detail-content').innerHTML,/https:\/\/example.com\//);
  events.click({target:{closest:()=>({dataset:{activity:'meal-12-lunch'},hasAttribute:()=>false})}});
  assert.match(node('#detail-content').innerHTML,/TEST 메뉴/);assert.doesNotMatch(node('#detail-content').innerHTML,/>조리<|>배식<|>정리</);
