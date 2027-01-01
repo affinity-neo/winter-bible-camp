@@ -312,7 +312,7 @@
       "items": [
         {
           "productId": "pen",
-          "quantity": 13
+          "quantity": 15
         },
         {
           "productId": "tart",
@@ -323,7 +323,7 @@
           "quantity": 30
         }
       ],
-      "notes": "꽃모양 볼펜(최선혜/김시우 제외)"
+      "notes": null
     },
     {
       "id": "day2-pack",
@@ -341,7 +341,7 @@
         },
         {
           "productId": "rice",
-          "quantity": 30
+          "quantity": 45
         }
       ],
       "notes": null
@@ -379,7 +379,7 @@
       "id": "initials",
       "activityId": "activity-bingo",
       "title": "초성 퀴즈",
-      "recipient": "최종 생존자",
+      "recipient": "각 라운드별 우승자",
       "items": [],
       "notes": null,
       "recipientCount": 4,
@@ -495,8 +495,8 @@
     }
   ],
   "notes": [
-    "간식 15명, 활동 12명(최선혜·김시우 및 진행 스태프 1명 제외).",
-    "별도 여유 간식: 쌀과자 55개, 젤리 10개."
+    "간식 15명, 활동 12명.",
+    "별도 여유 간식: 쌀과자 40개, 젤리 10개."
   ],
   "luckyBall": [
     {
@@ -696,17 +696,6 @@
       ]
     },
     {
-      "code": "R",
-      "name": "꽃모양 볼펜",
-      "quantity": 2,
-      "items": [
-        {
-          "productId": "pen",
-          "quantity": 2
-        }
-      ]
-    },
-    {
       "code": "S",
       "name": "곰돌이 세안밴드",
       "quantity": 1,
@@ -863,5 +852,36 @@
         }
       ]
     }
-  ]
+  ],
+  "participants": {
+    "siblings": [
+      [
+        "이서인",
+        "이서엘"
+      ],
+      [
+        "이지윤",
+        "이지민"
+      ],
+      [
+        "정기주",
+        "정기언"
+      ],
+      [
+        "안지우",
+        "안서우"
+      ]
+    ],
+    "individual": [
+      "김루카",
+      "황지민",
+      "권예진",
+      "김나연",
+      "강시온"
+    ],
+    "staff": [
+      "김시우",
+      "최선혜"
+    ]
+  }
 }
