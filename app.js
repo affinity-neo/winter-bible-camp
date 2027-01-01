@@ -71,7 +71,7 @@ function itemList(g,summary,divisor=1){
  }).join('')+'</ul>';
 }
 function dailyGroup(g,summary){
- return '<div class="daily-group">'+itemList(g,summary)+'</div>';
+ return '<div class="daily-group">'+itemList(g,summary)+(g.notes?'<small class="muted">'+esc(g.notes)+'</small>':'')+'</div>';
 }
 function rewardGroups(groups,summary){
  const byTitle=new Map();
@@ -83,7 +83,7 @@ function rewardGroups(groups,summary){
    const mixed=g.distribution==='one-per-question';
    const divisor=mixed?1:(g.questionCount??g.recipientCount??1);
    const label=g.tier?g.tier+' · '+g.questionCount+'문제':g.recipient+(g.recipientCount?' (최대 '+g.recipientCount+'명)':'');
-   return '<div class="reward-row"><span class="reward-condition">'+esc(label)+(mixed?'<small>문제당 1개 · 총 배분 수량</small>':'')+'</span>'+itemList(g,summary,divisor)+(g.notes?'<small class="reward-note muted">'+esc(g.notes)+'</small>':'')+'</div>';
+   return '<div class="reward-row"><span class="reward-condition">'+esc(label)+(mixed?'<small>문제당 1개 · 총 배분 수량</small>':'')+'</span>'+(g.draws!=null?'<strong>럭키볼 '+g.draws/divisor+'회'+(divisor>1?' · 총 '+g.draws+'회':'')+'</strong>':itemList(g,summary,divisor))+(g.notes?'<small class="reward-note muted">'+esc(g.notes)+'</small>':'')+'</div>';
   }).join('')+'</div></article>';
  }).join('');
 }
@@ -97,6 +97,11 @@ function purchaseSection(p){
    const label=x.link?'<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer">'+esc(x.label)+'<span class="external-arrow" aria-hidden="true">↗</span></a>':esc(x.label);
    return '<div class="purchase-row"><strong>'+label+'</strong><span class="purchase-price'+(x.stock?' stock-price':'')+'">'+(x.stock?'재고 있음 · 추가 구매 없음':won(x.price))+'</span></div>';
  }).join('')+'</div>';
+}
+function luckySection(p){
+ const rows=p.luckyBall??[];if(!rows.length)return '';
+ const total=rows.reduce((n,x)=>n+x.quantity,0),draws=p.rewards.reduce((n,x)=>n+(x.draws??0),0);
+ return '<section class="meal-section"><div class="section-heading"><h2>럭키볼 상품 매칭표</h2><strong>'+total+'개 · 활동 '+draws+'회 · 예비 '+(total-draws)+'개</strong></div><div class="purchase-card">'+rows.map(x=>'<div class="purchase-row"><strong>'+esc(x.code)+' · '+esc(x.name)+'</strong><span>'+x.quantity+'개</span></div>').join('')+'</div><p>한 통에 혼합 · 코드만 넣기 · 꽝 없음 · 뽑은 볼은 다시 넣지 않음</p><p>별도 여유 간식: 쌀과자 63개, 과일 젤리 22개. 젤리 맛별 4개는 수령 후 확인.</p></section>';
 }
 function mealsPage() {
  const p=provisions(),summary=provisionSummary(p);
@@ -112,7 +117,7 @@ function mealsPage() {
   const gs=p.rewards.filter(g=>actBy.get(g.activityId)?.date===d);
   return gs.length?'<section class="reward-day"><h3>'+dateLabel(d)+'</h3><div class="reward-card">'+rewardGroups(gs,summary)+'</div></section>':'';
  }).join('');
- return '<section class="simple-page meal-page" aria-label="식단"><section class="meal-section"><h2>식단 및 간식</h2><div class="meal-grid">'+cards+'</div></section>'+(prizes?'<section class="meal-section"><div class="section-heading"><h2>활동별 상품</h2><span>정답자·순위별 1인 기준 (혼합 상품은 총수량)</span></div>'+prizes+'</section>':'')+(p.products.length?'<section class="meal-section"><div class="section-heading"><h2>구매 목록 및 예산</h2><strong class="budget-total">'+won(summary.total)+'</strong></div>'+purchaseSection(p)+'</section>':'')+'</section>';
+ return '<section class="simple-page meal-page" aria-label="식단"><section class="meal-section"><h2>식단 및 간식</h2><div class="meal-grid">'+cards+'</div></section>'+(prizes?'<section class="meal-section"><div class="section-heading"><h2>활동별 상품</h2><span>정답자·순위별 럭키볼 추첨 횟수</span></div>'+prizes+'</section>':'') +luckySection(p)+(p.products.length?'<section class="meal-section"><div class="section-heading"><h2>구매 목록 및 예산</h2><strong class="budget-total">'+won(summary.total)+'</strong></div>'+purchaseSection(p)+'</section>':'')+'</section>';
 }
 
 const checkedCount = items => items.filter(s => s.status === 'done').length;
