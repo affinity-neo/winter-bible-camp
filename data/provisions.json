@@ -2,12 +2,12 @@
   "products": [
     {
       "id": "pen",
-      "name": "기린 볼펜",
+      "name": "꽃모양 볼펜",
       "category": "item",
-      "price": 9900,
-      "quantity": 12,
-      "pack": "12개",
-      "link": "https://www.coupang.com/vp/products/9358052844",
+      "price": 10500,
+      "quantity": 15,
+      "pack": "15개",
+      "link": "https://www.coupang.com/vp/products/9852231300?itemId=25975493515&vendorItemId=92958081557",
       "variants": []
     },
     {
@@ -312,23 +312,18 @@
       "items": [
         {
           "productId": "pen",
-          "quantity": 10
-        },
-        {
-          "productId": "tart",
           "quantity": 13
         },
         {
-          "productId": "pie",
-          "quantity": 11,
-          "variant": "custard"
+          "productId": "tart",
+          "quantity": 15
         },
         {
           "productId": "mango",
-          "quantity": 26
+          "quantity": 30
         }
       ],
-      "notes": "기린 볼펜, 카스타드(최선혜/김시우 제외)"
+      "notes": "꽃모양 볼펜(최선혜/김시우 제외)"
     },
     {
       "id": "day2-pack",
@@ -338,15 +333,15 @@
       "items": [
         {
           "productId": "juice",
-          "quantity": 13
+          "quantity": 15
         },
         {
           "productId": "mango",
-          "quantity": 26
+          "quantity": 30
         },
         {
           "productId": "rice",
-          "quantity": 26
+          "quantity": 30
         }
       ],
       "notes": null
@@ -359,19 +354,24 @@
       "items": [
         {
           "productId": "pie",
-          "quantity": 11,
+          "quantity": 8,
           "variant": "chocopie"
         },
         {
+          "productId": "pie",
+          "quantity": 7,
+          "variant": "custard"
+        },
+        {
           "productId": "mango",
-          "quantity": 26
+          "quantity": 30
         },
         {
           "productId": "rice",
-          "quantity": 26
+          "quantity": 30
         }
       ],
-      "notes": "초코파이(최선혜/김시우 제외)"
+      "notes": "초코파이 또는 카스타드 1개씩"
     }
   ],
   "rewards": [
@@ -400,12 +400,12 @@
       "id": "treasure-normal",
       "activityId": "activity-treasure",
       "title": "보물찾기",
-      "recipient": "40문제",
+      "recipient": "39문제",
       "items": [],
       "notes": null,
       "tier": "2단계 · 보통",
-      "questionCount": 40,
-      "draws": 40
+      "questionCount": 39,
+      "draws": 39
     },
     {
       "id": "treasure-hard",
@@ -422,12 +422,12 @@
       "id": "treasure-top",
       "activityId": "activity-treasure",
       "title": "보물찾기",
-      "recipient": "1문제",
+      "recipient": "2문제",
       "items": [],
       "notes": null,
       "tier": "4단계 · 최상급",
-      "questionCount": 1,
-      "draws": 2
+      "questionCount": 2,
+      "draws": 4
     },
     {
       "id": "versecard",
@@ -490,14 +490,13 @@
       "recipient": "우승팀 전원",
       "items": [],
       "notes": null,
-      "recipientCount": 5,
-      "draws": 10
+      "recipientCount": 6,
+      "draws": 12
     }
   ],
   "notes": [
-    "간식 13명, 활동 10명. 부족한 간식은 최선혜·김시우 제외.",
-    "럭키볼 한 통 혼합, 노트 동일 코드 M.",
-    "별도 여유 간식: 쌀과자 63개, 젤리 22개."
+    "간식 15명, 활동 12명(최선혜·김시우 및 진행 스태프 1명 제외).",
+    "별도 여유 간식: 쌀과자 55개, 젤리 10개."
   ],
   "luckyBall": [
     {
@@ -525,11 +524,11 @@
     {
       "code": "C",
       "name": "초코파이",
-      "quantity": 1,
+      "quantity": 4,
       "items": [
         {
           "productId": "pie",
-          "quantity": 1,
+          "quantity": 4,
           "variant": "chocopie"
         }
       ]
@@ -593,11 +592,11 @@
     {
       "code": "I",
       "name": "카스타드",
-      "quantity": 1,
+      "quantity": 5,
       "items": [
         {
           "productId": "pie",
-          "quantity": 1,
+          "quantity": 5,
           "variant": "custard"
         }
       ]
@@ -627,11 +626,11 @@
     {
       "code": "L",
       "name": "타르트 쿠키",
-      "quantity": 11,
+      "quantity": 9,
       "items": [
         {
           "productId": "tart",
-          "quantity": 11
+          "quantity": 9
         }
       ]
     },
@@ -666,11 +665,11 @@
     {
       "code": "O",
       "name": "과일 주스",
-      "quantity": 3,
+      "quantity": 1,
       "items": [
         {
           "productId": "juice",
-          "quantity": 3
+          "quantity": 1
         }
       ]
     },
@@ -698,7 +697,7 @@
     },
     {
       "code": "R",
-      "name": "기린 볼펜",
+      "name": "꽃모양 볼펜",
       "quantity": 2,
       "items": [
         {
