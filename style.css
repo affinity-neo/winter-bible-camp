@@ -345,3 +345,5 @@ dialog::backdrop { background: #20202655; backdrop-filter: blur(2px); }
  .mission-chain-card { padding:8px 4px; gap:2px; }
  .activity-detail:has(.mission-disclosure) { padding:0 14px 17px 18px; }
 }
+
+.lucky-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.lucky-grid .purchase-row{min-width:0;gap:8px}.lucky-grid .purchase-row strong{overflow-wrap:anywhere}.lucky-grid .purchase-row span{white-space:nowrap}
