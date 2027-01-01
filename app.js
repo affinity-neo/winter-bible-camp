@@ -101,7 +101,7 @@ function purchaseSection(p){
 function luckySection(p){
  const rows=p.luckyBall??[];if(!rows.length)return '';
  const total=rows.reduce((n,x)=>n+x.quantity,0),draws=p.rewards.reduce((n,x)=>n+(x.draws??0),0);
- return '<section class="meal-section"><div class="section-heading"><h2>럭키볼 상품 매칭표</h2><strong>'+total+'개 · 활동 '+draws+'회 · 여분 '+(total-draws)+'개</strong></div><div class="purchase-card">'+rows.map(x=>'<div class="purchase-row"><strong>'+esc(x.code)+' · '+esc(x.name)+'</strong><span>'+x.quantity+'개</span></div>').join('')+'</div></section>';
+ return '<section class="meal-section"><div class="section-heading"><h2>럭키볼 상품 매칭표</h2><strong>'+total+'개 · 활동 '+draws+'회 · 여분 '+(total-draws)+'개</strong></div><div class="purchase-card lucky-grid">'+rows.map(x=>'<div class="purchase-row"><strong>'+esc(x.code)+' · '+esc(x.name)+'</strong><span>'+x.quantity+'개</span></div>').join('')+'</div></section>';
 }
 function mealsPage() {
  const p=provisions(),summary=provisionSummary(p);
