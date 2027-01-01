@@ -12,7 +12,7 @@
     },
     {
       "id": "notebook",
-      "name": "노트",
+      "name": "어피니티 유니버스 노트",
       "category": "item",
       "price": 9000,
       "quantity": 2,
@@ -21,13 +21,13 @@
       "variants": [
         {
           "id": "a",
-          "name": "노트 A",
+          "name": "어피니티 유니버스 노트",
           "quantity": 1,
           "link": "https://marpple.shop/kr/affinity_universe/products/23887706"
         },
         {
           "id": "b",
-          "name": "노트 B",
+          "name": "어피니티 유니버스 노트",
           "quantity": 1,
           "link": "https://marpple.shop/kr/affinity_universe/products/23887771"
         }
@@ -97,22 +97,32 @@
     },
     {
       "id": "snacks",
-      "name": "고래밥·초코송이 세트",
+      "name": "포카칩·꼬북칩·오감자·돌아온썬칩 세트",
       "category": "food",
-      "price": 8770,
-      "quantity": 20,
-      "pack": "고래밥 10개 + 초코송이 10개",
-      "link": "https://www.coupang.com/vp/products/1421686681",
+      "price": 11160,
+      "quantity": 16,
+      "pack": "포카칩·꼬북칩·오감자·돌아온썬칩 각 4개",
+      "link": "https://www.coupang.com/vp/products/8438930802?itemId=25142331717&vendorItemId=81009975841",
       "variants": [
         {
-          "id": "whale",
-          "name": "고래밥",
-          "quantity": 10
+          "id": "poca",
+          "name": "포카칩",
+          "quantity": 4
         },
         {
-          "id": "choco",
-          "name": "초코송이",
-          "quantity": 10
+          "id": "kkobuk",
+          "name": "꼬북칩",
+          "quantity": 4
+        },
+        {
+          "id": "ogamja",
+          "name": "오감자",
+          "quantity": 4
+        },
+        {
+          "id": "sun",
+          "name": "돌아온썬칩",
+          "quantity": 4
         }
       ]
     },
@@ -305,14 +315,8 @@
           "quantity": 10
         },
         {
-          "productId": "snacks",
-          "quantity": 10,
-          "variant": "choco"
-        },
-        {
-          "productId": "snacks",
-          "quantity": 1,
-          "variant": "whale"
+          "productId": "tart",
+          "quantity": 13
         },
         {
           "productId": "pie",
@@ -324,7 +328,7 @@
           "quantity": 26
         }
       ],
-      "notes": "기본 13명, 부족 품목은 최선혜·김시우 제외 11명. 볼펜은 활동 참여 10명."
+      "notes": "기린 볼펜, 카스타드(최선혜/김시우 제외)"
     },
     {
       "id": "day2-pack",
@@ -345,7 +349,7 @@
           "quantity": 26
         }
       ],
-      "notes": "기본 13명, 부족 품목은 최선혜·김시우 제외 11명. 볼펜은 활동 참여 10명."
+      "notes": null
     },
     {
       "id": "day3-pack",
@@ -367,7 +371,7 @@
           "quantity": 26
         }
       ],
-      "notes": "기본 13명, 부족 품목은 최선혜·김시우 제외 11명. 볼펜은 활동 참여 10명."
+      "notes": "초코파이(최선혜/김시우 제외)"
     }
   ],
   "rewards": [
@@ -462,15 +466,6 @@
       "draws": 1
     },
     {
-      "id": "bomb-4",
-      "activityId": "activity-bomb",
-      "title": "(부엌) 폭탄 돌리기",
-      "recipient": "4등",
-      "items": [],
-      "notes": null,
-      "draws": 1
-    },
-    {
       "id": "biblequiz",
       "activityId": "activity-biblequiz",
       "title": "성경 퀴즈",
@@ -500,9 +495,9 @@
     }
   ],
   "notes": [
-    "간식 13명, 활동 10명. 부족한 간식은 최선혜·김시우 제외. 화요일 초코송이 10개와 고래밥 1개.",
-    "럭키볼은 한 통에 혼합, 코드만 넣고 꽝 없이 비복원 추첨. 노트 A/B 동일 코드 M.",
-    "별도 여유 간식: 쌀과자 63개, 젤리 22개. 젤리 맛별 4개는 실제 구성 확인 후 준비."
+    "간식 13명, 활동 10명. 부족한 간식은 최선혜·김시우 제외.",
+    "럭키볼 한 통 혼합, 노트 동일 코드 M.",
+    "별도 여유 간식: 쌀과자 63개, 젤리 22개."
   ],
   "luckyBall": [
     {
@@ -574,13 +569,13 @@
     },
     {
       "code": "G",
-      "name": "고래밥",
-      "quantity": 9,
+      "name": "포카칩",
+      "quantity": 4,
       "items": [
         {
           "productId": "snacks",
-          "quantity": 9,
-          "variant": "whale"
+          "variant": "poca",
+          "quantity": 4
         }
       ]
     },
@@ -632,17 +627,17 @@
     {
       "code": "L",
       "name": "타르트 쿠키",
-      "quantity": 24,
+      "quantity": 11,
       "items": [
         {
           "productId": "tart",
-          "quantity": 24
+          "quantity": 11
         }
       ]
     },
     {
       "code": "M",
-      "name": "노트",
+      "name": "어피니티 유니버스 노트",
       "quantity": 2,
       "items": [
         {
@@ -829,6 +824,42 @@
       "items": [
         {
           "productId": "mango",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "code": "4",
+      "name": "꼬북칩",
+      "quantity": 4,
+      "items": [
+        {
+          "productId": "snacks",
+          "variant": "kkobuk",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "code": "5",
+      "name": "오감자",
+      "quantity": 4,
+      "items": [
+        {
+          "productId": "snacks",
+          "variant": "ogamja",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "code": "6",
+      "name": "돌아온썬칩",
+      "quantity": 4,
+      "items": [
+        {
+          "productId": "snacks",
+          "variant": "sun",
           "quantity": 4
         }
       ]
