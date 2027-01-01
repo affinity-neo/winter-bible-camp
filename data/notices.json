@@ -122,6 +122,12 @@
       "at": "2027-01-01",
       "title": "15명 기준 간식 및 럭키볼 재배분",
       "notes": "data/provisions.json, app.js, style.css: 꽃모양 볼펜, 보물찾기 39/2문제, 럭키볼 112개/106회, 61,890원, 2열 표시."
+    },
+    {
+      "id": "change-roster-mission5-20270101",
+      "at": "2027-01-01T21:07:00+09:00",
+      "title": "참여자 및 다섯 자리 미션",
+      "notes": "provisions.json, schedule.json, app.js: 참여자 명단, 볼펜 15개, 수요일 쌀과자 45개, 럭키볼 110개, 구매 2열, 미션 5번 추가."
     }
   ]
 }
