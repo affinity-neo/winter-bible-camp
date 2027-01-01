@@ -36,7 +36,7 @@ export function validate(d){const errors=[];const check=(v,msg)=>{if(!v)errors.p
 export function provisionSummary(provisions){
  const products=new Map((provisions?.products??[]).map(p=>[p.id,p]));
  const used=new Map();
- for(const g of [...(provisions?.daily??[]),...(provisions?.rewards??[])])for(const i of g.items){
+ for(const g of [...(provisions?.daily??[]),...(provisions?.rewards??[]),...(provisions?.luckyBall??[])])for(const i of g.items){
   const key=i.productId+'/'+(i.variant??'');used.set(key,(used.get(key)??0)+i.quantity);
  }
  const amount=g=>g.items.reduce((sum,i)=>{const p=products.get(i.productId);return sum+(p?.quantity&&!p.inStock?p.price/p.quantity*i.quantity:0);},0);
@@ -76,5 +76,10 @@ export function validateProvisions(d){
    if(cap!=null&&n>cap)errors.push('구매 수량 초과: '+key);
   }
  }
+ const balls=p.luckyBall??[],codes=new Set();let total=0;
+ for(const b of balls){if(!/^(?:[A-Z]|[1-9][0-9]*)$/.test(b.code)||codes.has(b.code)||!b.name||!Number.isInteger(b.quantity)||b.quantity<=0||!Array.isArray(b.items)||b.items.reduce((n,i)=>n+i.quantity,0)!==b.quantity){errors.push('럭키볼 코드/수량 오류: '+b.code);continue;}codes.add(b.code);total+=b.quantity;
+ for(const i of b.items){const x=productMap.get(i.productId),v=x?.variants?.find(v=>v.id===i.variant);if(!x||!Number.isInteger(i.quantity)||i.quantity<=0||(x.variants.length&&!v)||(!x.variants.length&&i.variant)){errors.push('럭키볼 품목 오류: '+b.code);continue;}const key=x.id+'/'+(i.variant??''),n=(used.get(key)??0)+i.quantity;used.set(key,n);if(n>(v?.quantity??x.quantity??Infinity))errors.push('구매 수량 초과: '+key);}}
+ let draws=0;for(const g of p.rewards){if(g.draws==null)continue;const divisor=g.questionCount??g.recipientCount??1;if(!Number.isInteger(g.draws)||g.draws<=0||g.draws%divisor||g.items.length)errors.push('럭키볼 추첨 오류: '+g.id);draws+=g.draws;}
+ if(draws>total)errors.push('럭키볼 수량 부족');
  return errors;
 }
