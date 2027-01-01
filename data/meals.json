@@ -105,15 +105,19 @@
     "id": "meal-13-snack",
     "date": "2027-01-13",
     "mealType": "snack",
-    "start": "19:00",
-    "end": "19:30",
-    "menu": [],
+    "start": "14:30",
+    "end": "15:00",
+    "menu": [
+      "과일 주스",
+      "애플망고 젤리",
+      "쌀과자"
+    ],
     "cooks": [],
     "servers": [],
     "cleaners": [],
     "ingredients": [],
     "cautions": null,
-    "notes": "저녁 별도 간식팩 없음. 간식 타임은 유지."
+    "notes": null
   },
   {
     "id": "meal-14-snack",

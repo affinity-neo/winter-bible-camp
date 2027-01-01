@@ -1,4 +1,4 @@
-import { MEAL, dates, people, activities, timed, ordered, range, placement, lanes, safeUrl, validate, provisionSummary } from './model.js?v=20270101-plan2';
+import { MEAL, dates, people, activities, timed, ordered, range, placement, lanes, safeUrl, validate, provisionSummary } from './model.js?v=20270101-plan3';
 
 const $ = s => document.querySelector(s);
 const main = $('#main'), dialog = $('#detail');
@@ -71,7 +71,7 @@ function itemList(g,summary,divisor=1){
  }).join('')+'</ul>';
 }
 function dailyGroup(g,summary){
- return '<div class="daily-group"><h4>'+esc(g.title)+'</h4>'+itemList(g,summary)+'</div>';
+ return '<div class="daily-group">'+itemList(g,summary)+'</div>';
 }
 function rewardGroups(groups,summary){
  const byTitle=new Map();
@@ -80,9 +80,10 @@ function rewardGroups(groups,summary){
   const treasure=gs.some(g=>g.questionCount);
   const header='<div class="reward-title"><h4>'+esc(title)+'</h4>'+(treasure?'<span>'+gs.reduce((n,g)=>n+(g.questionCount??0),0)+'문제</span>':'')+'</div>';
   return '<article class="reward-activity">'+header+'<div class="reward-rows">'+gs.map(g=>{
-   const divisor=g.questionCount??g.recipientCount??1;
+   const mixed=g.distribution==='one-per-question';
+   const divisor=mixed?1:(g.questionCount??g.recipientCount??1);
    const label=g.tier?g.tier+' · '+g.questionCount+'문제':g.recipient+(g.recipientCount?' (최대 '+g.recipientCount+'명)':'');
-   return '<div class="reward-row"><span class="reward-condition">'+esc(label)+'</span>'+itemList(g,summary,divisor)+'</div>';
+   return '<div class="reward-row"><span class="reward-condition">'+esc(label)+(mixed?'<small>문제당 1개 · 총 배분 수량</small>':'')+'</span>'+itemList(g,summary,divisor)+(g.notes?'<small class="reward-note muted">'+esc(g.notes)+'</small>':'')+'</div>';
   }).join('')+'</div></article>';
  }).join('');
 }
@@ -111,7 +112,7 @@ function mealsPage() {
   const gs=p.rewards.filter(g=>actBy.get(g.activityId)?.date===d);
   return gs.length?'<section class="reward-day"><h3>'+dateLabel(d)+'</h3><div class="reward-card">'+rewardGroups(gs,summary)+'</div></section>':'';
  }).join('');
- return '<section class="simple-page meal-page" aria-label="식단"><section class="meal-section"><h2>날짜별 식단 및 간식</h2><div class="meal-grid">'+cards+'</div></section>'+(prizes?'<section class="meal-section"><div class="section-heading"><h2>활동별 상품</h2><span>정답자·순위별 1인 기준</span></div>'+prizes+'</section>':'')+(p.products.length?'<section class="meal-section"><div class="section-heading"><h2>구매 목록 및 예산</h2><strong class="budget-total">'+won(summary.total)+'</strong></div>'+purchaseSection(p)+'</section>':'')+'</section>';
+ return '<section class="simple-page meal-page" aria-label="식단"><section class="meal-section"><h2>식단 및 간식</h2><div class="meal-grid">'+cards+'</div></section>'+(prizes?'<section class="meal-section"><div class="section-heading"><h2>활동별 상품</h2><span>정답자·순위별 1인 기준 (혼합 상품은 총수량)</span></div>'+prizes+'</section>':'')+(p.products.length?'<section class="meal-section"><div class="section-heading"><h2>구매 목록 및 예산</h2><strong class="budget-total">'+won(summary.total)+'</strong></div>'+purchaseSection(p)+'</section>':'')+'</section>';
 }
 
 const checkedCount = items => items.filter(s => s.status === 'done').length;

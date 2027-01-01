@@ -4,7 +4,7 @@ import {load} from './load.js';
 import {fixture} from './fixture.js';
 import {validate,dates,activities,conflicts,progress,live,stamp,range,placement,lanes,safeUrl,pendingCount,people,ordered,provisionSummary} from '../model.js';
 const base=load(),d=fixture(base),a=activities(d),t=(date,time)=>stamp(date,time);
-test('production data and fixture validate; dates, five staff and nine meal and snack slots',()=>{assert.deepEqual(validate(base),[]);assert.deepEqual(validate(d),[]);assert.equal(dates(base.camp).length,3);assert.equal(base.staff.length,5);assert.equal(base.schedule.length,26);assert.equal(base.meals.length,9);});
+test('production data and fixture validate; dates, five staff and nine meal and snack slots',()=>{assert.deepEqual(validate(base),[]);assert.deepEqual(validate(d),[]);assert.equal(dates(base.camp).length,3);assert.equal(base.staff.length,5);assert.equal(base.schedule.length,27);assert.equal(base.meals.length,9);});
 test('activity and absence sources are independent; primary and assistant clashes; touching endpoints excluded',()=>{const c=conflicts(a,d.absences);assert.deepEqual(c.map(x=>[x.staffId,x.minutes]),[['staff-001',30],['staff-002',30]]);assert.equal(a.length,14);assert.equal(conflicts(a,d.absences).length,2);});
 test('time positions are proportional and overlapping lanes remain separate',()=>{const r=range(d.camp,a,d.absences),p=placement(a.find(x=>x.id==='test-a'),r);assert.equal(r.start,8);assert.equal(r.end,23);assert.ok(Math.abs(p.top-60/900*100)<1e-10);assert.ok(Math.abs(p.height-90/900*100)<1e-10);assert.equal(lanes(a.filter(x=>x.id==='test-a'||x.id==='test-e')).every(x=>x.count===2),true);});
 test('readiness counts completed items; empty is null',()=>{assert.deepEqual(progress(d.supplies),{total:2,done:1,percent:50});assert.deepEqual(progress([]),{total:0,done:0,percent:null});});
@@ -20,13 +20,13 @@ test('revised cleanup, evening sequence and reference links',()=>{
  assert.equal(all.filter(x=>x.title==='정리').length,0);
  assert.deepEqual([find('activity-closing12').start,find('activity-closing12').end],['21:15','21:45']);
  assert.deepEqual([find('activity-departure14').start,find('activity-departure14').end],['22:30','23:00']);
- assert.deepEqual(ordered(all.filter(x=>x.date==='2027-01-13'&&x.start>='14:45')).map(x=>[x.id,x.start,x.end]),[
-  ['activity-tictactoe','14:45','15:45'],['activity-prayer13','16:00','17:00'],['meal-13-dinner','17:00','18:00'],['activity-awards','18:00','19:00'],['meal-13-snack','19:00','19:30'],['activity-closing13','19:30','19:55'],['activity-worship13','20:00','22:00'],['activity-shower13','22:00','23:00']
+ assert.deepEqual(ordered(all.filter(x=>x.date==='2027-01-13'&&x.start>='13:15')).map(x=>[x.id,x.start,x.end]),[
+  ['activity-squirrel','13:15','14:30'],['meal-13-snack','14:30','15:00'],['activity-prayer13','15:00','16:00'],['activity-tictactoe','16:00','17:00'],['meal-13-dinner','17:00','18:00'],['activity-awards','18:00','19:00'],['activity-closing13','19:30','19:55'],['activity-worship13','20:00','22:00'],['activity-shower13','22:00','23:00']
  ]);
- assert.deepEqual([find('activity-boardgames14').start,find('activity-boardgames14').end,find('activity-shower14').start,find('activity-shower14').end],['18:00','20:15','20:15','21:15']);
+ assert.deepEqual([find('activity-boardgames14').start,find('activity-boardgames14').end,find('activity-shower14').start,find('activity-shower14').end],['18:00','20:00','20:15','21:15']);
  assert.ok(find('activity-versecard').links.some(x=>x.url==='https://studyay.github.io/2027TPC/'));
  for(const id of ['activity-sock1','activity-squirrel']){assert.ok(find(id).links.length>0);}
- assert.equal(find('activity-sock1').notes,null);
+ assert.match(find('activity-sock1').notes,/128개/);
  assert.deepEqual(conflicts(all,base.absences),[]);
 });
 
@@ -70,7 +70,9 @@ test('new requested schedule slots and independent calendar intervals',()=>{
   ['activity-shower12','2027-01-12','22:00','23:00'],
   ['activity-bomb','2027-01-13','12:00','13:00'],
   ['activity-squirrel','2027-01-13','13:15','14:30'],
-  ['activity-tictactoe','2027-01-13','14:45','15:45'],
+  ['activity-tictactoe','2027-01-13','16:00','17:00'],
+  ['activity-smurf-setup','2027-01-13','12:45','13:15'],
+  ['activity-sock1','2027-01-12','18:15','19:30'],
   ['activity-awards','2027-01-13','18:00','19:00'],
   ['activity-shower13','2027-01-13','22:00','23:00'],
   ['activity-raccoon','2027-01-14','12:15','13:30'],
@@ -89,10 +91,10 @@ test('daily snack meal cards, only day two scheduled',()=>{
  assert.equal(snacks.length,3);
  assert.deepEqual(snacks.map(x=>[x.date,x.start,x.end,x.title]),[
   ['2027-01-12',null,null,'간식 타임'],
-  ['2027-01-13','19:00','19:30','간식 타임'],
+  ['2027-01-13','14:30','15:00','간식 타임'],
   ['2027-01-14',null,null,'간식 타임']
  ]);
- assert.deepEqual(snacks.map(x=>x.menu),[['초코송이','카스타드','애플망고 젤리'],[],['초코파이','애플망고 젤리','쌀과자']]);
+ assert.deepEqual(snacks.map(x=>x.menu),[['초코송이','카스타드','애플망고 젤리'],['과일 주스','애플망고 젤리','쌀과자'],['초코파이','애플망고 젤리','쌀과자']]);
 });
 
 test('purchase totals exclude stocked notebooks; quantities cover revised prize plan',()=>{
@@ -105,8 +107,8 @@ test('purchase totals exclude stocked notebooks; quantities cover revised prize 
  assert.equal(s.used.get('pen/'),8);assert.equal(s.used.get('notebook/a'),1);assert.equal(s.used.get('notebook/b'),1);assert.equal(s.used.get('eraser/'),4);
  assert.equal(s.used.get('puzzle/'),2);assert.equal(s.used.get('juice/'),8);
  assert.equal(s.used.get('pie/chocopie'),12);assert.equal(s.used.get('pie/custard'),12);
- assert.equal(s.used.get('snacks/whale'),9);assert.equal(s.used.get('snacks/choco'),8);
- assert.equal(s.used.get('tart/'),23);assert.equal(s.used.get('mango/'),109);assert.equal(s.used.get('rice/'),72);
+ assert.equal(s.used.get('snacks/whale'),10);assert.equal(s.used.get('snacks/choco'),10);
+ assert.equal(s.used.get('tart/'),24);assert.equal(s.used.get('mango/'),82);assert.equal(s.used.get('rice/'),47);
  assert.equal(p.daily.find(g=>g.id==='welcome').items.some(x=>x.productId==='rice'),false);
  assert.deepEqual(p.daily.map(g=>g.id),['welcome','day2-pack','day3-pack']);
  assert.deepEqual(p.daily.flatMap(g=>g.items.filter(x=>x.productId==='pie').map(x=>[g.date,x.variant,x.quantity])),[['2027-01-12','custard',8],['2027-01-14','chocopie',8]]);
@@ -116,10 +118,27 @@ test('purchase totals exclude stocked notebooks; quantities cover revised prize 
  assert.deepEqual(treasure.at(-1).items,[{productId:'puzzle',quantity:1}]);
  assert.ok(!p.rewards.some(x=>x.id==='bingo'||x.activityId==='activity-tictactoe'));
  const initials=p.rewards.find(x=>x.id==='initials');
- assert.equal(initials.items[0].quantity/initials.recipientCount,1);
+ assert.equal(initials.recipientCount,4);assert.equal(initials.items[0].quantity/initials.recipientCount,1);
  const bomb=p.rewards.filter(x=>x.activityId==='activity-bomb');
  assert.deepEqual(bomb.map(x=>x.recipient),['1등','2등','3등','4등']);
- assert.ok(bomb.every(g=>g.items.filter(x=>x.productId==='pie').length===2));
+ assert.deepEqual(bomb.map(g=>g.items.reduce((sum,i)=>sum+i.quantity,0)),[3,2,1,1]);
+ assert.equal(treasure[1].distribution,'one-per-question');assert.equal(treasure[1].items.reduce((sum,i)=>sum+i.quantity,0),40);
+ const badMixed=structuredClone(base);badMixed.provisions.rewards.find(g=>g.id==='treasure-normal').items.at(-1).quantity--;assert.ok(validate(badMixed).some(x=>x.includes('문제별 상품 수량 오류')));
  const invalid=structuredClone(base);invalid.provisions.daily[0].items[0].quantity=100;
  assert.ok(validate(invalid).some(x=>x.includes('구매 수량 초과')));
+});
+
+test('worship memo, setup owner, balanced staff assignments and no simultaneous roles',()=>{
+ const byId=id=>base.schedule.find(x=>x.id===id);
+ assert.match(byId('activity-worship12').notes,/찬양 10분 → 교독 30분.*전원 함께.*기도 20분/);
+ for(const id of ['activity-morning13','activity-morning14'])assert.match(byId(id).notes,/찬양 10분 → 교독 30분.*전원 함께.*말씀 나눔 10분 → 함께 기도 10분/);
+ assert.equal(byId('activity-smurf-setup').leadId,'staff-002');
+ assert.equal(byId('activity-bomb').title,'(부엌) 폭탄 돌리기');
+ assert.notEqual(byId('activity-versecard').leadId,byId('activity-sock1').leadId);
+ const scheduled=activities(base).filter(a=>a.start&&a.end);
+ for(const x of scheduled)for(const y of scheduled)if(x!==y&&x.date===y.date&&x.start<y.end&&y.start<x.end)assert.ok(!people(x).some(p=>people(y).includes(p)),x.id+' overlaps '+y.id);
+ const fixed=['activity-arrive','activity-treasure-hide','activity-smurf-setup'];
+ for(const a of base.schedule.filter(a=>a.leadId))assert.ok(fixed.includes(a.id)?a.leadId==='staff-002':['staff-003','staff-004','staff-005'].includes(a.leadId),a.id);
+ const staffCounts=['staff-003','staff-004','staff-005'].map(p=>base.schedule.filter(a=>a.leadId===p).length);
+ assert.ok(Math.max(...staffCounts)-Math.min(...staffCounts)<=1);
 });

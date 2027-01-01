@@ -117,7 +117,7 @@
   },
   {
     "id": "supply-bingo-initials",
-    "name": "성경 인물 초성 퀴즈 목록 작성",
+    "name": "초성 퀴즈용 초성 목록 작성",
     "scope": "activity",
     "activityId": "activity-bingo",
     "status": "todo",
@@ -167,7 +167,7 @@
     "activityId": "activity-treasure",
     "status": "todo",
     "staffIds": [],
-    "notes": null
+    "notes": "2단계 40문제에 상품 각 1개 배정. 일별 간식 포함 애플망고 젤리 82개, 쌀과자 47개 확보 확인."
   },
   {
     "id": "supply-sock-sample",
@@ -185,7 +185,8 @@
     "activityId": "activity-sock1",
     "status": "todo",
     "staffIds": [],
-    "notes": null
+    "notes": "8명 × 16개 = 얼굴용 양말목 128개.",
+    "requiredQty": 128
   },
   {
     "id": "supply-sock-keyring",
@@ -194,7 +195,7 @@
     "activityId": "activity-sock1",
     "status": "todo",
     "staffIds": [],
-    "notes": null
+    "notes": "8명 기준: 키링 고리 8개, 검정 눈 8개, 주황 입 8개, 리본 8개(각 1인 1개)."
   },
   {
     "id": "supply-awards-paper",

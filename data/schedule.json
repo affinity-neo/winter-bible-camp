@@ -27,10 +27,15 @@
     "description": null,
     "steps": [
       "참가자에게 빙고판을 나누어 주고 성경 인물 빙고를 진행한다.",
-      "제시된 초성을 보고 해당하는 성경 인물의 이름을 맞힌다.",
-      "빙고 완성 여부와 정답을 확인한다."
+      "초성 퀴즈는 참가자 전원이 동그랗게 앉고 진행자가 한 가지 초성(예: ㅇㅅ)을 제시한다.",
+      "같은 초성을 유지한 채 차례로 서로 다른 단어를 하나씩 말한다.",
+      "자기 차례에 단어를 말하지 못하거나 이미 나온 단어를 반복하면 탈락한다.",
+      "최종 생존자 최대 4명에게 타르트 쿠키를 1개씩 지급한다."
     ],
-    "rules": [],
+    "rules": [
+      "초성은 한 라운드 동안 바꾸지 않는다.",
+      "성경 인물로 한정하지 않고 제시된 초성에 맞는 단어를 말한다."
+    ],
     "links": [],
     "cautions": null,
     "notes": null
@@ -61,7 +66,7 @@
     "title": "오리 키링 만들기(양말목)",
     "type": "program",
     "date": "2027-01-12",
-    "start": "18:00",
+    "start": "18:15",
     "end": "19:30",
     "leadId": "staff-004",
     "assistantIds": [],
@@ -79,7 +84,7 @@
       }
     ],
     "cautions": null,
-    "notes": null
+    "notes": "8명 기준: 얼굴용 양말목 128개(1인 16개), 키링 고리 8개, 검정 눈 8개, 주황 입 8개, 리본 8개(총 160개)."
   },
   {
     "id": "activity-shower12",
@@ -104,14 +109,14 @@
     "date": "2027-01-12",
     "start": "20:00",
     "end": "21:00",
-    "leadId": "staff-005",
+    "leadId": "staff-003",
     "assistantIds": [],
     "description": null,
     "steps": [],
     "rules": [],
     "links": [],
     "cautions": null,
-    "notes": null
+    "notes": "찬양 10분 → 교독 30분(팀 구분 없이 전원 함께) → 기도 20분. 총 60분."
   },
   {
     "id": "activity-closing12",
@@ -131,19 +136,19 @@
   },
   {
     "id": "activity-morning13",
-    "title": "시작 기도 / 찬양 / 교독",
+    "title": "찬양 / 교독 / 말씀 나눔 / 기도",
     "type": "worship",
     "date": "2027-01-13",
     "start": "10:00",
     "end": "11:00",
-    "leadId": "staff-005",
+    "leadId": "staff-004",
     "assistantIds": [],
     "description": null,
     "steps": [],
     "rules": [],
     "links": [],
     "cautions": null,
-    "notes": null
+    "notes": "찬양 10분 → 교독 30분(팀 구분 없이 전원 함께) → 말씀 나눔 10분 → 함께 기도 10분. 나눔이 일찍 끝나면 남은 시간만큼 기도를 연장하여 총 60분을 채운다."
   },
   {
     "id": "activity-awards",
@@ -168,7 +173,7 @@
   },
   {
     "id": "activity-bomb",
-    "title": "폭탄 돌리기",
+    "title": "(부엌) 폭탄 돌리기",
     "type": "program",
     "date": "2027-01-13",
     "start": "12:00",
@@ -186,16 +191,16 @@
     "rules": [],
     "links": [],
     "cautions": null,
-    "notes": "주제 예시: 과일, 동물, 성경 인물, 음식, 나라 이름 등. 음악 재생 및 정지는 활동 담당자가 맡는다."
+    "notes": "주제 예시: 과일, 동물, 성경 인물, 음식, 나라 이름 등. 음악 재생 및 정지는 활동 담당자가 맡는다. 일찍 끝나면 간식 또는 다음 활동 세팅으로 전환한다."
   },
   {
     "id": "activity-tictactoe",
     "title": "빙고 달리기",
     "type": "program",
     "date": "2027-01-13",
-    "start": "14:45",
-    "end": "15:45",
-    "leadId": "staff-003",
+    "start": "16:00",
+    "end": "17:00",
+    "leadId": "staff-004",
     "assistantIds": [],
     "description": null,
     "steps": [
@@ -211,7 +216,7 @@
       }
     ],
     "cautions": null,
-    "notes": null
+    "notes": "일찍 끝나면 간식 또는 다음 활동 세팅으로 전환한다."
   },
   {
     "id": "activity-shower13",
@@ -234,9 +239,9 @@
     "title": "기도 모임",
     "type": "worship",
     "date": "2027-01-13",
-    "start": "16:00",
-    "end": "17:00",
-    "leadId": "staff-005",
+    "start": "15:00",
+    "end": "16:00",
+    "leadId": "staff-003",
     "assistantIds": [],
     "description": null,
     "steps": [],
@@ -263,7 +268,7 @@
   },
   {
     "id": "activity-morning14",
-    "title": "시작 기도 / 찬양 / 교독",
+    "title": "찬양 / 교독 / 말씀 나눔 / 기도",
     "type": "worship",
     "date": "2027-01-14",
     "start": "10:00",
@@ -275,7 +280,7 @@
     "rules": [],
     "links": [],
     "cautions": null,
-    "notes": null
+    "notes": "찬양 10분 → 교독 30분(팀 구분 없이 전원 함께) → 말씀 나눔 10분 → 함께 기도 10분. 나눔이 일찍 끝나면 남은 시간만큼 기도를 연장하여 총 60분을 채운다."
   },
   {
     "id": "activity-squirrel",
@@ -284,7 +289,7 @@
     "date": "2027-01-13",
     "start": "13:15",
     "end": "14:30",
-    "leadId": "staff-005",
+    "leadId": "staff-004",
     "assistantIds": [],
     "description": null,
     "steps": [],
@@ -326,7 +331,7 @@
     "date": "2027-01-12",
     "start": "16:00",
     "end": "17:00",
-    "leadId": "staff-004",
+    "leadId": "staff-005",
     "assistantIds": [],
     "description": null,
     "steps": [
@@ -366,8 +371,8 @@
     "type": "program",
     "date": "2027-01-14",
     "start": "18:00",
-    "end": "20:15",
-    "leadId": "staff-003",
+    "end": "20:00",
+    "leadId": "staff-005",
     "assistantIds": [],
     "description": null,
     "steps": [
@@ -479,5 +484,21 @@
     "links": [],
     "cautions": null,
     "notes": "세부 미션, 단서 및 진행 규칙은 기획 확정 후 추가한다."
+  },
+  {
+    "id": "activity-smurf-setup",
+    "title": "스머프 세팅하기",
+    "type": "program",
+    "date": "2027-01-13",
+    "start": "12:45",
+    "end": "13:15",
+    "leadId": "staff-002",
+    "assistantIds": [],
+    "description": null,
+    "steps": [],
+    "rules": [],
+    "links": [],
+    "cautions": null,
+    "notes": "스머프 술래잡기 시작 전 활동 범위와 역할 표시용 이름표 등 준비물 세팅."
   }
 ]

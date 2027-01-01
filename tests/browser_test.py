@@ -12,7 +12,7 @@ with sync_playwright() as p:
     page.locator(".calendar").wait_for()
     assert page.locator("#nav a").count()==3
     assert page.locator(".staff-toggle").count()==5
-    assert page.locator(".event").count()==33
+    assert page.locator(".event").count()==34
     assert page.locator(".day-head").count()==3
     assert page.locator(".sidebar").count()==0
     # Activity and absence layers use distinct areas of each date column.
@@ -49,6 +49,11 @@ with sync_playwright() as p:
     assert page.get_by_text("재고 있음 · 추가 구매 없음",exact=True).count()==2
     assert page.locator(".reward-activity").filter(has_text="성경 인물 빙고").count()==0
     assert page.locator(".daily-group").count()==3
+    assert page.get_by_role("heading",name="식단 및 간식",exact=True).count()==1
+    assert not page.get_by_text("웰컴팩",exact=True).count()
+    assert not page.get_by_text("오늘의 간식팩",exact=True).count()
+    assert page.get_by_text("문제당 1개 · 총 배분 수량",exact=True).count()==1
+    assert "40문제" in page.locator(".reward-activity").filter(has_text="보물찾기").inner_text()
     assert not page.get_by_text("쌀과자 제외",exact=False).count()
     assert page.locator(".allocation-label, .allocation-note, .allocation-cost").count()==0
     page.locator(".meal-cell").first.click()
@@ -69,5 +74,5 @@ with sync_playwright() as p:
     page.locator('#nav a[href="#meals"]').click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     assert not errors,errors
-    print("PASS: three menus, five staff, 33 schedule blocks, details, meals, read-only supplies and mobile layout")
+    print("PASS: three menus, five staff, 34 schedule blocks, details, meals, read-only supplies and mobile layout")
     browser.close()

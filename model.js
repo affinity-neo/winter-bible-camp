@@ -62,7 +62,8 @@ export function validateProvisions(d){
  for(const [type,groups] of [['daily',p.daily],['rewards',p.rewards]])for(const g of groups){
   if(!g.id||groupIds.has(g.id)||!g.title||!Array.isArray(g.items))errors.push('배분 항목 오류: '+g.id);
   groupIds.add(g.id);
-  if(g.questionCount!=null&&(!Number.isInteger(g.questionCount)||g.questionCount<=0||g.items.some(i=>i.quantity%g.questionCount!==0)))errors.push('문제별 상품 수량 오류: '+g.id);
+  if(g.distribution!=null&&(g.distribution!=='one-per-question'||type!=='rewards'||g.questionCount==null))errors.push('상품 배분 방식 오류: '+g.id);
+  if(g.questionCount!=null&&(!Number.isInteger(g.questionCount)||g.questionCount<=0||(g.distribution==='one-per-question'?g.items.reduce((n,i)=>n+i.quantity,0)!==g.questionCount:g.items.some(i=>i.quantity%g.questionCount!==0))))errors.push('문제별 상품 수량 오류: '+g.id);
   if(g.recipientCount!=null&&(!Number.isInteger(g.recipientCount)||g.recipientCount<=0||g.items.some(i=>i.quantity%g.recipientCount!==0)))errors.push('팀 상품 수량 오류: '+g.id);
   if(type==='daily'&&!days.includes(g.date)||type==='rewards'&&!actIds.has(g.activityId))errors.push('배분 날짜/활동 참조 오류: '+g.id);
   for(const i of g.items??[]){
