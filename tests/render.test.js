@@ -28,4 +28,14 @@ test('three routes, separate absence filter, activity detail and read-only suppl
  assert.match(node('#detail-content').innerHTML,/TEST 활동 A/);assert.match(node('#detail-content').innerHTML,/TEST 활동 준비물/);assert.match(node('#detail-content').innerHTML,/https:\/\/example.com\//);
  events.click({target:{closest:()=>({dataset:{activity:'meal-12-lunch'},hasAttribute:()=>false})}});
  assert.match(node('#detail-content').innerHTML,/TEST 메뉴/);assert.doesNotMatch(node('#detail-content').innerHTML,/>조리<|>배식<|>정리</);
+ // Production prize data: mixed lists and fixed bundles, never a lottery.
+ globalThis.fetch=async url=>({ok:true,json:async()=>real[url.split('/').at(-1).split('.')[0]]});
+ location.hash='#meals';
+ await import('../app.js?fixed-prizes');await new Promise(r=>setTimeout(r,20));
+ assert.match(main.innerHTML,/총 106개 · 여분 4개/);
+ assert.match(main.innerHTML,/2단계 · 보통 · 39문제/);
+ assert.match(main.innerHTML,/어피니티 유니버스 노트<\/span><span class="allocation-qty">2권/);
+ assert.match(main.innerHTML,/포카칩 \+ 백도복숭아맛 젤리<\/span><span class="allocation-qty">2세트/);
+ assert.match(main.innerHTML,/오감자 \+ 멜론맛 젤리<\/span><span class="allocation-qty">4세트/);
+ assert.doesNotMatch(main.innerHTML,/럭키볼|특별 상품/);
 });
