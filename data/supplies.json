@@ -69,16 +69,6 @@
     "notes": null
   },
   {
-    "id": "check-luckyball",
-    "name": "럭키볼 만들기 (있는 경우)",
-    "scope": "common",
-    "activityId": null,
-    "status": "todo",
-    "staffIds": [],
-    "dueDate": "2027-01-08",
-    "notes": null
-  },
-  {
     "id": "check-room-setup",
     "name": "101호 세팅 및 시뮬레이션",
     "scope": "common",
@@ -167,7 +157,7 @@
     "activityId": "activity-treasure",
     "status": "todo",
     "staffIds": [],
-    "notes": "2단계 40문제에 상품 각 1개 배정. 일별 간식 포함 애플망고 젤리 82개, 쌀과자 47개 확보 확인."
+    "notes": "보물찾기 70문제: 1단계 20문제·상품 20개, 2단계 39문제·상품 39개, 3단계 9문제·2개 세트, 4단계 2문제·2개 세트. 문제별 상품을 미리 지정한다."
   },
   {
     "id": "supply-sock-sample",
