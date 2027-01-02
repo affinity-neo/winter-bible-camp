@@ -380,265 +380,70 @@
       "activityId": "activity-bingo",
       "title": "초성 퀴즈",
       "recipient": "각 라운드별 우승자",
-      "items": [],
+      "items": [
+        {
+          "productId": "snacks",
+          "variant": "kkobuk",
+          "quantity": 4
+        }
+      ],
       "notes": null,
-      "recipientCount": 4,
-      "draws": 4
+      "recipientCount": 4
     },
     {
       "id": "treasure-easy",
       "activityId": "activity-treasure",
       "title": "보물찾기",
       "recipient": "20문제",
-      "items": [],
+      "items": [
+        {
+          "productId": "rice",
+          "quantity": 20
+        }
+      ],
       "notes": null,
       "tier": "1단계 · 쉬움",
-      "questionCount": 20,
-      "draws": 20
+      "questionCount": 20
     },
     {
       "id": "treasure-normal",
       "activityId": "activity-treasure",
       "title": "보물찾기",
       "recipient": "39문제",
-      "items": [],
-      "notes": null,
-      "tier": "2단계 · 보통",
-      "questionCount": 39,
-      "draws": 39
-    },
-    {
-      "id": "treasure-hard",
-      "activityId": "activity-treasure",
-      "title": "보물찾기",
-      "recipient": "9문제",
-      "items": [],
-      "notes": null,
-      "tier": "3단계 · 어려움",
-      "questionCount": 9,
-      "draws": 18
-    },
-    {
-      "id": "treasure-top",
-      "activityId": "activity-treasure",
-      "title": "보물찾기",
-      "recipient": "2문제",
-      "items": [],
-      "notes": null,
-      "tier": "4단계 · 최상급",
-      "questionCount": 2,
-      "draws": 4
-    },
-    {
-      "id": "versecard",
-      "activityId": "activity-versecard",
-      "title": "올해의 말씀 일러스트 카드",
-      "recipient": "자체 투표 1등",
-      "items": [],
-      "notes": null,
-      "draws": 1
-    },
-    {
-      "id": "bomb",
-      "activityId": "activity-bomb",
-      "title": "(부엌) 폭탄 돌리기",
-      "recipient": "1등",
-      "items": [],
-      "notes": null,
-      "draws": 3
-    },
-    {
-      "id": "bomb-2",
-      "activityId": "activity-bomb",
-      "title": "(부엌) 폭탄 돌리기",
-      "recipient": "2등",
-      "items": [],
-      "notes": null,
-      "draws": 2
-    },
-    {
-      "id": "bomb-3",
-      "activityId": "activity-bomb",
-      "title": "(부엌) 폭탄 돌리기",
-      "recipient": "3등",
-      "items": [],
-      "notes": null,
-      "draws": 1
-    },
-    {
-      "id": "biblequiz",
-      "activityId": "activity-biblequiz",
-      "title": "성경 퀴즈",
-      "recipient": "1등",
-      "items": [],
-      "notes": null,
-      "draws": 1
-    },
-    {
-      "id": "ox",
-      "activityId": "activity-biblequiz",
-      "title": "OX 퀴즈",
-      "recipient": "1등",
-      "items": [],
-      "notes": null,
-      "draws": 1
-    },
-    {
-      "id": "mission",
-      "activityId": "activity-mission-explore",
-      "title": "미션 탐험대",
-      "recipient": "우승팀 전원",
-      "items": [],
-      "notes": null,
-      "recipientCount": 6,
-      "draws": 12
-    }
-  ],
-  "notes": [
-    "간식 15명, 활동 12명.",
-    "별도 여유 간식: 쌀과자 40개, 젤리 10개."
-  ],
-  "luckyBall": [
-    {
-      "code": "A",
-      "name": "쌀과자",
-      "quantity": 20,
-      "items": [
-        {
-          "productId": "rice",
-          "quantity": 20
-        }
-      ]
-    },
-    {
-      "code": "B",
-      "name": "M&M 초콜릿",
-      "quantity": 16,
       "items": [
         {
           "productId": "stock-b",
-          "quantity": 16
-        }
-      ]
-    },
-    {
-      "code": "C",
-      "name": "초코파이",
-      "quantity": 4,
-      "items": [
+          "quantity": 8
+        },
+        {
+          "productId": "mango",
+          "quantity": 4,
+          "label": "리치맛 젤리"
+        },
+        {
+          "productId": "mango",
+          "quantity": 2,
+          "label": "샤인머스캣맛 젤리"
+        },
         {
           "productId": "pie",
           "quantity": 4,
           "variant": "chocopie"
-        }
-      ]
-    },
-    {
-      "code": "D",
-      "name": "털 귀마개",
-      "quantity": 2,
-      "items": [
-        {
-          "productId": "stock-d",
-          "quantity": 2
-        }
-      ]
-    },
-    {
-      "code": "E",
-      "name": "망고맛 젤리",
-      "quantity": 4,
-      "items": [
-        {
-          "productId": "mango",
-          "quantity": 4
-        }
-      ]
-    },
-    {
-      "code": "F",
-      "name": "곰돌이 인형",
-      "quantity": 1,
-      "items": [
-        {
-          "productId": "stock-f",
-          "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "G",
-      "name": "포카칩",
-      "quantity": 4,
-      "items": [
-        {
-          "productId": "snacks",
-          "variant": "poca",
-          "quantity": 4
-        }
-      ]
-    },
-    {
-      "code": "H",
-      "name": "하마 스티커",
-      "quantity": 1,
-      "items": [
-        {
-          "productId": "stock-h",
-          "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "I",
-      "name": "카스타드",
-      "quantity": 5,
-      "items": [
+        },
         {
           "productId": "pie",
           "quantity": 5,
           "variant": "custard"
-        }
-      ]
-    },
-    {
-      "code": "J",
-      "name": "떡메모지",
-      "quantity": 2,
-      "items": [
-        {
-          "productId": "stock-j",
-          "quantity": 2
-        }
-      ]
-    },
-    {
-      "code": "K",
-      "name": "돼지 물놀이 장난감",
-      "quantity": 1,
-      "items": [
-        {
-          "productId": "stock-k",
-          "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "L",
-      "name": "타르트 쿠키",
-      "quantity": 9,
-      "items": [
+        },
         {
           "productId": "tart",
-          "quantity": 9
-        }
-      ]
-    },
-    {
-      "code": "M",
-      "name": "어피니티 유니버스 노트",
-      "quantity": 2,
-      "items": [
+          "quantity": 5
+        },
+        {
+          "productId": "snacks",
+          "variant": "sun",
+          "quantity": 1
+        },
         {
           "productId": "notebook",
           "quantity": 1,
@@ -648,210 +453,364 @@
           "productId": "notebook",
           "quantity": 1,
           "variant": "b"
-        }
-      ]
-    },
-    {
-      "code": "N",
-      "name": "하트 책갈피",
-      "quantity": 1,
-      "items": [
+        },
         {
-          "productId": "stock-n",
-          "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "O",
-      "name": "과일 주스",
-      "quantity": 1,
-      "items": [
+          "productId": "stock-j",
+          "quantity": 2
+        },
         {
-          "productId": "juice",
+          "productId": "stock-d",
           "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "P",
-      "name": "강아지 인형",
-      "quantity": 1,
-      "items": [
+        },
         {
-          "productId": "stock-p",
+          "productId": "stock-k",
           "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "Q",
-      "name": "리무버블 스티커",
-      "quantity": 1,
-      "items": [
+        },
         {
-          "productId": "stock-q",
+          "productId": "stock-w",
           "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "S",
-      "name": "곰돌이 세안밴드",
-      "quantity": 1,
-      "items": [
+        },
         {
-          "productId": "stock-s",
+          "productId": "stock-h",
           "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "T",
-      "name": "춘식이 박스 스티커",
-      "quantity": 1,
-      "items": [
+        },
+        {
+          "productId": "stock-v",
+          "quantity": 1
+        },
         {
           "productId": "stock-t",
           "quantity": 1
         }
+      ],
+      "notes": null,
+      "tier": "2단계 · 보통",
+      "questionCount": 39,
+      "distribution": "one-per-question"
+    },
+    {
+      "id": "treasure-hard",
+      "activityId": "activity-treasure",
+      "title": "보물찾기",
+      "recipient": "9문제",
+      "items": [
+        {
+          "productId": "stock-n",
+          "quantity": 1
+        },
+        {
+          "productId": "stock-b",
+          "quantity": 6
+        },
+        {
+          "productId": "stock-q",
+          "quantity": 1
+        },
+        {
+          "productId": "tart",
+          "quantity": 4
+        },
+        {
+          "productId": "stock-x",
+          "quantity": 1
+        },
+        {
+          "productId": "mango",
+          "quantity": 2,
+          "label": "샤인머스캣맛 젤리"
+        },
+        {
+          "productId": "stock-y",
+          "quantity": 1
+        },
+        {
+          "productId": "mango",
+          "quantity": 2,
+          "label": "백도복숭아맛 젤리"
+        }
+      ],
+      "notes": null,
+      "tier": "3단계 · 어려움",
+      "questionCount": 9,
+      "distribution": "fixed-bundles",
+      "bundles": [
+        {
+          "count": 1,
+          "items": [
+            {
+              "productId": "stock-n",
+              "quantity": 1
+            },
+            {
+              "productId": "stock-b",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "count": 1,
+          "items": [
+            {
+              "productId": "stock-q",
+              "quantity": 1
+            },
+            {
+              "productId": "tart",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "count": 1,
+          "items": [
+            {
+              "productId": "stock-x",
+              "quantity": 1
+            },
+            {
+              "productId": "mango",
+              "quantity": 1,
+              "label": "샤인머스캣맛 젤리"
+            }
+          ]
+        },
+        {
+          "count": 1,
+          "items": [
+            {
+              "productId": "stock-y",
+              "quantity": 1
+            },
+            {
+              "productId": "mango",
+              "quantity": 1,
+              "label": "백도복숭아맛 젤리"
+            }
+          ]
+        },
+        {
+          "count": 3,
+          "items": [
+            {
+              "productId": "stock-b",
+              "quantity": 1
+            },
+            {
+              "productId": "tart",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "count": 1,
+          "items": [
+            {
+              "productId": "stock-b",
+              "quantity": 1
+            },
+            {
+              "productId": "mango",
+              "quantity": 1,
+              "label": "샤인머스캣맛 젤리"
+            }
+          ]
+        },
+        {
+          "count": 1,
+          "items": [
+            {
+              "productId": "stock-b",
+              "quantity": 1
+            },
+            {
+              "productId": "mango",
+              "quantity": 1,
+              "label": "백도복숭아맛 젤리"
+            }
+          ]
+        }
       ]
     },
     {
-      "code": "U",
-      "name": "손거울",
-      "quantity": 1,
+      "id": "treasure-top",
+      "activityId": "activity-treasure",
+      "title": "보물찾기",
+      "recipient": "2문제",
+      "items": [
+        {
+          "productId": "snacks",
+          "variant": "poca",
+          "quantity": 2
+        },
+        {
+          "productId": "stock-b",
+          "quantity": 2
+        }
+      ],
+      "notes": null,
+      "tier": "4단계 · 최상급",
+      "questionCount": 2
+    },
+    {
+      "id": "versecard",
+      "activityId": "activity-versecard",
+      "title": "올해의 말씀 일러스트 카드",
+      "recipient": "자체 투표 1등",
       "items": [
         {
           "productId": "stock-u",
           "quantity": 1
         }
-      ]
+      ],
+      "notes": null
     },
     {
-      "code": "V",
-      "name": "캐릭터 꾸미기 스티커",
-      "quantity": 1,
+      "id": "bomb",
+      "activityId": "activity-bomb",
+      "title": "(부엌) 폭탄 돌리기",
+      "recipient": "1등",
       "items": [
         {
-          "productId": "stock-v",
+          "productId": "stock-f",
           "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "W",
-      "name": "유리 거북이",
-      "quantity": 1,
-      "items": [
-        {
-          "productId": "stock-w",
-          "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "X",
-      "name": "엽서",
-      "quantity": 1,
-      "items": [
-        {
-          "productId": "stock-x",
-          "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "Y",
-      "name": "춘식이 네컷만화 스티커",
-      "quantity": 1,
-      "items": [
-        {
-          "productId": "stock-y",
-          "quantity": 1
-        }
-      ]
-    },
-    {
-      "code": "Z",
-      "name": "리치맛 젤리",
-      "quantity": 4,
-      "items": [
-        {
-          "productId": "mango",
-          "quantity": 4
-        }
-      ]
-    },
-    {
-      "code": "1",
-      "name": "샤인머스캣맛 젤리",
-      "quantity": 4,
-      "items": [
-        {
-          "productId": "mango",
-          "quantity": 4
-        }
-      ]
-    },
-    {
-      "code": "2",
-      "name": "백도복숭아맛 젤리",
-      "quantity": 4,
-      "items": [
-        {
-          "productId": "mango",
-          "quantity": 4
-        }
-      ]
-    },
-    {
-      "code": "3",
-      "name": "멜론맛 젤리",
-      "quantity": 4,
-      "items": [
-        {
-          "productId": "mango",
-          "quantity": 4
-        }
-      ]
-    },
-    {
-      "code": "4",
-      "name": "꼬북칩",
-      "quantity": 4,
-      "items": [
+        },
         {
           "productId": "snacks",
-          "variant": "kkobuk",
-          "quantity": 4
+          "variant": "sun",
+          "quantity": 1
+        },
+        {
+          "productId": "juice",
+          "quantity": 1
         }
-      ]
+      ],
+      "notes": null
     },
     {
-      "code": "5",
-      "name": "오감자",
-      "quantity": 4,
+      "id": "bomb-2",
+      "activityId": "activity-bomb",
+      "title": "(부엌) 폭탄 돌리기",
+      "recipient": "2등",
       "items": [
         {
+          "productId": "stock-p",
+          "quantity": 1
+        },
+        {
           "productId": "snacks",
-          "variant": "ogamja",
-          "quantity": 4
+          "variant": "sun",
+          "quantity": 1
         }
-      ]
+      ],
+      "notes": null
     },
     {
-      "code": "6",
-      "name": "돌아온썬칩",
-      "quantity": 4,
+      "id": "bomb-3",
+      "activityId": "activity-bomb",
+      "title": "(부엌) 폭탄 돌리기",
+      "recipient": "3등",
       "items": [
         {
           "productId": "snacks",
           "variant": "sun",
+          "quantity": 1
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "biblequiz",
+      "activityId": "activity-biblequiz",
+      "title": "성경 퀴즈",
+      "recipient": "1등",
+      "items": [
+        {
+          "productId": "stock-d",
+          "quantity": 1
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "ox",
+      "activityId": "activity-biblequiz",
+      "title": "OX 퀴즈",
+      "recipient": "1등",
+      "items": [
+        {
+          "productId": "stock-s",
+          "quantity": 1
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "mission",
+      "activityId": "activity-mission-explore",
+      "title": "미션 탐험대",
+      "recipient": "우승팀 전원",
+      "items": [
+        {
+          "productId": "snacks",
+          "variant": "poca",
+          "quantity": 2
+        },
+        {
+          "productId": "mango",
+          "quantity": 2,
+          "label": "백도복숭아맛 젤리"
+        },
+        {
+          "productId": "snacks",
+          "variant": "ogamja",
           "quantity": 4
+        },
+        {
+          "productId": "mango",
+          "quantity": 4,
+          "label": "멜론맛 젤리"
+        }
+      ],
+      "notes": null,
+      "recipientCount": 6,
+      "distribution": "fixed-bundles",
+      "bundles": [
+        {
+          "count": 2,
+          "items": [
+            {
+              "productId": "snacks",
+              "variant": "poca",
+              "quantity": 1
+            },
+            {
+              "productId": "mango",
+              "quantity": 1,
+              "label": "백도복숭아맛 젤리"
+            }
+          ]
+        },
+        {
+          "count": 4,
+          "items": [
+            {
+              "productId": "snacks",
+              "variant": "ogamja",
+              "quantity": 1
+            },
+            {
+              "productId": "mango",
+              "quantity": 1,
+              "label": "멜론맛 젤리"
+            }
+          ]
         }
       ]
     }
+  ],
+  "notes": [
+    "간식 15명, 활동 12명.",
+    "별도 여유 간식: 쌀과자 40개, 젤리 10개."
   ],
   "participants": {
     "siblings": [
@@ -883,5 +842,18 @@
       "김시우",
       "최선혜"
     ]
-  }
+  },
+  "reserves": [
+    {
+      "id": "prize-reserves",
+      "title": "상품 여분",
+      "items": [
+        {
+          "productId": "mango",
+          "quantity": 4,
+          "label": "망고맛 젤리"
+        }
+      ]
+    }
+  ]
 }
